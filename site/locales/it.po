@@ -2827,6 +2827,33 @@ msgstr ""
 "solchi scuri tra le linee. Pad 4: le linee si chiudono in una superficie "
 "uniforme. Pad 7: troppa plastica, ogni linea si alza come una cresta."
 
+#. photo alt
+msgctxt "flow/read"
+msgid ""
+"Focus-stacked close-ups of pads 1, 4 and 7, each about 4 mm across, with a "
+"1 mm scale bar: open dark gaps between the lines on pad 1, short slits "
+"between touching lines on pad 4, lines merged with fine scratches on pad 7"
+msgstr ""
+"Primi piani con focus stacking dei pad 1, 4 e 7, larghi circa 4 mm "
+"ciascuno, con una barra di scala da 1 mm: spazi scuri aperti tra le linee "
+"sul pad 1, brevi fessure tra linee che si toccano sul pad 4, linee fuse con "
+"sottili graffi sul pad 7"
+
+#. photo caption
+msgctxt "flow/read"
+msgid ""
+"The same three pads up close (focus stacking, each frame about 4 mm "
+"across), from another coarse print in PETG. Pad 1: gaps of about 0.1 mm "
+"between the lines. Pad 4: the lines touch, with short slits left between "
+"them. Pad 7: no gaps left; the lines merge and the nozzle leaves fine "
+"scratches as it drags through the extra plastic."
+msgstr ""
+"Gli stessi tre pad da vicino (focus stacking, ogni riquadro largo circa 4 "
+"mm), da un'altra stampa coarse in PETG. Pad 1: spazi di circa 0,1 mm tra le "
+"linee. Pad 4: le linee si toccano, ma restano brevi fessure tra loro. Pad "
+"7: nessuno spazio; le linee si fondono e l'ugello lascia sottili graffi "
+"mentre trascina la plastica in eccesso."
+
 #. More: point (misread)
 msgctxt "flow/read"
 msgid ""

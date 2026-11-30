@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11\n"
+"POT-Creation-Date: 2026-11-30\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2414,6 +2414,24 @@ msgid ""
 "Pads 1 (91 %), 4 (100 %) and 7 (109 %), same photo, same light. Pad 1: dark "
 "grooves between the lines. Pad 4: the lines close up into an even top. Pad "
 "7: too much plastic, so each line stands up as a ridge."
+msgstr ""
+
+#. photo alt
+msgctxt "flow/read"
+msgid ""
+"Focus-stacked close-ups of pads 1, 4 and 7, each about 4 mm across, with a "
+"1 mm scale bar: open dark gaps between the lines on pad 1, short slits "
+"between touching lines on pad 4, lines merged with fine scratches on pad 7"
+msgstr ""
+
+#. photo caption
+msgctxt "flow/read"
+msgid ""
+"The same three pads up close (focus stacking, each frame about 4 mm "
+"across), from another coarse print in PETG. Pad 1: gaps of about 0.1 mm "
+"between the lines. Pad 4: the lines touch, with short slits left between "
+"them. Pad 7: no gaps left; the lines merge and the nozzle leaves fine "
+"scratches as it drags through the extra plastic."
 msgstr ""
 
 #. More: point (misread)
