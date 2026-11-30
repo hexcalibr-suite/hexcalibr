@@ -46,6 +46,21 @@ def _texts(step):
     return [p if isinstance(p, str) else next(iter(p.values())) for p in out]
 
 
+def check_style(css):
+    """Rules of the stylesheet that read badly in one theme.
+
+    --carta is paper in both themes and --testo is light in dark mode, so a rule
+    with both is light text on white there (the flow selector field, 2026-11-30).
+    Fields use --campo instead."""
+    problems = []
+    for rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        sel, body = rule
+        if re.search(r"background:\s*var\(--carta\)", body) and re.search(r"(?<![-\w])color:\s*var\(--testo\)", body):
+            problems.append("style: %s has background var(--carta) with color var(--testo): "
+                            "unreadable in dark mode, use var(--campo)" % sel.strip().splitlines()[-1].strip())
+    return problems
+
+
 def check(src):
     site, pages = src["site"], src["pages"]
     tests, planned = _tests(site)

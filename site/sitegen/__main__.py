@@ -28,7 +28,7 @@ import shutil
 import sys
 import urllib.parse
 
-from . import consistency, content, markup, po, render
+from . import consistency, content, markup, po, render, style
 from .style import STYLE
 
 
@@ -117,6 +117,9 @@ def check(codes=None):
     for msg in consistency.check(src):
         bad += 1
         print("check release: " + msg)
+    for msg in consistency.check_style(style.STYLE):
+        bad += 1
+        print("check " + msg)
     for code in codes:
         path = os.path.join(content.LOCALES, code + ".po")
         if not os.path.exists(path):

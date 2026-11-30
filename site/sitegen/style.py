@@ -29,6 +29,8 @@ STYLE = """/* SPDX-FileCopyrightText: 2026 Matteo Beretta
   --pillola: #efece5; --pillola-attiva: #ffffff; --pillola-testo: #50555c;
   --ok: #2e6b3a; --ok-fondo: #e5f1e6; --caldo: #a3361f; --caldo-fondo: #f8e6e1;
   --freddo: #24578f; --freddo-fondo: #e3ecf6;
+  --campo: #ffffff;  /* text fields and drop zones: white on light, dark grey on dark,
+                        always with var(--testo); --carta stays paper in both themes */
   --indice: 286px;
   --titoli: "Fredoka", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
             Helvetica, Arial, sans-serif;
@@ -44,6 +46,7 @@ STYLE = """/* SPDX-FileCopyrightText: 2026 Matteo Beretta
     --pillola: #1f2428; --pillola-attiva: #343a40; --pillola-testo: #aab2ba;
     --ok: #8fd19b; --ok-fondo: #15251a; --caldo: #f2a48f; --caldo-fondo: #2c1813;
     --freddo: #9cc3e6; --freddo-fondo: #142131;
+    --campo: #1f2428;
   }
 }
 
@@ -338,7 +341,7 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 /* ------------------------------------------------------------ page tools (kind: tool) */
 .strumento { margin: 1.5rem 0 2rem; }
 .rt-drop { display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: 2.2rem 1rem;
-  border: 2px dashed var(--filo); border-radius: 12px; background: var(--carta); color: var(--testo);
+  border: 2px dashed var(--filo); border-radius: 12px; background: var(--campo); color: var(--testo);
   text-align: center; cursor: pointer; }
 .rt-drop.sopra, .rt-drop:focus-within { border-color: var(--accento); background: var(--attenzione-fondo); }
 .rt-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -357,7 +360,8 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .scheda-strumenti label { font-size: .92rem; }
 .scala-z { margin: .4rem 0 1.2rem; }
 .scala-z input[type=text] { width: 5.5rem; font: inherit; text-align: center; padding: .25rem .4rem;
-  border: 1px solid var(--filo); border-radius: 6px; background: var(--carta); color: var(--testo); }
+  border: 1px solid var(--filo); border-radius: 6px; background: var(--campo); color: var(--testo); }
+.scala-z input[type=text]::placeholder, .idex-cur::placeholder { color: var(--muto); }
 .scala-z input[type=text]:focus { outline: 2px solid var(--accento); outline-offset: 1px; }
 .scala-z input[type=radio] { width: 1.1rem; height: 1.1rem; accent-color: var(--accento); }
 .scala-z .obiettivo { font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -418,7 +422,7 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .scheda-idex td.temp input:disabled { opacity: .35; }
 .scheda-idex td.fit, .scheda-idex td.res { font-variant-numeric: tabular-nums; font-size: .82rem; white-space: nowrap; }
 .idex-cur { width: 4.6rem; font: inherit; font-size: .92rem; padding: .4rem .5rem; border-radius: 8px;
-            border: 1px solid var(--filo); background: var(--carta); color: #16191d; }
+            border: 1px solid var(--filo); background: var(--campo); color: var(--testo); }
 .idex-esito { margin-top: 1.4rem; }
 .idex-esito h3 { margin: 1.4rem 0 .5rem; }
 .idex-offset { font-weight: 700; font-size: 1.08rem; }
