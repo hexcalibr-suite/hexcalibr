@@ -12,9 +12,9 @@ nav_title: "Maximum volumetric flow scorecard"
 breadcrumb: "Printable card"
 description: "A printable scoring card for the maximum volumetric flow tower: pass, degrading or fail for each band, heater sag and clicks, and the suggested max volumetric speed."
 intro: |
-  Choose your file in the menu (or type the flows of a custom range), mark each band on screen or on paper, and the card suggests the **Max volumetric speed** for your filament profile. How to judge a band: [maximum volumetric flow guide](page:max-flow#how-to-read).
+  Choose your file in the menu, or type the flows of a custom range. Mark each band on screen or on paper; on screen the card applies the rule and suggests the **Max volumetric speed** for your filament profile. The [maximum volumetric flow guide](page:max-flow#how-to-read) shows how to judge a band.
 
-  Write down too: filament **brand, type, colour**, **temperature**, **hotend, nozzle, extruder**, the **tool** (IDEX: one card per tool), your **external perimeter acceleration**, **date**. A value without them is useless next month.
+  Also write down the filament **brand, type and colour**, the **temperature**, the **hotend, nozzle and extruder**, the **tool** (IDEX: one card per tool), your **external perimeter acceleration** and the **date**. Without them you will not know later what the value applies to.
 callouts:
   - kind: info
-    text: "Follows the max-flow test v1.3.0, hex column and wedge (all ten files are in the menu; the `_T0` / `_T1` files have the same bands). Judge the middle of the two long straights. The wall decides together with **Heater sag** and **Clicks**: any of them failing makes the band fail. Printed on A4: the rules on page 1, the grid on page 2."
+    text: "The card follows the max-flow test v1.3.0, with the hex column and the wedge. All ten files are in the menu, and the `_T0` / `_T1` files have the same bands as the plain ones. Judge the middle of the two long straights. A band fails when its wall is ✕, or when **Heater sag** or **Clicks** is ticked. On A4 the rules print on page 1 and the grid on page 2."
