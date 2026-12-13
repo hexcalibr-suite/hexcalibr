@@ -204,6 +204,11 @@ def walk(src, fn):
         for k in ("title", "intro", "rule_title"):
             if k in f:
                 f[k] = t(base, f[k], "scorecard " + k)
+        if "map" in f:
+            m = f["map"]
+            for k in ("alt", "caption"):
+                m[k] = t(base + "/map", m[k], "drawing " + k)
+            m["labels"] = [t(base + "/map", x, "label inside the drawing: keep it short") for x in m["labels"]]
         f["rules"] = [t(base + "/rules", x, "scoring rule") for x in f.get("rules", [])]
         for x in f["features"]:
             c = "%s/%s" % (base, x["id"])

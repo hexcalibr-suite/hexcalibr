@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13\n"
+"POT-Creation-Date: 2026-12-14\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -238,6 +238,11 @@ msgctxt "ui/band"
 msgid "Band"
 msgstr ""
 
+#. interface: open_scorecard
+msgctxt "ui/open_scorecard"
+msgid "Open the scorecard"
+msgstr ""
+
 #. interface: score_firmware
 msgctxt "ui/score_firmware"
 msgid "File (firmware, extruder):"
@@ -259,12 +264,47 @@ msgid ""
 "The band below looked as good; the rule leans higher. Check it by eye."
 msgstr ""
 
+#. interface: score_band_novalue
+msgctxt "ui/score_band_novalue"
+msgid ""
+"Suggested band: %s. Choose your file in the menu above to see its PA value."
+msgstr ""
+
 #. interface: score_band_edge
 msgctxt "ui/score_band_edge"
 msgid ""
-"This is the first or the last band: the value may lie outside the range. "
-"Print the other file of your firmware (coarse after fine, fine after "
-"coarse)."
+"This is the first or the last band: the value may lie outside the range."
+msgstr ""
+
+#. interface: score_band_low_fine
+msgctxt "ui/score_band_low_fine"
+msgid ""
+"Band 1 is PA 0, and no file goes lower. Check the temperature and the test "
+"speed, then print again."
+msgstr ""
+
+#. interface: score_band_low_coarse
+msgctxt "ui/score_band_low_coarse"
+msgid "The value is near 0: print the fine file to find it."
+msgstr ""
+
+#. interface: score_band_high_fine
+msgctxt "ui/score_band_high_fine"
+msgid ""
+"This is the last band, so the value may be higher: print the coarse file."
+msgstr ""
+
+#. interface: score_band_high_coarse
+msgctxt "ui/score_band_high_coarse"
+msgid ""
+"This is the last band of the coarse file. Check the temperature and the "
+"test speed, then print again."
+msgstr ""
+
+#. interface: score_band_odd
+msgctxt "ui/score_band_odd"
+msgid ""
+"Check the marks of band %s: L belongs below the right band and H above it."
 msgstr ""
 
 #. interface: score_band_none
@@ -8219,20 +8259,21 @@ msgstr ""
 msgctxt "pressure-advance-scorecard"
 msgid ""
 "A printable scoring card for the pressure advance test: pass, too low or "
-"too high for each probe of each band."
+"too high for each feature of each band."
 msgstr ""
 
 #. page intro
 msgctxt "pressure-advance-scorecard"
 msgid ""
-"Choose your file in the firmware menu (or type the values of a custom "
-"range), score each band on screen or on paper, and let the rule pick the "
-"value. How to judge each probe: [pressure advance "
-"guide](page:pressure-advance#how-to-read).\n"
+"Choose your file in the firmware menu, or type the values of a custom "
+"range. Score each band on screen or on paper; on screen the card applies "
+"the rule and suggests the value. The [pressure advance "
+"guide](page:pressure-advance#how-to-read) shows how to judge each feature.\n"
 "\n"
-"Write down too: **firmware**, **nozzle**, filament **brand, type, colour**, "
-"**temperature**, **test speed (98 mm/s) and acceleration**, **date**. A "
-"value without them is useless next month.\n"
+"Also write down the **firmware**, the **nozzle**, the filament **brand, "
+"type and colour**, the **temperature**, the **test speed (98 mm/s) and "
+"acceleration**, and the **date**. Without them you will not know later what "
+"the value applies to.\n"
 msgstr ""
 
 #. page breadcrumb
@@ -8243,12 +8284,11 @@ msgstr ""
 #. callout
 msgctxt "pressure-advance-scorecard"
 msgid ""
-"The columns follow the hex pinwheel model v1.3.0 (coarse and fine files are "
-"both in the firmware menu). An **L** rules a band out only on the **90° "
-"tips** and the **Straights**; an **H** rules it out in every column except "
-"**Seam** and **Inside**. Seam passes still count in a tie; **Inside** is "
-"not counted at all, because a concave corner is rounded by the bead width "
-"at any PA. Printed on A4: the rules on page 1, the whole grid on page 2."
+"The columns follow the hex pinwheel model v1.3.0, and the firmware menu "
+"lists both the coarse and the fine files. A ✓ in the **Seam** column still "
+"counts in a tie. The **Inside** column is not counted at all, because an "
+"inside corner is rounded by the line width at any PA. On A4 the rules print "
+"on page 1 and the whole grid on page 2."
 msgstr ""
 
 #. page title
@@ -8266,28 +8306,25 @@ msgstr ""
 #. page intro
 msgctxt "pressure-advance"
 msgid ""
-"A small hexagonal tower printed in **bands of 4.6 mm**, each with its own "
-"pressure advance value. Score the blade tips band by band, pick the winner "
-"with a fixed rule, and type one number into your setup.\n"
+"A small hexagonal tower printed in bands of 4.6 mm, each with its own "
+"pressure advance (PA) value. You score each band, a fixed rule picks the "
+"best one, and you type its value into your setup.\n"
 msgstr ""
 
 #. More: intro
 msgctxt "pressure-advance"
 msgid ""
-"A small hollow hexagon with three blades, printed in **bands of 4.6 mm**. "
-"Each band has its own pressure advance value, and the band number is "
-"engraved on the front. The blades end in sharp 45° and 90° tips after long "
-"straights, the hardest corners a printer meets. Too little PA makes them "
-"bulge, too much makes them dull. You score each band, pick the winner with "
-"a fixed rule, and type one number into your setup. There are two files per "
-"firmware: a **coarse** one with a wide range, and a **fine** one with small "
-"steps.\n"
+"The tower is a hollow hexagon with three blades, and each band has its "
+"number engraved on the front. The blades end in sharp tips, two at 90° and "
+"one at 45°, each after a straight. These are the hardest corners a printer "
+"meets: too little PA makes them bulge, too much makes them dull. Each "
+"firmware has two files: a **coarse** one with a wide range and a **fine** "
+"one with small steps.\n"
 "\n"
 "The tower is 43 mm tall, uses about 4.5 g of filament and prints in about "
-"14 minutes, with **no changes to your profiles**: the file sets the test "
-"speed itself. The time was measured on the author's printer, the grams are "
-"our estimate; PrusaSlicer shows the figures for your profiles after "
-"slicing.\n"
+"14 minutes. You do not change your profiles: the file sets the test speed "
+"itself. The time was measured on the author's printer and the grams are our "
+"estimate; PrusaSlicer shows the figures for your profiles after slicing.\n"
 msgstr ""
 
 #. callout
@@ -8369,8 +8406,8 @@ msgstr ""
 #. point
 msgctxt "pressure-advance/what-for"
 msgid ""
-"Find the **pressure advance** (PA) value: sharp corners, no bulges, no gaps "
-"after them."
+"Find the pressure advance (PA) value that gives sharp corners, with no "
+"bulges and no gaps after them."
 msgstr ""
 
 #. point
@@ -8400,21 +8437,20 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/what-for"
 msgid ""
-"It finds the **pressure advance** (PA) value that keeps the line width even "
-"when the nozzle slows down and speeds up: sharp corners without bulges, and "
-"no gaps after them."
+"The right value keeps the line width even while the nozzle slows down and "
+"speeds up."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "pressure-advance/what-for"
 msgid ""
-"Molten plastic in the nozzle behaves a little like toothpaste in a tube: "
-"when you squeeze, it takes a moment to come out, and when you stop, it "
-"keeps oozing. When the nozzle brakes into a corner, plastic keeps coming "
-"and piles up: the corner **bulges**. After the corner the flow arrives late "
-"and the line is thin. PA tells the firmware to push a little earlier and "
-"ease off a little earlier. Too much of it and the corners come out "
-"**rounded**, dull or with small gaps."
+"Molten plastic in the nozzle behaves a little like toothpaste in a tube. "
+"When you squeeze, it takes a moment to come out, and when you stop, it "
+"keeps oozing. So when the nozzle brakes into a corner, plastic keeps coming "
+"and the corner bulges. After the corner the flow arrives late and the line "
+"is thin. PA tells the firmware to push a little earlier and to ease off a "
+"little earlier. With too much PA the corners come out rounded or dull, or "
+"with small gaps."
 msgstr ""
 
 #. More: point
@@ -8428,23 +8464,23 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/what-for"
 msgid ""
-"Run it **after the temperature tower**: PA depends on how runny the plastic "
-"is, so tune it at the temperature you will print with."
+"**After the temperature tower** because PA depends on how runny the plastic "
+"is: tune it at the temperature you will print with."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/what-for"
 msgid ""
-"Run it **per filament**: every type, brand and sometimes colour needs its "
-"own value. And **per toolhead** on IDEX and multi-tool printers: each "
-"hotend and extruder gets its own tower and its own value."
+"**Per filament** because every type and brand, and sometimes every colour, "
+"needs its own value. **Per toolhead** because on IDEX and multi-tool "
+"printers each hotend and extruder gets its own tower and its own value."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/what-for"
 msgid ""
-"In the sequence it comes after maximum volumetric flow and **before** flow "
-"and retraction: good PA changes top surfaces and often removes most "
+"In the sequence it comes after maximum volumetric flow and before flow and "
+"retraction, because good PA changes the top surfaces and often removes most "
 "stringing by itself."
 msgstr ""
 
@@ -8470,55 +8506,39 @@ msgstr ""
 msgctxt "pressure-advance/coarse-or-fine"
 msgid ""
 "Print the **coarse** file if you know nothing about this filament or "
-"printer, then a fine pass around its best band."
+"printer, then the fine file."
 msgstr ""
 
 #. More: intro
 msgctxt "pressure-advance/coarse-or-fine"
-msgid ""
-"Every firmware and extruder has two files, both with 9 bands and the same "
-"height. Print the coarse one **only if you do not know your PA at all**."
+msgid "Both files have 9 bands and the same height."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/coarse-or-fine"
 msgid ""
-"**Fine** (the usual choice): the range most printers and filaments land in, "
-"in small steps (0.01 on Klipper and Prusa direct drive). If you have a "
-"value from your filament profile or an earlier test, start here."
+"**Fine** is the usual choice. It covers the range most printers and "
+"filaments land in, in small steps (0.01 on Klipper and Prusa direct drive). "
+"Start here if you have a value from your filament profile or from an "
+"earlier test."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/coarse-or-fine"
 msgid ""
-"**Coarse:** a range two to five times wider, sure to reach **clearly too "
-"high** in its top bands (0 → 0.20 on Klipper and Prusa direct drive). Print "
-"it for a new filament or printer you know nothing about, or to see once, "
-"plainly, what both too low and too high look like."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/coarse-or-fine"
-msgid ""
-"**Then a fine pass around the best coarse band:** print the **fine** file "
-"for your firmware and extruder. If the best coarse band lies above the fine "
-"file's range, take that band's value: the coarse result is your value."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/coarse-or-fine"
-msgid ""
-"**What too high looks like** at the top of a coarse tower: the tips are "
-"**rounded or \"eaten\"**, the wall **thins just before each tip** (the last "
-"1–2 mm of the straight look starved), and **gaps open at the line start** "
-"on the seam bump at the back."
+"**Coarse** covers a wider range (0 → 0.20 instead of 0 → 0.08 on Klipper "
+"and Prusa direct drive), so its top bands are sure to be clearly too high. "
+"It is also the file that shows you once what both too low and too high look "
+"like."
 msgstr ""
 
 #. More: point (expert)
 msgctxt "pressure-advance/coarse-or-fine"
 msgid ""
-"`--centre` uses the preset's fine step; add `--step` for another one, e.g. "
-"a quarter of it for a very fine third pass. Files are named like "
+"For a pass centred on your own value, generate a file with `--centre` "
+"([custom range](page:pressure-advance#download)). It uses the preset's fine "
+"step; add `--step` for another one, for example a quarter of it for a very "
+"fine third pass. These files are named like "
 "`pressure-advance_klipper-dd_fine_0.01-0.09.3mf`."
 msgstr ""
 
@@ -8765,44 +8785,43 @@ msgstr ""
 #. More: intro
 msgctxt "pressure-advance/download"
 msgid ""
-"There is one pair of files (coarse and fine) per **firmware family** and "
-"**extruder type**: PrusaSlicer pastes the PA command into the G-code "
-"exactly as written, so each firmware needs its own file. Every file has 9 "
-"bands; band 1 is always PA 0."
+"Each firmware family and extruder type has its own pair of files, because "
+"PrusaSlicer pastes the PA command into the G-code exactly as written. Every "
+"file has 9 bands, and band 1 is always PA 0."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/download"
 msgid ""
-"The files are named like `pressure-advance_klipper-dd_coarse_0-0.20.3mf` "
-"and `pressure-advance_klipper-dd_fine_0-0.08.3mf`: firmware and extruder, "
-"**coarse or fine**, then the PA of the bottom and top bands. The value of "
-"every band is also in the slicer: see [the "
+"File names such as `pressure-advance_klipper-dd_coarse_0-0.20.3mf` and "
+"`pressure-advance_klipper-dd_fine_0-0.08.3mf` give the firmware and "
+"extruder, coarse or fine, then the PA of the bottom and top bands. The "
+"slicer also shows the value of every band: see [the "
 "markers](page:pressure-advance#check)."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/download"
 msgid ""
-"Download the **single .3mf file**, not \"Download all\" as a ZIP: "
-"PrusaSlicer opens a ZIP's 3MF as plain geometry and the PA changes are lost."
+"Download the **single .3mf file**. \"Download all\" gives you a ZIP, and "
+"PrusaSlicer opens a ZIP's 3MF as plain geometry, without the PA changes."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/download"
 msgid ""
-"Every band is 4.6 mm tall, on a 0.6 mm floor, with a 0.8 mm cap on top: the "
-"tower is 42.8 mm tall. About 4.5 g of PETG (0.45 g per band); the file "
-"prints with 0.45 mm lines and 0.2 mm layers, and the grams assume 1.75 mm "
-"filament and no skirt."
+"The bands are 4.6 mm tall and stand on a 0.6 mm floor, with a 0.8 mm cap on "
+"top, so the tower is 42.8 mm tall. It takes about 4.5 g of PETG (0.45 g per "
+"band). The file prints with 0.45 mm lines and 0.2 mm layers, and the grams "
+"assume 1.75 mm filament and no skirt."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/download"
 msgid ""
 "The ranges are made for a **0.4 mm nozzle**. Bigger nozzles usually need "
-"**less** PA (Prusa's own values at 0.6 mm are about 60 % of those at 0.4), "
-"so the same files still cover them, at a coarser step."
+"less PA (Prusa's own values at 0.6 mm are about 60 % of those at 0.4), so "
+"the same files still cover them, at a coarser step."
 msgstr ""
 
 #. More: point (beginner)
@@ -8878,17 +8897,8 @@ msgstr ""
 #. callout
 msgctxt "pressure-advance/open-project"
 msgid ""
-"After opening, slice and look at the vertical layer slider in the Preview: "
-"it must show **one marker per band**, plus one at the top. Hovering a "
-"marker shows the PA command, for example `;CALIB pressure_advance band=3/9 "
-"pa=0.020`, `SET_PRESSURE_ADVANCE ADVANCE=0.020` and `M220 S1651`."
-msgstr ""
-
-#. callout item
-msgctxt "pressure-advance/open-project"
-msgid ""
-"On multi-extruder printer profiles (IDEX, XL, MMU) there may be a short "
-"cluster of markers per band. That is fine."
+"After opening, slice and look at the vertical layer slider in the Preview. "
+"It must show **one marker per band**, plus one at the top."
 msgstr ""
 
 #. callout item
@@ -8902,22 +8912,22 @@ msgstr ""
 #. callout item
 msgctxt "pressure-advance/open-project"
 msgid ""
-"Quick check: export the G-code and search it for `;CALIB pressure_advance`: "
-"[details in the next step](page:pressure-advance#check)."
+"What the markers must show, and a quick check in the G-code, are in [the "
+"next step](page:pressure-advance#check)."
 msgstr ""
 
 #. point
 msgctxt "pressure-advance/open-project"
 msgid ""
-"In PrusaSlicer, **File › Open project** (Ctrl+O, or ⌘O on macOS) and choose "
-"the .3mf."
+"In PrusaSlicer choose **File › Open project** (Ctrl+O, or ⌘O on macOS) and "
+"pick the .3mf."
 msgstr ""
 
 #. point
 msgctxt "pressure-advance/open-project"
 msgid ""
-"Dragging the file in? Choose **Open as project**, never **Import 3D models "
-"only**."
+"If you drag the file in instead, choose **Open as project**, never **Import "
+"3D models only**."
 msgstr ""
 
 #. point (warn)
@@ -8930,32 +8940,26 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/open-project"
 msgid ""
-"If you drag the file onto the window instead, PrusaSlicer asks what to do: "
-"choose **Open as project**. **Import 3D models only** drops the PA changes."
+"PrusaSlicer asks how to open the file each time you drag one in, unless you "
+"once ticked \"don't show again\". If you did that with the wrong choice, "
+"dragging imports without asking. Turn the question back on in **Preferences "
+"› General › Show load project dialog**."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/open-project"
 msgid ""
-"If you once ticked \"don't show again\" with the wrong choice, dragging "
-"will import silently. Turn the question back on in **Preferences › General "
-"› Show load project dialog**."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/open-project"
-msgid ""
-"The project carries **no printer, filament or print profile**: PrusaSlicer "
-"keeps yours. It only carries the tower, a few per-object settings the test "
-"needs (0.2 mm layers, 0.45 mm lines, two perimeters, both external, classic "
-"perimeter generator, no gap fill, no infill, the seam at the back, the test "
-"speed) and the PA changes."
+"The project carries no printer, filament or print profile, so PrusaSlicer "
+"keeps yours. It holds the tower, the PA changes and the per-object settings "
+"the test needs: 0.2 mm layers, 0.45 mm lines, two perimeters, both "
+"external, classic perimeter generator, no gap fill, no infill, the seam at "
+"the back and the test speed."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "pressure-advance/open-project"
 msgid ""
-"Do not scale, rotate, cut or sink the tower. The PA changes are fixed "
+"Do not scale, rotate, cut or sink the tower. The PA changes sit at fixed "
 "heights: if the tower changes size, they land in the wrong place."
 msgstr ""
 
@@ -9008,7 +9012,7 @@ msgstr ""
 
 #. point
 msgctxt "pressure-advance/check"
-msgid "Hover a marker: the PA value must go up one step per band."
+msgid "Hover the markers: the PA value must go up one step per band."
 msgstr ""
 
 #. point
@@ -9034,34 +9038,18 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/check"
 msgid ""
-"Pick **your** printer, print and filament profiles in the right-hand panel, "
-"as for any print."
+"A marker shows its custom G-code: a comment such as `;CALIB "
+"pressure_advance band=3/9 pa=0.020`, the PA command for your firmware (for "
+"example `SET_PRESSURE_ADVANCE ADVANCE=0.020`) and `M220 S1651`, which sets "
+"the test speed ([next step](page:pressure-advance#speed)). The last marker, "
+"at the top, sets the speed back with `M220 S100`."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/check"
 msgid ""
-"Click **Slice now** and switch to **Preview**. On the vertical layer slider "
-"there is a small marker at the first layer of each band."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/check"
-msgid ""
-"Hover a marker: it shows the custom G-code, a comment such as `;CALIB "
-"pressure_advance band=3/9 pa=0.020`, the command for your firmware and "
-"`M220 S1651` (the test speed, [next step](page:pressure-advance#speed)). "
-"The values must go up one step per band. The last marker, at the top, sets "
-"`M220 S100` back."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/check"
-msgid ""
-"Check that the command matches your firmware: `SET_PRESSURE_ADVANCE` for "
-"Klipper, `M572 S` for Prusa Buddy, `M900 K` for Marlin, `M572 D0 S` for "
-"RepRapFirmware. A wrong family is ignored by the printer, or stops it with "
-"an error."
+"A command from the wrong firmware family is ignored by the printer, or "
+"stops it with an error."
 msgstr ""
 
 #. More: point (expert)
@@ -9098,15 +9086,15 @@ msgstr ""
 #. point
 msgctxt "pressure-advance/speed"
 msgid ""
-"**No profile changes are needed.** The walls print at **98 mm/s**, about "
+"You change nothing in your profiles. The walls print at **98 mm/s**, about "
 "**8 mm³/s**, with your own acceleration."
 msgstr ""
 
 #. point
 msgctxt "pressure-advance/speed"
 msgid ""
-"Check it in the Preview: switch the legend to **Speed**; the walls show "
-"about **98 mm/s** in every band."
+"To check, switch the Preview legend to **Speed**: the walls show about 98 "
+"mm/s in every band."
 msgstr ""
 
 #. photo alt
@@ -9137,53 +9125,52 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/speed"
 msgid ""
-"How: the file asks PrusaSlicer for a very low wall speed (about 6 mm/s), so "
-"the slicer sees long layers and never slows them down for cooling. Every "
-"band also sends **`M220 S1651`**, a speed factor that the printer applies: "
-"6 × 16.5 ≈ 98 mm/s. `M220` works on every firmware, so it adds no new file "
-"variants."
+"How it works: the file asks PrusaSlicer for a very low wall speed, about 6 "
+"mm/s, so the slicer sees long layers and never slows them down for cooling. "
+"Every band then sends `M220 S1651`, a speed factor that the printer "
+"applies: 6 × 16.5 ≈ 98 mm/s. `M220` works on every firmware, so no extra "
+"file variants are needed."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/speed"
 msgid ""
-"The floor, the first layer and the 0.8 mm cap at the top print at **100 "
-"%**, with your own speeds."
+"The floor, the first layer and the 0.8 mm cap at the top print at 100 %, "
+"with your own speeds."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/speed"
 msgid ""
-"**Check in the Preview:** slice, and in the legend at the bottom left "
-"switch the view from **Feature type** to **Speed**: the walls show about "
-"**98 mm/s**, the same from the bottom band to the top. In **Volumetric flow "
-"rate** they show about **8 mm³/s**. The print time is the real one. This "
-"works with Klipper, Marlin and Prusa printer profiles: PrusaSlicer applies "
-"`M220` in its preview."
+"The legend is at the bottom left of the Preview: switch it from **Feature "
+"type** to **Speed**. In **Volumetric flow rate** the walls show about 8 "
+"mm³/s. The print time shown is the real one. All this holds with Klipper, "
+"Marlin and Prusa printer profiles, because PrusaSlicer applies `M220` in "
+"its preview."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/speed"
 msgid ""
-"**RepRapFirmware printer profiles:** PrusaSlicer ignores `M220` in the "
-"preview there. The legend shows the low base speed and the time is many "
-"times too long; the printer still prints at 98 mm/s."
+"**RepRapFirmware printer profiles:** there PrusaSlicer ignores `M220` in "
+"the preview, so the legend shows the low base speed and the time is many "
+"times too long. The printer still prints at 98 mm/s."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/speed"
 msgid ""
-"**Fan:** the slicer sees long layers, so the fan runs at your filament's "
-"**minimum** fan speed, with the bridge fan on the few short overhangs of "
-"the engraved numbers. That is how your big parts are cooled."
+"**Fan:** because the slicer sees long layers, the fan runs at your "
+"filament's minimum fan speed, which is how your big parts are cooled. The "
+"few short overhangs of the engraved numbers get the bridge fan speed."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "pressure-advance/speed"
 msgid ""
-"Why a fixed speed: PA only shows when the nozzle changes speed. Before, the "
-"slicer slowed a small tower like this one down to 15 mm/s, where even PA 0 "
-"looks fine."
+"Why a fixed speed: PA only shows when the nozzle changes speed. Without a "
+"fixed speed, the slicer slowed a small tower like this one down to 15 mm/s, "
+"where even PA 0 looks fine."
 msgstr ""
 
 #. More: point (expert)
@@ -9231,35 +9218,32 @@ msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/settings"
-msgid ""
-"Set the nozzle temperature to the one you chose with the [temperature "
-"tower](page:temperature-tower). PA found at another temperature is not the "
-"right one."
+msgid "A PA value found at another temperature is not the right one."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/settings"
 msgid ""
-"Use the **print profile you really print with**: the file sets the speed, "
-"but the **external-perimeter acceleration** is your profile's. **Write it "
-"down** with the test speed (on Klipper also `square_corner_velocity`): the "
-"value is valid for them."
+"The file sets the speed, but the **external-perimeter acceleration** comes "
+"from your profile. Write it down with the test speed (on Klipper, "
+"`square_corner_velocity` too): the PA value is valid for them, and a "
+"different acceleration moves the optimum."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/settings"
 msgid ""
-"**No other PA source during the print.** The **Before / After layer change "
-"G-code** must not set PA. A PA line in the filament start G-code is fine: "
-"band 1's command comes later and wins."
+"The **Before / After layer change G-code** must not set PA. A PA line in "
+"the filament start G-code is fine, because band 1's command comes later and "
+"overrides it."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/settings"
 msgid ""
-"**Sequential printing off** (it disables the per-layer commands), **spiral "
-"vase off**, **variable layer height off**. The file sets 0.2 mm layers; any "
-"first layer below 0.6 mm works."
+"Turn off **sequential printing** (it disables the per-layer commands), "
+"**spiral vase** and **variable layer height**. The file sets 0.2 mm layers; "
+"any first layer below 0.6 mm works."
 msgstr ""
 
 #. More: point
@@ -9294,18 +9278,19 @@ msgctxt "pressure-advance/print"
 msgid ""
 "**After the print, the printer keeps the top band's PA** until something "
 "sets it again. On the last layer the printer's screen shows **PA test done: "
-"restore your PA**. On Klipper, `RESTART` or `FIRMWARE_RESTART` typed in the "
-"console, or the next `SET_PRESSURE_ADVANCE`; on Marlin, a reset, and **do "
-"not `M500`** before your own value is set; on Prusa Buddy, the next print's "
-"filament start G-code sets it again."
+"restore your PA**. What sets it again: on Klipper, `RESTART` or "
+"`FIRMWARE_RESTART` typed in the console, or the next "
+"`SET_PRESSURE_ADVANCE`; on Marlin, a reset (and **do not `M500`** before "
+"your own value is set); on Prusa Buddy, the filament start G-code of the "
+"next print."
 msgstr ""
 
 #. point (warn)
 msgctxt "pressure-advance/print"
 msgid ""
-"**Close the dialog before you restart.** Mainsail rebuilds the window from "
-"the console history when it reconnects, so after a `RESTART` typed with the "
-"window still open, the window comes back. Click **Close** first, then type "
+"**Close the dialog before you restart.** Mainsail rebuilds the dialog from "
+"the console history when it reconnects, so if you type `RESTART` with the "
+"dialog still open, it comes back. Click **Close** first, then type "
 "`RESTART` once the print has finished: a restart during the print stops it."
 msgstr ""
 
@@ -9337,21 +9322,20 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/print"
 msgid ""
-"The bands are short: a band takes about a minute. Watching the corner of "
-"the right blade in the first bands, you can often see the bulge with your "
-"own eyes."
+"A band takes about a minute. If you watch tip A1 in the first bands, you "
+"can often see it bulge."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/print"
 msgid ""
-"**Klipper: a dialog in Mainsail or Fluidd.** On the last layer, a few "
-"seconds before the end, the Klipper files open a window once: **HexCalibr: "
-"PA test finished**. It only informs you. The top band's PA is still active; "
-"it goes back to your `printer.cfg` value after `RESTART` or "
+"**Klipper:** on the last layer, a few seconds before the end, the Klipper "
+"files open a dialog in Mainsail or Fluidd, once: **HexCalibr: PA test "
+"finished**. It only tells you that the top band's PA is still active. PA "
+"goes back to your `printer.cfg` value after `RESTART` or "
 "`FIRMWARE_RESTART`, typed in the console when the print has finished, or at "
-"the next print if your filament start G-code sets PA. The only button, "
-"**Close**, closes the window."
+"the next print if your filament start G-code sets PA. The dialog's only "
+"button is **Close**."
 msgstr ""
 
 #. More: point (expert)
@@ -9375,7 +9359,7 @@ msgid ""
 "The dialog uses Klipper's `RESPOND` command (`[respond]`, already in RatOS "
 "and in the Mainsail and Fluidd configuration). Without it Klipper only "
 "writes `Unknown command` in the console and the print goes on; Mainsail 2.9 "
-"or later shows the window. The macro needs `[respond]` too."
+"or later shows the dialog. The macro needs `[respond]` too."
 msgstr ""
 
 #. More: point (beginner)
@@ -9412,157 +9396,82 @@ msgstr ""
 #. point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"Follow each **convex tip** from band 1 up under raking light, and mark ✓, "
-"**L** (too low), **H** (too high) or **–** for each probe."
-msgstr ""
-
-#. photo alt
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"Top view of one band of the pressure advance tower, the front face at the "
-"bottom"
-msgstr ""
-
-#. photo caption
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"One band seen from above, front (numbers, thicker wall) at the bottom. The "
-"45° tip points to the bottom left, the right 90° tip to the right, the "
-"back-left 90° tip to the top left; the seam bump is on the back face."
+"The letters on the drawing are the columns of the card. Follow each tip "
+"from band 1 up under raking light. In each band, mark every column ✓, **L** "
+"(PA too low), **H** (PA too high) or **–** (cannot judge)."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"Open the [scorecard](page:pressure-advance-scorecard) (print it, or fill it "
-"on screen). One row per band, one column per probe. Choose your file in the "
-"firmware menu: it fills in the PA value of every band."
+"The scorecard has one row per band and one column per feature. Print it or "
+"fill it in on screen. Choosing your file in the firmware menu fills in the "
+"PA value of every band."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"Hold the tower with the **engraved numbers facing you**. Band 1 is at the "
-"**bottom** and is always **PA 0**. Each band's number is engraved on the "
-"front face, above a groove that marks where the band starts."
+"Each band's number is engraved on the front face, above the groove that "
+"marks where the band starts. Band 1 is always PA 0."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"**Read the convex probes: PA shows there.** They are the **blade tips** "
-"(the right and back-left 90° tips, the front-left 45° tip), the **last "
-"millimetre of each straight** just before a tip, and the **seam bump** on "
-"the back face. The inside corners where the blades fold back, and the three "
-"plain **120°** corners of the hexagon, are only references."
+"PA shows on the **tips**, on the **last millimetre of each straight** just "
+"before a tip, and on the seam bump. The inside corners and the 120° corners "
+"are only references."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"**Follow one convex corner from band 1 upward**, with the light raking "
-"along the face. With PA too low its edge carries a vertical **row of small "
-"blobs**; the row fades out at the right band. On the first real print "
-"(PETG, Klipper, fine file) the blobs were there in bands 1–3 and gone from "
-"band 4 (0.03) up."
+"**Raking light** means a lamp low and to the side, so that the light skims "
+"along the face. Do not judge under light from above."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"Use **raking light**: a lamp low and to the side, so the light skims along "
-"the face. Do not judge under light from above."
-msgstr ""
-
-#. More: point (beginner)
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"**Look at the corner edge-on, against a light background:** hold the tower "
-"so the tip edge is a silhouette against a window or a sheet of white paper, "
-"or photograph it like that. Blobs show as a bumpy outline; the band where "
-"the outline turns straight is your area."
+"Follow one tip from band 1 upward. With PA too low its edge carries a "
+"vertical row of small blobs, and the row fades out at the right band. On "
+"the first real print (PETG, Klipper, fine file) the blobs were there in the "
+"lowest bands and gone by band 5 (0.04)."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"Where they are, turning the tower: on the **front-right face**, a 15 mm "
-"straight into the **right 90° tip**; on the **back face**, the rear **seam "
-"bump**, then a short straight into the **back-left 90° tip**; on the "
-"**front-left face**, an 18 mm straight into the **45° tip**."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"For each band and each probe, write **✓** (pass), **L** (fails because PA "
-"is too low), **H** (fails because PA is too high) or **–** (can't judge). "
-"The next steps show what each looks like."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"One rule for every probe: **too low** piles plastic up **at and just "
-"before** the corner (bulge, blob) and leaves the line thin after it; **too "
-"high** **starves** the corner (rounded, dull, \"eaten\", small gap) and "
-"leaves the line slightly fat after it."
+"The same logic holds for every feature. PA too low piles plastic up at the "
+"corner and just before it (a bulge or a blob) and leaves the line thin "
+"after it. PA too high starves the corner, which comes out rounded, dull or "
+"with a small gap, and leaves the line slightly fat after it. The next steps "
+"show each feature in detail."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/how-to-read"
 msgid ""
 "Ignore the floor and the first layer. Judge each band **in its middle**, "
-"away from its divider groove."
+"away from the groove at its bottom."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"**\"The inside corners are filled in every band, so PA must go higher.\"** "
-"Do not judge PA at an inside corner: on the outside of a print a concave "
-"corner is always slightly rounded, by about half a line width, whatever the "
-"PA. On the first real print they looked the same in all nine bands while a "
-"tip had already found the value. That column of the scorecard is not "
-"counted."
+"**Every band looks the same:** see "
+"[Troubleshooting](page:pressure-advance#troubleshooting)."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "pressure-advance/how-to-read"
 msgid ""
-"**Every band looks identical:** PA effects are small at low speed. Reprint "
-"faster, with `--flow 12` (about 147 mm/s) or your real external-perimeter "
-"speed ([custom range](page:pressure-advance#download))."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"**Bulge and gap in the same band, at the same place,** is not a PA problem. "
-"Check the extruder first: a loose idler, backlash or slipping filament."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"**The wrong temperature or wet filament mimic PA errors.** Too hot plastic "
-"swells every corner; wet filament gives rough, uneven lines and blobs in "
-"every band. Print at the temperature chosen with the tower, with dry "
-"filament, before trusting this test."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"**Ringing (ghosting) is not PA:** waves that repeat after each corner and "
-"fade along the face come from vibrations, and are fixed with input shaping."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "pressure-advance/how-to-read"
-msgid ""
-"**The band boundary is not a defect:** the divider groove, and a faint line "
-"where the value changes, are there on purpose."
+"**The wrong temperature and wet filament look like PA errors.** Plastic "
+"that is too hot swells every corner. Wet filament gives rough, uneven lines "
+"and blobs in every band, and they can pass for the thin starts of PA too "
+"low. Print at the temperature chosen with the tower, with dry filament, "
+"before you trust this test."
 msgstr ""
 
 #. step title
@@ -9572,83 +9481,69 @@ msgstr ""
 
 #. step intro
 msgctxt "pressure-advance/choose"
-msgid "Apply the rule in this order; the on-screen card does it for you."
+msgid ""
+"The on-screen scorecard applies this rule for you. On paper, do it in this "
+"order."
 msgstr ""
 
 #. point
 msgctxt "pressure-advance/choose"
 msgid ""
-"Go up from band 1 to the **lowest band where both 90° tips stop bulging** "
-"and the long straights no longer show too-low signs."
+"Go up from band 1 to the first band that **qualifies**: both 90° tips ✓, "
+"the Straights not L, and no H on the tips, the Straights or the 120° "
+"corners."
 msgstr ""
 
 #. point
 msgctxt "pressure-advance/choose"
 msgid ""
-"Take it unless it shows too-high signs (rounded tips, gaps). **Tie** with "
-"the band above: take the **higher**."
+"That band is your value. If the band just above also qualifies, with at "
+"least as many ✓, take the higher one."
 msgstr ""
 
 #. point
 msgctxt "pressure-advance/choose"
 msgid ""
-"Best band is band 1 or the top band? The value may lie outside the range: "
-"print the other file (coarse after fine, fine after coarse)."
+"If the result is band 1 of the coarse file, print the fine one. If it is "
+"the top band of the fine file, print the coarse one."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/choose"
 msgid ""
-"Go up the tower from band 1. Find the **lowest band where both 90° tips "
-"have stopped bulging** (the row of blobs on the edge is gone) and the "
-"**long straights** are no longer thin at the start or swollen before the "
-"tip. Ignore the inside corners: they are rounded in every band."
+"In terms of what you see, a band qualifies when both 90° tips have stopped "
+"bulging and the Straights are no longer thin at the start or swollen before "
+"the tip, with no too-high signs yet: no rounded or dull tip, no gap on the "
+"45° tip, no thin end before a tip."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/choose"
 msgid ""
-"In that band and the one above, look for **too-high signs**: tips rounded, "
-"dull or \"eaten\", a gap on the 45° tip, a thin end before a tip. A gap at "
-"the seam only confirms them."
+"**Seam** and **Inside** never rule a band out: a gap at the seam only "
+"confirms too-high signs seen elsewhere. An L on the **45° tip** is allowed "
+"too, because that tip may still swell very slightly in the right band."
+msgstr ""
+
+#. More: point
+msgctxt "pressure-advance/choose"
+msgid "**In doubt between two bands?** Take the higher one."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/choose"
 msgid ""
-"**Your value is the lowest band with no bulge at the 90° tips, no too-low "
-"signs on the straights and no too-high signs on the tips or straights.** "
-"The 45° tip may still swell very slightly there: that is normal."
+"**An invented example**, with Klipper direct drive, PETG and the fine file. "
+"Bands 1 to 4 (PA 0 to 0.030) show a row of small blobs on tip A1. Band 5 "
+"(0.040) has a straight, sharp edge, and its 45° tip swells a little. Band 6 "
+"(0.050) looks just as good. Band 7 shows a thin end before the 45° tip. "
+"Bands 5 and 6 both qualify, so take the higher one: **0.050**."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/choose"
 msgid ""
-"**Tie:** if two neighbouring bands look equally good, take the **higher** "
-"one. When in doubt, lean higher."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/choose"
-msgid ""
-"If the best band is **band 1 or the top band**, the right value may lie "
-"outside the range: print the **coarse** file, which reaches much higher."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/choose"
-msgid ""
-"Example: Klipper direct drive, PETG, fine file. Bands 1 to 4 (PA 0 to "
-"0.030) show a row of small blobs on the right 90° tip. Band 5 (0.040) has a "
-"straight, sharp edge; the 45° tip swells a little. Band 6 (0.050) looks "
-"just as good. Band 7 shows a thin end before the 45° tip. Tie between 5 and "
-"6: take the higher, **0.050**."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/choose"
-msgid ""
-"**After a coarse tower:** print the **fine** file for your firmware and "
+"**After a coarse tower**, print the fine file for your firmware and "
 "extruder and score it the same way. If the coarse result lies above the "
 "fine range, keep the coarse value."
 msgstr ""
@@ -9729,8 +9624,8 @@ msgstr ""
 #. More: intro
 msgctxt "pressure-advance/apply"
 msgid ""
-"Where PA lives depends on the firmware. Setting it in the **filament** "
-"profile is usually best: the value follows the spool."
+"Where you store PA depends on the firmware. The filament profile is usually "
+"the best place, because the value then follows the spool."
 msgstr ""
 
 #. More: point
@@ -9853,39 +9748,23 @@ msgstr ""
 #. point
 msgctxt "pressure-advance/when-again"
 msgid ""
-"After a new filament, nozzle, hotend, extruder or bowden tube, a large "
-"temperature change, or new input shaper, speed or acceleration settings."
+"After a new filament type or brand (sometimes a new colour), a new nozzle "
+"size or material, a new hotend or extruder, or a different bowden tube "
+"length."
 msgstr ""
 
-#. More: point
+#. point
 msgctxt "pressure-advance/when-again"
-msgid "A new filament type or brand, sometimes a new colour."
+msgid ""
+"Also after a large change in printing temperature, a change of input shaper "
+"settings, or a big change of external-perimeter speed or acceleration."
 msgstr ""
 
 #. More: point
 msgctxt "pressure-advance/when-again"
 msgid ""
-"A new nozzle (size or material), hotend or extruder, or a different bowden "
-"tube length."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/when-again"
-msgid "A large change in printing temperature."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/when-again"
-msgid ""
-"A change of input shaper settings, or a big change of external-perimeter "
-"speed or acceleration."
-msgstr ""
-
-#. More: point
-msgctxt "pressure-advance/when-again"
-msgid ""
-"Then, in the sequence: **flow**, then **retraction**. Both read better once "
-"PA is right."
+"Next in the sequence come **flow** and then **retraction**. Both read "
+"better once PA is right."
 msgstr ""
 
 #. step title
@@ -12942,7 +12821,7 @@ msgstr ""
 
 #. scorecard intro
 msgctxt "features/pressure-advance"
-msgid "One row per band, one column per probe."
+msgid "One row per band, one column per feature."
 msgstr ""
 
 #. scorecard rule_title
@@ -12950,13 +12829,41 @@ msgctxt "features/pressure-advance"
 msgid "How the best band is chosen"
 msgstr ""
 
+#. drawing alt
+msgctxt "features/pressure-advance/map"
+msgid ""
+"Top view of one band with lettered features, the front at the bottom. A1: "
+"90° tip on the right. A2: 90° tip at the back left. B: 45° tip at the front "
+"left. C1, C2, C3: inside corners. D1 and D2: the long straights at the "
+"front right and front left. E: seam bump at the back. F1, F2, F3: plain "
+"120° corners."
+msgstr ""
+
+#. drawing caption
+msgctxt "features/pressure-advance/map"
+msgid ""
+"One band seen from above, with the engraved numbers facing you. The letters "
+"on a solid circle matter most, the outlined ones are cross-checks, and the "
+"dashed ones are not counted."
+msgstr ""
+
+#. label inside the drawing: keep it short
+msgctxt "features/pressure-advance/map"
+msgid "band numbers"
+msgstr ""
+
+#. label inside the drawing: keep it short
+msgctxt "features/pressure-advance/map"
+msgid "(front, facing you)"
+msgstr ""
+
 #. scoring rule
 msgctxt "features/pressure-advance/rules"
 msgid ""
 "Hold the tower with the engraved band numbers facing you. Score each band "
-"on its own, **in its middle**, away from the divider groove: **✓** pass, "
-"**L** fails because PA is too low (bulge, blob, filled corner), **H** fails "
-"because PA is too high (rounded, gap, slit), **–** cannot judge."
+"on its own, in its middle, away from the groove. Mark **✓** for a pass, "
+"**L** for a fail because PA is too low (bulge, blob), **H** for a fail "
+"because PA is too high (rounded, gap, slit), **–** if you cannot judge."
 msgstr ""
 
 #. scoring rule
@@ -12964,37 +12871,40 @@ msgctxt "features/pressure-advance/rules"
 msgid ""
 "Go up from band 1. A band **qualifies** when both **90° tips** are ✓, the "
 "**Straights** are not L, and there is no H on the tips, the Straights or "
-"the 120° corners. **Seam** and **Inside** never rule a band out."
+"the 120° corners (columns A, B, D and F). **Seam** and **Inside** never "
+"rule a band out."
 msgstr ""
 
 #. scoring rule
 msgctxt "features/pressure-advance/rules"
 msgid ""
 "Your value is the **lowest band that qualifies**. The 45° tip may still be "
-"L there: that is normal."
+"L there. Skip a band if the one just above it has an L on the 90° tips or "
+"the Straights: with less PA it cannot be better."
 msgstr ""
 
 #. scoring rule
 msgctxt "features/pressure-advance/rules"
 msgid ""
-"**Tie:** if the band just above also qualifies and has at least as many ✓, "
-"take that **higher** band (when in doubt, lean higher)."
+"If the band just above also qualifies and has at least as many ✓, take that "
+"**higher** band."
 msgstr ""
 
 #. scoring rule
 msgctxt "features/pressure-advance/rules"
 msgid ""
-"If the result is **band 1 or the top band**, the value may lie outside the "
-"range: print the other file of your firmware (coarse after fine, fine after "
-"coarse)."
+"If the result is **band 1 of the coarse file**, print the fine one. If it "
+"is the **top band of the fine file**, print the coarse one. If it is band 1 "
+"of the fine file or the top band of the coarse one, check the temperature "
+"and the test speed, then print again."
 msgstr ""
 
 #. scoring rule
 msgctxt "features/pressure-advance/rules"
 msgid ""
-"**Sanity check:** L marks belong at the bottom (low PA) and H marks at the "
-"top. Marks scattered at random, or L and H on the same probe of one band, "
-"point to something else: see "
+"Check the pattern: L marks belong in the low bands and H marks in the high "
+"ones. If the marks are scattered at random, or one feature shows too-low "
+"and too-high signs in the same band, the cause is something else: see "
 "[Troubleshooting](page:pressure-advance#troubleshooting)."
 msgstr ""
 
@@ -13011,9 +12921,8 @@ msgstr ""
 #. feature what
 msgctxt "features/pressure-advance/tip90"
 msgid ""
-"**Right tip** (end of the front-right face) and **back-left tip** (end of "
-"the back face): the main reading. Follow each one from band 1 up, under "
-"raking light."
+"Tips **A1** and **A2** on the drawing. They count most: follow each one "
+"from band 1 up, under raking light."
 msgstr ""
 
 #. feature pass
@@ -13062,19 +12971,9 @@ msgstr ""
 #. More: intro
 msgctxt "features/pressure-advance/tip90"
 msgid ""
-"**Two tips:** the **right blade**, at the end of the long front-right face, "
-"and the **back-left blade**, at the end of the back face. The nozzle "
-"arrives at full speed along a straight, brakes hard and turns 90°. These "
-"convex tips are **the main reading**: they behave like the 90° corners of "
-"your real parts, and PA shows on them first."
-msgstr ""
-
-#. More: point
-msgctxt "features/pressure-advance/tip90"
-msgid ""
-"**Follow one tip from band 1 upward**, with the light raking along the "
-"face. With PA too low its edge carries a **vertical row of small blobs**; "
-"the row fades out at the right band. Then check the other tip."
+"At each of these tips the nozzle arrives at full speed along a straight, "
+"brakes hard and turns 90°. They behave like the 90° corners of your real "
+"parts, and PA shows on them first."
 msgstr ""
 
 #. More: point
@@ -13087,52 +12986,24 @@ msgstr ""
 #. More: point
 msgctxt "features/pressure-advance/tip90"
 msgid ""
-"Mark ✓ only when **both** tips pass. If one bulges and the other does not, "
-"mark L: the back-left tip has a shorter straight, so it often reacts a "
-"little later."
+"If one tip bulges and the other does not, mark **L**. A2 has a shorter "
+"straight before it, so it often reacts a little later."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "features/pressure-advance/tip90"
 msgid ""
-"**Look at the tip edge-on against a light background** (a window, a sheet "
-"of white paper), or photograph it that way: the blobs stand out as a bumpy "
+"Hold the tower so that the tip is a silhouette against a window or a sheet "
+"of white paper, or photograph it that way. The blobs show as a bumpy "
 "outline, and the band where the outline turns straight is easy to spot."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "features/pressure-advance/tip90"
 msgid ""
-"Compare with band 1 first. It is printed with PA off, so its tips show you "
-"exactly what \"bulge\" looks like on your printer. Then go up until the "
-"tips look like the corner of a sheet of paper."
-msgstr ""
-
-#. More: point (expert)
-msgctxt "features/pressure-advance/tip90"
-msgid ""
-"The reading is valid for the test speed (98 mm/s) and your "
-"external-perimeter acceleration (and, on Klipper, "
-"`square_corner_velocity`). Write them down with the result: a different "
-"acceleration moves the optimum."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "features/pressure-advance/tip90"
-msgid ""
-"**Every band looks identical:** PA effects are small at low speed. Reprint "
-"faster with `--flow 12` (about 147 mm/s) or at your real external-perimeter "
-"speed ([the test speed](page:pressure-advance#speed)), staying below 0.8 × "
-"your filament's max volumetric speed."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "features/pressure-advance/tip90"
-msgid ""
-"**Wrong temperature:** plastic that is too hot also swells corners, in "
-"every band. If even the top band bulges, check that you printed at the "
-"temperature chosen with the [temperature tower](page:temperature-tower) "
-"before raising PA."
+"Start from band 1. It is printed with PA 0, so its tips show what a bulge "
+"looks like on your printer. Then go up until the tips look like the corner "
+"of a sheet of paper."
 msgstr ""
 
 #. More: photo alt
@@ -13179,50 +13050,47 @@ msgstr ""
 #. feature what
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"**Front-left blade tip**, at the end of the 18 mm front-left face: the most "
-"sensitive probe."
+"Tip **B** on the drawing, at the end of the 18 mm straight. It is the most "
+"sensitive feature."
 msgstr ""
 
 #. feature pass
 msgctxt "features/pressure-advance/tip45"
-msgid "A thin, clean point. Both faces stay flat right up to the tip."
+msgid "The tip is thin and clean. Both faces stay flat right up to it."
 msgstr ""
 
 #. feature fail_low
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"The point is fat or club-shaped, with a blob or a seam-like ridge on the "
-"tip."
+"The tip is fat or club-shaped, with a blob or a seam-like ridge on it."
 msgstr ""
 
 #. feature fail_high
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"The point is blunt, short or ragged. A small gap or hollow shows on the tip "
-"or just before it."
+"The tip is blunt, short or ragged. A small gap or hollow shows on it or "
+"just before it."
 msgstr ""
 
 #. point
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"Compare its point with the bands above and below, rather than judging it "
-"alone."
+"Compare it with the bands above and below instead of judging one band alone."
 msgstr ""
 
 #. More: intro
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"**Front-left blade,** at the end of the long front-left face (18 mm). The "
-"nozzle almost stops here before turning back, so this is the **most "
-"sensitive** probe: the last to stop bulging as PA rises, and the first to "
-"blunt when it is too high."
+"The nozzle almost stops here before turning back. That is why this tip is "
+"the last to stop bulging as PA rises, and the first to go blunt when PA is "
+"too high."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"It is normal for the 45° tip to still swell **slightly** in the band where "
-"the 90° tips already pass. Do not raise PA just for it."
+"It is normal for the 45° tip to still swell slightly in the band where the "
+"90° tips already pass. Do not raise PA just for it."
 msgstr ""
 
 #. More: point (expert)
@@ -13235,8 +13103,8 @@ msgstr ""
 #. More: point (misread)
 msgctxt "features/pressure-advance/tip45"
 msgid ""
-"A blob on the tip in **every** band, the same size, is usually not PA: look "
-"at the seam settings, or at a wipe or retraction move ending there."
+"A blob of the same size on the tip in every band is usually not PA. Look at "
+"the seam settings, or for a wipe or retraction move that ends there."
 msgstr ""
 
 #. feature name
@@ -13252,8 +13120,8 @@ msgstr ""
 #. feature what
 msgctxt "features/pressure-advance/inner"
 msgid ""
-"**Three inside corners**, where each blade folds back onto the hexagon. "
-"**Not counted:** do not judge PA here."
+"**C1**, **C2** and **C3** on the drawing: the corners where each blade "
+"folds back onto the hexagon. They are **not counted**: do not judge PA here."
 msgstr ""
 
 #. feature pass
@@ -13265,50 +13133,47 @@ msgstr ""
 #. feature fail_low
 msgctxt "features/pressure-advance/inner"
 msgid ""
-"Do not mark L here: a filled, rounded crease is the width of the bead, not "
-"PA too low."
+"Do not mark L here. A filled, rounded crease comes from the width of the "
+"line and does not mean PA is too low."
 msgstr ""
 
 #. feature fail_high
 msgctxt "features/pressure-advance/inner"
 msgid ""
-"A dark slit or gap opens in the crease, only in the top bands. It confirms "
-"an H on the tips; it never decides alone."
+"A dark slit or gap opens in the crease, only in the top bands. It only "
+"confirms an H on the tips."
 msgstr ""
 
 #. point
 msgctxt "features/pressure-advance/inner"
 msgid ""
-"Glance at them last, after the tips. If the crease looks the same in every "
-"band, that is what it should do: move on."
+"Look at them last, after the tips. A crease that looks the same in every "
+"band is what you should expect."
 msgstr ""
 
 #. More: intro
 msgctxt "features/pressure-advance/inner"
 msgid ""
-"**Three inside corners,** where each blade folds back onto the hexagon: on "
-"the **back-right face** (behind the right blade), on the **back-left "
-"face**, and on the **front face**, left of the numbers (behind the 45° "
-"blade). **Do not judge PA here, and they are not counted.** On the outside "
-"of a print a concave corner is always slightly rounded, by about half a "
-"line width: the bead cannot form a sharp inward crease, whatever the PA."
+"On the outside of a print an inside corner is always slightly rounded, by "
+"about half a line width, because the line cannot form a sharp inward crease "
+"whatever the PA."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "features/pressure-advance/inner"
 msgid ""
 "**\"The inside corners are filled in every band, so PA must go higher.\"** "
-"No: a concave corner is always rounded by the bead width. On the first real "
-"print they looked the same in all nine bands while the tips had already "
-"found the value (0.04). Read the convex tips instead."
+"They are filled at any PA. On the first real print they looked the same in "
+"all nine bands while the tips had already found the value (0.04). Read the "
+"tips."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "features/pressure-advance/inner"
 msgid ""
-"A slit in **every** band, also in band 1, is not PA too high: it is "
-"under-extrusion or a gap between the two wall lines. Check the flow and the "
-"filament diameter."
+"A slit in every band, band 1 included, does not come from PA too high. It "
+"is under-extrusion or a gap between the two wall lines: check the flow and "
+"the filament diameter."
 msgstr ""
 
 #. feature name
@@ -13324,8 +13189,8 @@ msgstr ""
 #. feature what
 msgctxt "features/pressure-advance/straight"
 msgid ""
-"**Front-right face** (15 mm) and **front-left face** (18 mm): compare the "
-"line width at both ends, in light that skims along the face."
+"Faces **D1** (15 mm) and **D2** (18 mm) on the drawing. Compare the line "
+"width at the two ends of each face, under raking light."
 msgstr ""
 
 #. feature pass
@@ -13336,8 +13201,8 @@ msgstr ""
 #. feature fail_low
 msgctxt "features/pressure-advance/straight"
 msgid ""
-"The first 3–5 mm after the plain hex corner look thin or matte (the "
-"pressure lags). The last few millimetres before the tip look swollen."
+"The first 3–5 mm after the 120° corner look thin or matte, because the "
+"pressure lags. The last few millimetres before the tip look swollen."
 msgstr ""
 
 #. feature fail_high
@@ -13350,24 +13215,23 @@ msgstr ""
 #. More: intro
 msgctxt "features/pressure-advance/straight"
 msgid ""
-"**Front-right face** (15 mm, into the right tip) and **front-left face** "
-"(18 mm, into the 45° tip). The nozzle speeds up after the previous corner "
-"and slows down into the tip: PA shows as a change in line width at both "
-"ends of the face."
+"D1 runs into tip A1, and D2 into tip B. The nozzle speeds up after the 120° "
+"corner and slows down into the tip, so PA shows as a change in line width "
+"at the two ends of the face."
 msgstr ""
 
 #. More: point
 msgctxt "features/pressure-advance/straight"
 msgid ""
-"Hold the face almost edge-on to a lamp, so the light skims along it. Look "
-"at the two ends, not the middle. The **last millimetre before the tip** is "
-"the most telling: it swells with PA too low and thins with PA too high."
+"Hold the face almost edge-on to a lamp and look at its two ends rather than "
+"its middle. The **last millimetre before the tip** tells the most: it "
+"swells with PA too low and thins with PA too high."
 msgstr ""
 
 #. More: point (expert)
 msgctxt "features/pressure-advance/straight"
 msgid ""
-"On fast profiles with high acceleration the acceleration phase is short: "
+"On fast profiles with high acceleration the acceleration phase is short, so "
 "the effect at the start of the face can be faint. If you cannot tell, mark "
 "**–**: only a clear L rules the band out."
 msgstr ""
@@ -13375,18 +13239,9 @@ msgstr ""
 #. More: point (misread)
 msgctxt "features/pressure-advance/straight"
 msgid ""
-"**Ringing or ghosting is not PA.** Ripples that repeat after each corner "
-"and fade along the face are vibrations of the printer: they are fixed with "
-"input shaping, not with PA. PA changes the **width** of the line, it does "
-"not make waves."
-msgstr ""
-
-#. More: point (misread)
-msgctxt "features/pressure-advance/straight"
-msgid ""
-"**Wet filament** gives a rough, uneven, sometimes bubbly surface in every "
-"band. It mimics the thin starts of PA too low. Dry the spool and print "
-"again."
+"**Ringing (ghosting):** ripples that repeat after each corner and fade "
+"along the face are vibrations of the printer, and input shaping fixes them. "
+"PA changes the width of the line and makes no ripples."
 msgstr ""
 
 #. feature name
@@ -13402,8 +13257,8 @@ msgstr ""
 #. feature what
 msgctxt "features/pressure-advance/seam"
 msgid ""
-"**Rear bump**, in the middle of the back face: every layer starts and ends "
-"there. It only **confirms** the corner reading."
+"The **seam bump**, **E** on the drawing, where every layer starts and ends. "
+"It only confirms what the tips show."
 msgstr ""
 
 #. feature pass
@@ -13428,9 +13283,9 @@ msgstr ""
 #. More: intro
 msgctxt "features/pressure-advance/seam"
 msgid ""
-"**Rear bump,** in the middle of the back face: a convex probe. Every layer "
-"starts and ends on its apex. Retraction and wipe also act on this spot, so "
-"the seam only **confirms** the corner reading: it never decides on its own."
+"Every layer starts and ends on the top of the bump. Retraction and wipe act "
+"on the same spot, which is why the seam only confirms and never rules a "
+"band out."
 msgstr ""
 
 #. More: point (beginner)
@@ -13444,7 +13299,7 @@ msgstr ""
 msgctxt "features/pressure-advance/seam"
 msgid ""
 "A seam that looks the same in every band is set by retraction, wipe or the "
-"seam settings, not by PA. Score it – and move on."
+"seam settings, and PA is not acting on it. Mark it **–**."
 msgstr ""
 
 #. feature name
@@ -13455,9 +13310,9 @@ msgstr ""
 #. feature what
 msgctxt "features/pressure-advance/hex120"
 msgid ""
-"**Three gentle corners:** front-right (next to the numbers), back-right and "
-"left. They should look fine over a wide range of PA: use them as a sanity "
-"check."
+"**F1**, **F2** and **F3** on the drawing, the three plain corners of the "
+"hexagon. They should look fine over a wide range of PA, so use them as a "
+"cross-check."
 msgstr ""
 
 #. feature pass
@@ -13486,10 +13341,9 @@ msgstr ""
 #. More: point (misread)
 msgctxt "features/pressure-advance/hex120"
 msgid ""
-"**The divider groove is not a defect.** At the bottom of every band a "
-"groove runs across the front face, and the wall changes slightly right "
-"where the new value starts. Judge each band in its middle, never at the "
-"groove."
+"**The groove is not a defect.** At the bottom of every band a groove runs "
+"across the front face, and the wall changes slightly where the new value "
+"starts."
 msgstr ""
 
 #. scorecard title

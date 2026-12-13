@@ -9,11 +9,11 @@ features: pressure-advance
 title: "Pressure advance scorecard"
 nav_title: "Pressure advance scorecard"
 breadcrumb: "Printable card"
-description: "A printable scoring card for the pressure advance test: pass, too low or too high for each probe of each band."
+description: "A printable scoring card for the pressure advance test: pass, too low or too high for each feature of each band."
 intro: |
-  Choose your file in the firmware menu (or type the values of a custom range), score each band on screen or on paper, and let the rule pick the value. How to judge each probe: [pressure advance guide](page:pressure-advance#how-to-read).
+  Choose your file in the firmware menu, or type the values of a custom range. Score each band on screen or on paper; on screen the card applies the rule and suggests the value. The [pressure advance guide](page:pressure-advance#how-to-read) shows how to judge each feature.
 
-  Write down too: **firmware**, **nozzle**, filament **brand, type, colour**, **temperature**, **test speed (98 mm/s) and acceleration**, **date**. A value without them is useless next month.
+  Also write down the **firmware**, the **nozzle**, the filament **brand, type and colour**, the **temperature**, the **test speed (98 mm/s) and acceleration**, and the **date**. Without them you will not know later what the value applies to.
 callouts:
   - kind: info
-    text: "The columns follow the hex pinwheel model v1.3.0 (coarse and fine files are both in the firmware menu). An **L** rules a band out only on the **90° tips** and the **Straights**; an **H** rules it out in every column except **Seam** and **Inside**. Seam passes still count in a tie; **Inside** is not counted at all, because a concave corner is rounded by the bead width at any PA. Printed on A4: the rules on page 1, the whole grid on page 2."
+    text: "The columns follow the hex pinwheel model v1.3.0, and the firmware menu lists both the coarse and the fine files. A ✓ in the **Seam** column still counts in a tie. The **Inside** column is not counted at all, because an inside corner is rounded by the line width at any PA. On A4 the rules print on page 1 and the whole grid on page 2."

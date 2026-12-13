@@ -13,12 +13,12 @@ description: "Tune pressure advance (linear advance) per filament with a small h
 sketch: sketches/pressure-advance.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
-  A small hexagonal tower printed in **bands of 4.6 mm**, each with its own pressure advance value. Score the blade tips band by band, pick the winner with a fixed rule, and type one number into your setup.
+  A small hexagonal tower printed in bands of 4.6 mm, each with its own pressure advance (PA) value. You score each band, a fixed rule picks the best one, and you type its value into your setup.
 more:
   intro: |
-    A small hollow hexagon with three blades, printed in **bands of 4.6 mm**. Each band has its own pressure advance value, and the band number is engraved on the front. The blades end in sharp 45° and 90° tips after long straights, the hardest corners a printer meets. Too little PA makes them bulge, too much makes them dull. You score each band, pick the winner with a fixed rule, and type one number into your setup. There are two files per firmware: a **coarse** one with a wide range, and a **fine** one with small steps.
+    The tower is a hollow hexagon with three blades, and each band has its number engraved on the front. The blades end in sharp tips, two at 90° and one at 45°, each after a straight. These are the hardest corners a printer meets: too little PA makes them bulge, too much makes them dull. Each firmware has two files: a **coarse** one with a wide range and a **fine** one with small steps.
 
-    The tower is 43 mm tall, uses about 4.5 g of filament and prints in about 14 minutes, with **no changes to your profiles**: the file sets the test speed itself. The time was measured on the author's printer, the grams are our estimate; PrusaSlicer shows the figures for your profiles after slicing.
+    The tower is 43 mm tall, uses about 4.5 g of filament and prints in about 14 minutes. You do not change your profiles: the file sets the test speed itself. The time was measured on the author's printer and the grams are our estimate; PrusaSlicer shows the figures for your profiles after slicing.
 callouts:
   - kind: warn
     text: "Open the file with **File › Open project**, never with **Import**: an import keeps the shape but drops the PA changes and the test speed."
@@ -44,7 +44,7 @@ steps:
   - id: what-for
     title: "What it is for, and when to run it"
     points:
-      - "Find the **pressure advance** (PA) value: sharp corners, no bulges, no gaps after them."
+      - "Find the pressure advance (PA) value that gives sharp corners, with no bulges and no gaps after them."
       - "Run it **after the temperature tower**, once **per filament** and once **per toolhead**."
     photos:
       - id: F2_overview_PETG_VC4
@@ -55,27 +55,25 @@ steps:
         shot: "DONE: _A645906, full frame, the owner's coarse PETG tower (klipper-dd coarse 0–0.200), camera square to the front (numbered) face, the right 90° tip in profile at the right edge, dark background. No ruler."
     more:
       points:
-        - "It finds the **pressure advance** (PA) value that keeps the line width even when the nozzle slows down and speeds up: sharp corners without bulges, and no gaps after them."
-        - beginner: "Molten plastic in the nozzle behaves a little like toothpaste in a tube: when you squeeze, it takes a moment to come out, and when you stop, it keeps oozing. When the nozzle brakes into a corner, plastic keeps coming and piles up: the corner **bulges**. After the corner the flow arrives late and the line is thin. PA tells the firmware to push a little earlier and ease off a little earlier. Too much of it and the corners come out **rounded**, dull or with small gaps."
+        - "The right value keeps the line width even while the nozzle slows down and speeds up."
+        - beginner: "Molten plastic in the nozzle behaves a little like toothpaste in a tube. When you squeeze, it takes a moment to come out, and when you stop, it keeps oozing. So when the nozzle brakes into a corner, plastic keeps coming and the corner bulges. After the corner the flow arrives late and the line is thin. PA tells the firmware to push a little earlier and to ease off a little earlier. With too much PA the corners come out rounded or dull, or with small gaps."
         - "Klipper, Prusa and RepRapFirmware call it **pressure advance**; Marlin calls it **linear advance** (`K` factor). It is the same idea, but the numbers are not interchangeable between firmwares."
-        - "Run it **after the temperature tower**: PA depends on how runny the plastic is, so tune it at the temperature you will print with."
-        - "Run it **per filament**: every type, brand and sometimes colour needs its own value. And **per toolhead** on IDEX and multi-tool printers: each hotend and extruder gets its own tower and its own value."
-        - "In the sequence it comes after maximum volumetric flow and **before** flow and retraction: good PA changes top surfaces and often removes most stringing by itself."
+        - "**After the temperature tower** because PA depends on how runny the plastic is: tune it at the temperature you will print with."
+        - "**Per filament** because every type and brand, and sometimes every colour, needs its own value. **Per toolhead** because on IDEX and multi-tool printers each hotend and extruder gets its own tower and its own value."
+        - "In the sequence it comes after maximum volumetric flow and before flow and retraction, because good PA changes the top surfaces and often removes most stringing by itself."
         - expert: "The result is valid for the test speed (98 mm/s, 8 mm³/s) and the external-perimeter acceleration of your profile, and it assumes input shaping is already tuned. Write both down with the value."
 
   - id: coarse-or-fine
     title: "Coarse or fine: which file first"
     points:
       - "Print the **fine** file if you already have a PA value to start from."
-      - "Print the **coarse** file if you know nothing about this filament or printer, then a fine pass around its best band."
+      - "Print the **coarse** file if you know nothing about this filament or printer, then the fine file."
     more:
-      intro: "Every firmware and extruder has two files, both with 9 bands and the same height. Print the coarse one **only if you do not know your PA at all**."
+      intro: "Both files have 9 bands and the same height."
       points:
-        - "**Fine** (the usual choice): the range most printers and filaments land in, in small steps (0.01 on Klipper and Prusa direct drive). If you have a value from your filament profile or an earlier test, start here."
-        - "**Coarse:** a range two to five times wider, sure to reach **clearly too high** in its top bands (0 → 0.20 on Klipper and Prusa direct drive). Print it for a new filament or printer you know nothing about, or to see once, plainly, what both too low and too high look like."
-        - "**Then a fine pass around the best coarse band:** print the **fine** file for your firmware and extruder. If the best coarse band lies above the fine file's range, take that band's value: the coarse result is your value."
-        - "**What too high looks like** at the top of a coarse tower: the tips are **rounded or \"eaten\"**, the wall **thins just before each tip** (the last 1–2 mm of the straight look starved), and **gaps open at the line start** on the seam bump at the back."
-        - expert: "`--centre` uses the preset's fine step; add `--step` for another one, e.g. a quarter of it for a very fine third pass. Files are named like `pressure-advance_klipper-dd_fine_0.01-0.09.3mf`."
+        - "**Fine** is the usual choice. It covers the range most printers and filaments land in, in small steps (0.01 on Klipper and Prusa direct drive). Start here if you have a value from your filament profile or from an earlier test."
+        - "**Coarse** covers a wider range (0 → 0.20 instead of 0 → 0.08 on Klipper and Prusa direct drive), so its top bands are sure to be clearly too high. It is also the file that shows you once what both too low and too high look like."
+        - expert: "For a pass centred on your own value, generate a file with `--centre` ([custom range](page:pressure-advance#download)). It uses the preset's fine step; add `--step` for another one, for example a quarter of it for a very fine third pass. These files are named like `pressure-advance_klipper-dd_fine_0.01-0.09.3mf`."
 
   - id: download
     title: "Download the right file"
@@ -96,12 +94,12 @@ steps:
       - "Get it from the {suite} page on Printables (below)."
     printables: printables-pressure-advance
     more:
-      intro: "There is one pair of files (coarse and fine) per **firmware family** and **extruder type**: PrusaSlicer pastes the PA command into the G-code exactly as written, so each firmware needs its own file. Every file has 9 bands; band 1 is always PA 0."
+      intro: "Each firmware family and extruder type has its own pair of files, because PrusaSlicer pastes the PA command into the G-code exactly as written. Every file has 9 bands, and band 1 is always PA 0."
       points:
-        - "The files are named like `pressure-advance_klipper-dd_coarse_0-0.20.3mf` and `pressure-advance_klipper-dd_fine_0-0.08.3mf`: firmware and extruder, **coarse or fine**, then the PA of the bottom and top bands. The value of every band is also in the slicer: see [the markers](page:pressure-advance#check)."
-        - "Download the **single .3mf file**, not \"Download all\" as a ZIP: PrusaSlicer opens a ZIP's 3MF as plain geometry and the PA changes are lost."
-        - "Every band is 4.6 mm tall, on a 0.6 mm floor, with a 0.8 mm cap on top: the tower is 42.8 mm tall. About 4.5 g of PETG (0.45 g per band); the file prints with 0.45 mm lines and 0.2 mm layers, and the grams assume 1.75 mm filament and no skirt."
-        - "The ranges are made for a **0.4 mm nozzle**. Bigger nozzles usually need **less** PA (Prusa's own values at 0.6 mm are about 60 % of those at 0.4), so the same files still cover them, at a coarser step."
+        - "File names such as `pressure-advance_klipper-dd_coarse_0-0.20.3mf` and `pressure-advance_klipper-dd_fine_0-0.08.3mf` give the firmware and extruder, coarse or fine, then the PA of the bottom and top bands. The slicer also shows the value of every band: see [the markers](page:pressure-advance#check)."
+        - "Download the **single .3mf file**. \"Download all\" gives you a ZIP, and PrusaSlicer opens a ZIP's 3MF as plain geometry, without the PA changes."
+        - "The bands are 4.6 mm tall and stand on a 0.6 mm floor, with a 0.8 mm cap on top, so the tower is 42.8 mm tall. It takes about 4.5 g of PETG (0.45 g per band). The file prints with 0.45 mm lines and 0.2 mm layers, and the grams assume 1.75 mm filament and no skirt."
+        - "The ranges are made for a **0.4 mm nozzle**. Bigger nozzles usually need less PA (Prusa's own values at 0.6 mm are about 60 % of those at 0.4), so the same files still cover them, at a coarser step."
         - beginner: "**Direct drive or bowden?** Follow the filament from the spool. If the extruder motor sits on the print head and pushes the filament straight into the hotend, it is **direct drive** (Prusa MK4, Core One, XL, most Klipper machines). If the motor is on the frame and pushes the filament through a long PTFE tube to the head, it is **bowden** (Prusa MINI, Ender 3 and many older printers)."
         - beginner: "**Which firmware?** Prusa MK4, MK4S, MK3.9, MK3.5, Core One, XL and MINI run **Buddy**. If you control the printer from Mainsail or Fluidd, it runs **Klipper**. Duet boards run **RepRapFirmware**. Most other printers, and the Prusa MK3/MK3S, run **Marlin**."
         - "**XL and other Buddy multi-tool printers:** `M572` has no tool number on Buddy; it applies to the **active tool**, which is the one printing the tower. So the same `buddy-dd` file works for every XL tool: assign the object to the tool you want to tune ([IDEX and multi-tool](page:pressure-advance#idex-apply))."
@@ -115,21 +113,19 @@ steps:
     callouts:
       - kind: warn
         title: "Before you print: one marker per band"
-        text: "After opening, slice and look at the vertical layer slider in the Preview: it must show **one marker per band**, plus one at the top. Hovering a marker shows the PA command, for example `;CALIB pressure_advance band=3/9 pa=0.020`, `SET_PRESSURE_ADVANCE ADVANCE=0.020` and `M220 S1651`."
+        text: "After opening, slice and look at the vertical layer slider in the Preview. It must show **one marker per band**, plus one at the top."
         items:
-          - "On multi-extruder printer profiles (IDEX, XL, MMU) there may be a short cluster of markers per band. That is fine."
           - "**No markers: do not print.** Open the file again with **File › Open project**, and check in **Preferences** that the load project dialog is on (see below)."
-          - "Quick check: export the G-code and search it for `;CALIB pressure_advance`: [details in the next step](page:pressure-advance#check)."
+          - "What the markers must show, and a quick check in the G-code, are in [the next step](page:pressure-advance#check)."
     points:
-      - "In PrusaSlicer, **File › Open project** (Ctrl+O, or ⌘O on macOS) and choose the .3mf."
-      - "Dragging the file in? Choose **Open as project**, never **Import 3D models only**."
+      - "In PrusaSlicer choose **File › Open project** (Ctrl+O, or ⌘O on macOS) and pick the .3mf."
+      - "If you drag the file in instead, choose **Open as project**, never **Import 3D models only**."
       - warn: "Opening the project replaces anything already on the plate. The PA changes belong to the plate, so print the tower **on its own**."
     more:
       points:
-        - "If you drag the file onto the window instead, PrusaSlicer asks what to do: choose **Open as project**. **Import 3D models only** drops the PA changes."
-        - "If you once ticked \"don't show again\" with the wrong choice, dragging will import silently. Turn the question back on in **Preferences › General › Show load project dialog**."
-        - "The project carries **no printer, filament or print profile**: PrusaSlicer keeps yours. It only carries the tower, a few per-object settings the test needs (0.2 mm layers, 0.45 mm lines, two perimeters, both external, classic perimeter generator, no gap fill, no infill, the seam at the back, the test speed) and the PA changes."
-        - beginner: "Do not scale, rotate, cut or sink the tower. The PA changes are fixed heights: if the tower changes size, they land in the wrong place."
+        - "PrusaSlicer asks how to open the file each time you drag one in, unless you once ticked \"don't show again\". If you did that with the wrong choice, dragging imports without asking. Turn the question back on in **Preferences › General › Show load project dialog**."
+        - "The project carries no printer, filament or print profile, so PrusaSlicer keeps yours. It holds the tower, the PA changes and the per-object settings the test needs: 0.2 mm layers, 0.45 mm lines, two perimeters, both external, classic perimeter generator, no gap fill, no infill, the seam at the back and the test speed."
+        - beginner: "Do not scale, rotate, cut or sink the tower. The PA changes sit at fixed heights: if the tower changes size, they land in the wrong place."
 
   - id: check
     title: "Check the markers"
@@ -143,7 +139,7 @@ steps:
           - "Quick check before printing: export the G-code and search it for `;CALIB pressure_advance`. All nine bands must be there, from `band=1/9 pa=0.000` up."
     points:
       - "Select **your** profiles, click **Slice now** and switch to **Preview**."
-      - "Hover a marker: the PA value must go up one step per band."
+      - "Hover the markers: the PA value must go up one step per band."
       - "Check that the command matches your firmware: `SET_PRESSURE_ADVANCE` (Klipper), `M572 S` (Prusa Buddy), `M900 K` (Marlin), `M572 D0 S` (RepRapFirmware)."
     photos:
       - id: F2_ui-slider-markers_PS29
@@ -154,10 +150,8 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, klipper-dd fine tower sliced, legend on Volumetric flow rate, 3D view and vertical slider; the band 3/9 tooltip (pa=0.020, SET_PRESSURE_ADVANCE, M220 S1651) highlighted in amber."
     more:
       points:
-        - "Pick **your** printer, print and filament profiles in the right-hand panel, as for any print."
-        - "Click **Slice now** and switch to **Preview**. On the vertical layer slider there is a small marker at the first layer of each band."
-        - "Hover a marker: it shows the custom G-code, a comment such as `;CALIB pressure_advance band=3/9 pa=0.020`, the command for your firmware and `M220 S1651` (the test speed, [next step](page:pressure-advance#speed)). The values must go up one step per band. The last marker, at the top, sets `M220 S100` back."
-        - "Check that the command matches your firmware: `SET_PRESSURE_ADVANCE` for Klipper, `M572 S` for Prusa Buddy, `M900 K` for Marlin, `M572 D0 S` for RepRapFirmware. A wrong family is ignored by the printer, or stops it with an error."
+        - "A marker shows its custom G-code: a comment such as `;CALIB pressure_advance band=3/9 pa=0.020`, the PA command for your firmware (for example `SET_PRESSURE_ADVANCE ADVANCE=0.020`) and `M220 S1651`, which sets the test speed ([next step](page:pressure-advance#speed)). The last marker, at the top, sets the speed back with `M220 S100`."
+        - "A command from the wrong firmware family is ignored by the printer, or stops it with an error."
         - expert: "The same line may appear more than once per band: on multi-extruder profiles PrusaSlicer keeps a custom G-code only if it lands exactly on a layer top, so each command is repeated on a 0.01 mm grid. That is harmless. Unlike temperature, PA acts at once, so there is no transition zone: each band is valid from its first layer."
 
   - id: speed
@@ -167,8 +161,8 @@ steps:
         title: "If you cancel the print, send M220 S100"
         text: "The file speeds the printer up with `M220`, and the cap at the top sets it back with `M220 S100`. If you **cancel** the print before the top, type **`M220 S100`** in the printer's console (or terminal): Klipper, Marlin and RepRapFirmware keep the factor, and your next print would run many times too fast. Prusa Buddy printers (MK4, Core One, XL, MINI) reset it at the next print start by themselves."
     points:
-      - "**No profile changes are needed.** The walls print at **98 mm/s**, about **8 mm³/s**, with your own acceleration."
-      - "Check it in the Preview: switch the legend to **Speed**; the walls show about **98 mm/s** in every band."
+      - "You change nothing in your profiles. The walls print at **98 mm/s**, about **8 mm³/s**, with your own acceleration."
+      - "To check, switch the Preview legend to **Speed**: the walls show about 98 mm/s in every band."
     photos:
       - id: F2_ui-speed-preview_PS29
         aspect: "1600/982"
@@ -182,12 +176,12 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, same framing as F2_ui-speed-preview_PS29, legend on Volumetric flow rate (0.41–9.0 mm³/s), walls uniform orange at about 7–8 mm³/s; legend highlighted in amber."
     more:
       points:
-        - "How: the file asks PrusaSlicer for a very low wall speed (about 6 mm/s), so the slicer sees long layers and never slows them down for cooling. Every band also sends **`M220 S1651`**, a speed factor that the printer applies: 6 × 16.5 ≈ 98 mm/s. `M220` works on every firmware, so it adds no new file variants."
-        - "The floor, the first layer and the 0.8 mm cap at the top print at **100 %**, with your own speeds."
-        - "**Check in the Preview:** slice, and in the legend at the bottom left switch the view from **Feature type** to **Speed**: the walls show about **98 mm/s**, the same from the bottom band to the top. In **Volumetric flow rate** they show about **8 mm³/s**. The print time is the real one. This works with Klipper, Marlin and Prusa printer profiles: PrusaSlicer applies `M220` in its preview."
-        - "**RepRapFirmware printer profiles:** PrusaSlicer ignores `M220` in the preview there. The legend shows the low base speed and the time is many times too long; the printer still prints at 98 mm/s."
-        - "**Fan:** the slicer sees long layers, so the fan runs at your filament's **minimum** fan speed, with the bridge fan on the few short overhangs of the engraved numbers. That is how your big parts are cooled."
-        - beginner: "Why a fixed speed: PA only shows when the nozzle changes speed. Before, the slicer slowed a small tower like this one down to 15 mm/s, where even PA 0 looks fine."
+        - "How it works: the file asks PrusaSlicer for a very low wall speed, about 6 mm/s, so the slicer sees long layers and never slows them down for cooling. Every band then sends `M220 S1651`, a speed factor that the printer applies: 6 × 16.5 ≈ 98 mm/s. `M220` works on every firmware, so no extra file variants are needed."
+        - "The floor, the first layer and the 0.8 mm cap at the top print at 100 %, with your own speeds."
+        - "The legend is at the bottom left of the Preview: switch it from **Feature type** to **Speed**. In **Volumetric flow rate** the walls show about 8 mm³/s. The print time shown is the real one. All this holds with Klipper, Marlin and Prusa printer profiles, because PrusaSlicer applies `M220` in its preview."
+        - "**RepRapFirmware printer profiles:** there PrusaSlicer ignores `M220` in the preview, so the legend shows the low base speed and the time is many times too long. The printer still prints at 98 mm/s."
+        - "**Fan:** because the slicer sees long layers, the fan runs at your filament's minimum fan speed, which is how your big parts are cooled. The few short overhangs of the engraved numbers get the bridge fan speed."
+        - beginner: "Why a fixed speed: PA only shows when the nozzle changes speed. Without a fixed speed, the slicer slowed a small tower like this one down to 15 mm/s, where even PA 0 looks fine."
         - expert: "**Another test speed:** generate a file with `--speed <your external-perimeter speed>` or `--flow <mm³/s>` ([custom range](page:pressure-advance#download)). PrusaSlicer can no longer cap the flow with your filament's **max volumetric speed**, so stay below it: use about **0.8 × your filament's max volumetric speed** (with 15 mm³/s, `--flow 12`)."
         - expert: "If the Speed view shows less than 98 mm/s, your filament's **Slow down if layer print time is below** is above 28 s, which is rare. Lower it for this print only, and do not save the change."
 
@@ -199,10 +193,10 @@ steps:
       - "Make sure nothing else sets PA during the print."
     more:
       points:
-        - "Set the nozzle temperature to the one you chose with the [temperature tower](page:temperature-tower). PA found at another temperature is not the right one."
-        - "Use the **print profile you really print with**: the file sets the speed, but the **external-perimeter acceleration** is your profile's. **Write it down** with the test speed (on Klipper also `square_corner_velocity`): the value is valid for them."
-        - "**No other PA source during the print.** The **Before / After layer change G-code** must not set PA. A PA line in the filament start G-code is fine: band 1's command comes later and wins."
-        - "**Sequential printing off** (it disables the per-layer commands), **spiral vase off**, **variable layer height off**. The file sets 0.2 mm layers; any first layer below 0.6 mm works."
+        - "A PA value found at another temperature is not the right one."
+        - "The file sets the speed, but the **external-perimeter acceleration** comes from your profile. Write it down with the test speed (on Klipper, `square_corner_velocity` too): the PA value is valid for them, and a different acceleration moves the optimum."
+        - "The **Before / After layer change G-code** must not set PA. A PA line in the filament start G-code is fine, because band 1's command comes later and overrides it."
+        - "Turn off **sequential printing** (it disables the per-layer commands), **spiral vase** and **variable layer height**. The file sets 0.2 mm layers; any first layer below 0.6 mm works."
         - "**Skirt** 0 or 1 loop. **Wipe tower** and **ooze prevention** off."
         - expert: "Klipper's documentation tests at low acceleration (`SQUARE_CORNER_VELOCITY=1 ACCEL=500`), which exaggerates the corners but tunes PA for conditions you do not print at. If you want them, type the command in the console before printing and `FIRMWARE_RESTART` afterwards: the file itself sends no motion settings."
 
@@ -210,8 +204,8 @@ steps:
     title: "Slice and print"
     points:
       - "Slice again after any change, export the G-code (or send it to the printer) and start the print."
-      - warn: "**After the print, the printer keeps the top band's PA** until something sets it again. On the last layer the printer's screen shows **PA test done: restore your PA**. On Klipper, `RESTART` or `FIRMWARE_RESTART` typed in the console, or the next `SET_PRESSURE_ADVANCE`; on Marlin, a reset, and **do not `M500`** before your own value is set; on Prusa Buddy, the next print's filament start G-code sets it again."
-      - warn: "**Close the dialog before you restart.** Mainsail rebuilds the window from the console history when it reconnects, so after a `RESTART` typed with the window still open, the window comes back. Click **Close** first, then type `RESTART` once the print has finished: a restart during the print stops it."
+      - warn: "**After the print, the printer keeps the top band's PA** until something sets it again. On the last layer the printer's screen shows **PA test done: restore your PA**. What sets it again: on Klipper, `RESTART` or `FIRMWARE_RESTART` typed in the console, or the next `SET_PRESSURE_ADVANCE`; on Marlin, a reset (and **do not `M500`** before your own value is set); on Prusa Buddy, the filament start G-code of the next print."
+      - warn: "**Close the dialog before you restart.** Mainsail rebuilds the dialog from the console history when it reconnects, so if you type `RESTART` with the dialog still open, it comes back. Click **Close** first, then type `RESTART` once the print has finished: a restart during the print stops it."
     photos:
       - id: F2_ui-end-dialog_Mainsail
         alt: "Mainsail showing the HexCalibr PA test finished dialog with its single Close button"
@@ -220,10 +214,10 @@ steps:
     more:
       points:
         - "Watch the value change at each band. **Klipper:** every `SET_PRESSURE_ADVANCE` answers in the Mainsail or Fluidd console with the new `pressure_advance` value. **RepRapFirmware:** send `M572` with no value in the console to read it. **Marlin:** many screens show the `K` value in the advanced settings menu. **Prusa Buddy:** the screen does not show it; follow the print height against the markers instead."
-        - "The bands are short: a band takes about a minute. Watching the corner of the right blade in the first bands, you can often see the bulge with your own eyes."
-        - "**Klipper: a dialog in Mainsail or Fluidd.** On the last layer, a few seconds before the end, the Klipper files open a window once: **HexCalibr: PA test finished**. It only informs you. The top band's PA is still active; it goes back to your `printer.cfg` value after `RESTART` or `FIRMWARE_RESTART`, typed in the console when the print has finished, or at the next print if your filament start G-code sets PA. The only button, **Close**, closes the window."
+        - "A band takes about a minute. If you watch tip A1 in the first bands, you can often see it bulge."
+        - "**Klipper:** on the last layer, a few seconds before the end, the Klipper files open a dialog in Mainsail or Fluidd, once: **HexCalibr: PA test finished**. It only tells you that the top band's PA is still active. PA goes back to your `printer.cfg` value after `RESTART` or `FIRMWARE_RESTART`, typed in the console when the print has finished, or at the next print if your filament start G-code sets PA. The dialog's only button is **Close**."
         - expert: "**One-click restore (optional).** Paste this macro into your `printer.cfg`, save, and restart Klipper once: `\n[gcode_macro HEXCALIBR_RESTORE]\ngcode:\n  RESPOND TYPE=command MSG=action:prompt_end\n  RESTART\n` After a test print, type `HEXCALIBR_RESTORE` in the console: it closes the dialog, then reloads `printer.cfg`, with the `pressure_advance` of every extruder and the speed factor at 100 %. The test files never run it: you run it, when the print has finished."
-        - expert: "The dialog uses Klipper's `RESPOND` command (`[respond]`, already in RatOS and in the Mainsail and Fluidd configuration). Without it Klipper only writes `Unknown command` in the console and the print goes on; Mainsail 2.9 or later shows the window. The macro needs `[respond]` too."
+        - expert: "The dialog uses Klipper's `RESPOND` command (`[respond]`, already in RatOS and in the Mainsail and Fluidd configuration). Without it Klipper only writes `Unknown command` in the console and the print goes on; Mainsail 2.9 or later shows the dialog. The macro needs `[respond]` too."
         - beginner: "Write the filament brand, colour, nozzle, test speed and acceleration on a piece of tape on the tower. In a month you will not remember which tower was which."
 
   - part: "Read it"
@@ -233,49 +227,37 @@ steps:
     points:
       - "Open the [scorecard](page:pressure-advance-scorecard) and choose your file in the firmware menu."
       - "Hold the tower with the numbers facing you: band 1, at the bottom, is PA 0."
-      - "Follow each **convex tip** from band 1 up under raking light, and mark ✓, **L** (too low), **H** (too high) or **–** for each probe."
-    photos:
-      - id: F2_layout-top_render
-        alt: "Top view of one band of the pressure advance tower, the front face at the bottom"
-        caption: "One band seen from above, front (numbers, thicker wall) at the bottom. The 45° tip points to the bottom left, the right 90° tip to the right, the back-left 90° tip to the top left; the seam bump is on the back face."
-        shot: "RENDER, already done: copy of docs/previews/pa-band-top.png (front face at the bottom). Replace with a real top-down photo of the top band only if it reads as clearly."
+      - "The letters on the drawing are the columns of the card. Follow each tip from band 1 up under raking light. In each band, mark every column ✓, **L** (PA too low), **H** (PA too high) or **–** (cannot judge)."
+    scorecard: pressure-advance-scorecard
+    map: pressure-advance
     more:
       points:
-        - "Open the [scorecard](page:pressure-advance-scorecard) (print it, or fill it on screen). One row per band, one column per probe. Choose your file in the firmware menu: it fills in the PA value of every band."
-        - "Hold the tower with the **engraved numbers facing you**. Band 1 is at the **bottom** and is always **PA 0**. Each band's number is engraved on the front face, above a groove that marks where the band starts."
-        - "**Read the convex probes: PA shows there.** They are the **blade tips** (the right and back-left 90° tips, the front-left 45° tip), the **last millimetre of each straight** just before a tip, and the **seam bump** on the back face. The inside corners where the blades fold back, and the three plain **120°** corners of the hexagon, are only references."
-        - "**Follow one convex corner from band 1 upward**, with the light raking along the face. With PA too low its edge carries a vertical **row of small blobs**; the row fades out at the right band. On the first real print (PETG, Klipper, fine file) the blobs were there in bands 1–3 and gone from band 4 (0.03) up."
-        - "Use **raking light**: a lamp low and to the side, so the light skims along the face. Do not judge under light from above."
-        - beginner: "**Look at the corner edge-on, against a light background:** hold the tower so the tip edge is a silhouette against a window or a sheet of white paper, or photograph it like that. Blobs show as a bumpy outline; the band where the outline turns straight is your area."
-        - "Where they are, turning the tower: on the **front-right face**, a 15 mm straight into the **right 90° tip**; on the **back face**, the rear **seam bump**, then a short straight into the **back-left 90° tip**; on the **front-left face**, an 18 mm straight into the **45° tip**."
-        - "For each band and each probe, write **✓** (pass), **L** (fails because PA is too low), **H** (fails because PA is too high) or **–** (can't judge). The next steps show what each looks like."
-        - "One rule for every probe: **too low** piles plastic up **at and just before** the corner (bulge, blob) and leaves the line thin after it; **too high** **starves** the corner (rounded, dull, \"eaten\", small gap) and leaves the line slightly fat after it."
-        - "Ignore the floor and the first layer. Judge each band **in its middle**, away from its divider groove."
-        - misread: "**\"The inside corners are filled in every band, so PA must go higher.\"** Do not judge PA at an inside corner: on the outside of a print a concave corner is always slightly rounded, by about half a line width, whatever the PA. On the first real print they looked the same in all nine bands while a tip had already found the value. That column of the scorecard is not counted."
-        - misread: "**Every band looks identical:** PA effects are small at low speed. Reprint faster, with `--flow 12` (about 147 mm/s) or your real external-perimeter speed ([custom range](page:pressure-advance#download))."
-        - misread: "**Bulge and gap in the same band, at the same place,** is not a PA problem. Check the extruder first: a loose idler, backlash or slipping filament."
-        - misread: "**The wrong temperature or wet filament mimic PA errors.** Too hot plastic swells every corner; wet filament gives rough, uneven lines and blobs in every band. Print at the temperature chosen with the tower, with dry filament, before trusting this test."
-        - misread: "**Ringing (ghosting) is not PA:** waves that repeat after each corner and fade along the face come from vibrations, and are fixed with input shaping."
-        - misread: "**The band boundary is not a defect:** the divider groove, and a faint line where the value changes, are there on purpose."
+        - "The scorecard has one row per band and one column per feature. Print it or fill it in on screen. Choosing your file in the firmware menu fills in the PA value of every band."
+        - "Each band's number is engraved on the front face, above the groove that marks where the band starts. Band 1 is always PA 0."
+        - "PA shows on the **tips**, on the **last millimetre of each straight** just before a tip, and on the seam bump. The inside corners and the 120° corners are only references."
+        - "**Raking light** means a lamp low and to the side, so that the light skims along the face. Do not judge under light from above."
+        - "Follow one tip from band 1 upward. With PA too low its edge carries a vertical row of small blobs, and the row fades out at the right band. On the first real print (PETG, Klipper, fine file) the blobs were there in the lowest bands and gone by band 5 (0.04)."
+        - "The same logic holds for every feature. PA too low piles plastic up at the corner and just before it (a bulge or a blob) and leaves the line thin after it. PA too high starves the corner, which comes out rounded, dull or with a small gap, and leaves the line slightly fat after it. The next steps show each feature in detail."
+        - "Ignore the floor and the first layer. Judge each band **in its middle**, away from the groove at its bottom."
+        - misread: "**Every band looks the same:** see [Troubleshooting](page:pressure-advance#troubleshooting)."
+        - misread: "**The wrong temperature and wet filament look like PA errors.** Plastic that is too hot swells every corner. Wet filament gives rough, uneven lines and blobs in every band, and they can pass for the thin starts of PA too low. Print at the temperature chosen with the tower, with dry filament, before you trust this test."
 
   - features: pressure-advance
 
   - id: choose
     title: "Choose the value"
-    intro: "Apply the rule in this order; the on-screen card does it for you."
+    intro: "The on-screen scorecard applies this rule for you. On paper, do it in this order."
     points:
-      - "Go up from band 1 to the **lowest band where both 90° tips stop bulging** and the long straights no longer show too-low signs."
-      - "Take it unless it shows too-high signs (rounded tips, gaps). **Tie** with the band above: take the **higher**."
-      - "Best band is band 1 or the top band? The value may lie outside the range: print the other file (coarse after fine, fine after coarse)."
+      - "Go up from band 1 to the first band that **qualifies**: both 90° tips ✓, the Straights not L, and no H on the tips, the Straights or the 120° corners."
+      - "That band is your value. If the band just above also qualifies, with at least as many ✓, take the higher one."
+      - "If the result is band 1 of the coarse file, print the fine one. If it is the top band of the fine file, print the coarse one."
     more:
       points:
-        - "Go up the tower from band 1. Find the **lowest band where both 90° tips have stopped bulging** (the row of blobs on the edge is gone) and the **long straights** are no longer thin at the start or swollen before the tip. Ignore the inside corners: they are rounded in every band."
-        - "In that band and the one above, look for **too-high signs**: tips rounded, dull or \"eaten\", a gap on the 45° tip, a thin end before a tip. A gap at the seam only confirms them."
-        - "**Your value is the lowest band with no bulge at the 90° tips, no too-low signs on the straights and no too-high signs on the tips or straights.** The 45° tip may still swell very slightly there: that is normal."
-        - "**Tie:** if two neighbouring bands look equally good, take the **higher** one. When in doubt, lean higher."
-        - "If the best band is **band 1 or the top band**, the right value may lie outside the range: print the **coarse** file, which reaches much higher."
-        - "Example: Klipper direct drive, PETG, fine file. Bands 1 to 4 (PA 0 to 0.030) show a row of small blobs on the right 90° tip. Band 5 (0.040) has a straight, sharp edge; the 45° tip swells a little. Band 6 (0.050) looks just as good. Band 7 shows a thin end before the 45° tip. Tie between 5 and 6: take the higher, **0.050**."
-        - "**After a coarse tower:** print the **fine** file for your firmware and extruder and score it the same way. If the coarse result lies above the fine range, keep the coarse value."
+        - "In terms of what you see, a band qualifies when both 90° tips have stopped bulging and the Straights are no longer thin at the start or swollen before the tip, with no too-high signs yet: no rounded or dull tip, no gap on the 45° tip, no thin end before a tip."
+        - "**Seam** and **Inside** never rule a band out: a gap at the seam only confirms too-high signs seen elsewhere. An L on the **45° tip** is allowed too, because that tip may still swell very slightly in the right band."
+        - "**In doubt between two bands?** Take the higher one."
+        - "**An invented example**, with Klipper direct drive, PETG and the fine file. Bands 1 to 4 (PA 0 to 0.030) show a row of small blobs on tip A1. Band 5 (0.040) has a straight, sharp edge, and its 45° tip swells a little. Band 6 (0.050) looks just as good. Band 7 shows a thin end before the 45° tip. Bands 5 and 6 both qualify, so take the higher one: **0.050**."
+        - "**After a coarse tower**, print the fine file for your firmware and extruder and score it the same way. If the coarse result lies above the fine range, keep the coarse value."
         - "Write down, next to the value: firmware, nozzle, filament, temperature, test speed (98 mm/s) and acceleration."
         - misread: "Choosing the band whose 45° tip is perfectly sharp. That is usually one band too high for your 90° corners, which are the corners of your real parts."
         - expert: "If L and H marks do not sit neatly with L at the bottom and H at the top, something other than PA varies along the tower. Check the Speed view in the Preview again: every band must show the same speed."
@@ -295,7 +277,7 @@ steps:
         caption: "Filament Settings › Custom G-code › Start G-code: one line sets PA for this filament, here SET_PRESSURE_ADVANCE EXTRUDER=extruder ADVANCE=0.04 (Klipper)."
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, Filament Settings › Custom G-code, Start G-code with SET_PRESSURE_ADVANCE EXTRUDER=extruder ADVANCE=0.04 (the owner's preset, untouched); that line highlighted in amber."
     more:
-      intro: "Where PA lives depends on the firmware. Setting it in the **filament** profile is usually best: the value follows the spool."
+      intro: "Where you store PA depends on the firmware. The filament profile is usually the best place, because the value then follows the spool."
       points:
         - "**Klipper, for one value on the printer:** in `printer.cfg`, under `[extruder]`, set `pressure_advance: 0.050` (on IDEX, `[extruder1]` for the second toolhead), then `FIRMWARE_RESTART`."
         - "**Klipper, per filament (recommended):** in PrusaSlicer, **Filament Settings › Custom G-code › Start G-code**, add `SET_PRESSURE_ADVANCE ADVANCE=0.050`. Save it as your own filament preset."
@@ -320,14 +302,11 @@ steps:
   - id: when-again
     title: "When to run it again"
     points:
-      - "After a new filament, nozzle, hotend, extruder or bowden tube, a large temperature change, or new input shaper, speed or acceleration settings."
+      - "After a new filament type or brand (sometimes a new colour), a new nozzle size or material, a new hotend or extruder, or a different bowden tube length."
+      - "Also after a large change in printing temperature, a change of input shaper settings, or a big change of external-perimeter speed or acceleration."
     more:
       points:
-        - "A new filament type or brand, sometimes a new colour."
-        - "A new nozzle (size or material), hotend or extruder, or a different bowden tube length."
-        - "A large change in printing temperature."
-        - "A change of input shaper settings, or a big change of external-perimeter speed or acceleration."
-        - "Then, in the sequence: **flow**, then **retraction**. Both read better once PA is right."
+        - "Next in the sequence come **flow** and then **retraction**. Both read better once PA is right."
 
   - id: share
     title: "Share your result"

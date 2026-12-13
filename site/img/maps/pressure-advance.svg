@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -52 776 818">
+<path class="m-corpo" fill-rule="evenodd" d="M131 67 L268 67 C300 67 315 43 342 43 C369 43 384 67 412 67 L483 67 L553 189 L658 250 L483 554 L304 554 L271 675 L61 310 L131 189 Z M152 88 L272 88 C304 88 318 64 342 64 C366 64 380 88 412 88 L471 88 L540 204 L631 257 L483 513 L295 513 L265 622 L85 310 L152 195 Z"/>
+<path class="m-tratti" d="M644 274 L497 530 M78 339 L258 652"/>
+<g class="m-p"><path d="M712 236 L662 249"/><circle cx="712" cy="236" r="27"/><text x="712" y="245">A1</text></g>
+<g class="m-p"><path d="M88 28 L126 62"/><circle cx="88" cy="28" r="27"/><text x="88" y="37">A2</text></g>
+<g class="m-p"><path d="M262 732 L270 682"/><circle cx="262" cy="732" r="27"/><text x="262" y="741">B</text></g>
+<g class="m-p"><path d="M628 432 L578 405"/><circle cx="628" cy="432" r="27"/><text x="628" y="441">D1</text></g>
+<g class="m-p"><path d="M108 528 L160 496"/><circle cx="108" cy="528" r="27"/><text x="108" y="537">D2</text></g>
+<g class="m-c"><path d="M342 -18 L342 36"/><circle cx="342" cy="-18" r="27"/><text x="342" y="-9">E</text></g>
+<g class="m-c"><path d="M528 596 L489 559"/><circle cx="528" cy="596" r="27"/><text x="528" y="605">F1</text></g>
+<g class="m-c"><path d="M524 28 L488 62"/><circle cx="524" cy="28" r="27"/><text x="524" y="37">F2</text></g>
+<g class="m-c"><path d="M4 310 L54 310"/><circle cx="4" cy="310" r="27"/><text x="4" y="319">F3</text></g>
+<g class="m-n"><path d="M608 158 L560 186"/><circle cx="608" cy="158" r="27"/><text x="608" y="167">C1</text></g>
+<g class="m-n"><path d="M76 172 L124 188"/><circle cx="76" cy="172" r="27"/><text x="76" y="181">C2</text></g>
+<g class="m-n"><path d="M338 612 L308 560"/><circle cx="338" cy="612" r="27"/><text x="338" y="621">C3</text></g>
+<path class="m-freccia" d="M432 650 L432 566 M424 580 L432 564 L440 580"/>
+<text class="m-scritta m-forte" x="432" y="676">{0}</text>
+<text class="m-scritta" x="432" y="702">{1}</text>
+</svg>

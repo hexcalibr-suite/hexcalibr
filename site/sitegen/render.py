@@ -295,7 +295,10 @@ SCORE = """
 # and no counted probe but the seam is too high (retraction and wipe act on the
 # seam too: it never rules a band out); an L on the 45 degree tip or the 120
 # degree corners does not rule a band out either; the lowest qualifying band wins, unless the band just above also
-# qualifies with at least as many passes (tie: lean higher). Columns of weight
+# qualifies with at least as many passes (tie: lean higher). A band is skipped
+# when the one just above is too low on the 90 degree tips or the straights: with
+# less PA it cannot be better. An L further up, or an H below the pick, is out of
+# order and the card asks to check that mark. Columns of weight
 # "confirms" (data-count="0", v1.2.1: the inside corners, always rounded by the
 # bead width whatever the PA) cycle like the others but are never counted:
 # no passes, no tie-break, no veto. Band 1 or the top band means the range must be shifted. With a
@@ -313,9 +316,12 @@ SCORE_BANDS = """
   function value(r) { return r.querySelector('.temp input').value.trim().replace(',', '.'); }
   function fmt(x) { return String(parseFloat(x.toFixed(5))); }
   function qualifies(s) {
-    if (s.tip90 !== 'P' || s.straight === 'L') { return false; }
-    for (var k in s) { if (s[k] === 'H' && k !== 'seam') { return false; } }
-    return true;
+    return s.tip90 === 'P' && !low(s) && !high(s);
+  }
+  function low(s) { return s.tip90 === 'L' || s.straight === 'L'; }
+  function high(s) {
+    for (var k in s) { if (s[k] === 'H' && k !== 'seam') { return true; } }
+    return false;
   }
   function score() {
     var info = rows.filter(function (r) { return !r.hidden; }).map(function (r) {
@@ -328,11 +334,16 @@ SCORE_BANDS = """
       });
       r.querySelector('.voto').textContent = any ? p : '';
       r.classList.remove('migliore');
-      return { r: r, p: p, any: any, ok: any && qualifies(s) };
+      return { r: r, p: p, any: any, ok: any && qualifies(s), low: low(s), high: high(s) };
     });
     var out = document.getElementById('esito'), fine = document.getElementById('fine');
     out.textContent = ''; fine.textContent = '';
     if (!info.some(function (x) { return x.any; })) { return; }
+    function under(i) { return i + 1 < info.length && info[i + 1].low; }
+    // skip the bands just under an L, unless nothing else is left: then the card asks to check it
+    if (info.some(function (x, i) { return x.ok && !under(i); })) {
+      info.forEach(function (x, i) { if (under(i)) { x.ok = false; } });
+    }
     var k = -1;
     for (var i = 0; i < info.length; i++) { if (info[i].ok) { k = i; break; } }
     if (k < 0) { out.textContent = words.none; return; }
@@ -340,10 +351,15 @@ SCORE_BANDS = """
     if (k + 1 < info.length && info[k + 1].ok && info[k + 1].p >= info[k].p) { k++; tie = true; }
     var pick = info[k];
     pick.r.classList.add('migliore');
+    var odd = info.filter(function (x, i) { return i > k ? x.low : i < k && x.high; })
+                  .map(function (x) { return rows.indexOf(x.r) + 1; });
     var v = value(pick.r);
-    out.textContent = words.best.replace('%s', rows.indexOf(pick.r) + 1).replace('%s', v || '?') +
+    // first or last band: what to do next depends on the file (coarse or fine)
+    var end = k === 0 ? 'low' : (k === info.length - 1 ? 'high' : '');
+    out.textContent = (v ? words.best : words.novalue).replace('%s', rows.indexOf(pick.r) + 1).replace('%s', v) +
                       (tie ? ' ' + words.tie : '') +
-                      (k === 0 || k === info.length - 1 ? ' ' + words.edge : '');
+                      (end ? ' ' + (words[end + '_' + vari] || words.edge) : '') +
+                      (odd.length ? ' ' + words.odd.replace('%s', odd.join(', ')) : '');
     if (!words.fine || !fw || k === 0 || k === info.length - 1) { return; }
     var here = parseFloat(value(pick.r)), below = parseFloat(value(info[k - 1].r));
     var step = here - below;
@@ -1496,7 +1512,8 @@ class Site:
             if x.get("points"):
                 body.append(self.points(x["points"]))
             body.append(self.more(x.get("more")))
-            out.append(self.step(x["id"], x["name"], n if start else None, "".join(body),
+            title = "%s · %s" % (x["letter"], x["name"]) if x.get("letter") else x["name"]
+            out.append(self.step(x["id"], title, n if start else None, "".join(body),
                                  x.get("photos", [])))
         return out, n
 
@@ -1510,6 +1527,24 @@ class Site:
         svg = re.sub(r"<title>.*?</title>", "", svg, flags=re.S)
         svg = svg.replace("<svg ", "<svg focusable=\"false\" ", 1)
         return "<div class=\"schizzo\" aria-hidden=\"true\">%s</div>" % svg
+
+    def map(self, fs):
+        """The lettered top view of a tower (`map:` of a features file): one letter
+        per scorecard column (`letter:`). Inlined from img/, so that its colours
+        follow the theme and its words ({0}, {1}...) the language."""
+        m = fs["map"]
+        with open(os.path.join(self.photos_dir, m["svg"]), encoding="utf-8") as f:
+            svg = f.read().strip()
+        for i, text in enumerate(m["labels"]):
+            svg = svg.replace("{%d}" % i, _e(self.plain(text)))
+        svg = svg.replace("<svg ", "<svg focusable=\"false\" role=\"img\" aria-label=\"%s\" " % _e(self.plain(m["alt"])), 1)
+        return "<figure class=\"mappa\">%s<figcaption>%s</figcaption></figure>" % (svg, self.md(m["caption"]))
+
+    @staticmethod
+    def column(x):
+        """A scorecard column head: its letter on the drawing, then its short name."""
+        short = _e(x.get("short", x["name"]))
+        return "<b class=\"lettera\">%s</b> %s" % (_e(x["letter"]), short) if x.get("letter") else short
 
     # ---------------------------------------------------------------- pages
     def page(self, pid):
@@ -1577,6 +1612,11 @@ class Site:
                 body.append(self.table(st["table"]))
             if st.get("points"):
                 body.append(self.points(st["points"]))
+            if st.get("scorecard"):
+                body.append("<div class=\"scarica\"><a class=\"bottone\" href=\"%s\">%s</a></div>"
+                            % (page_file(st["scorecard"]), _e(self.T("open_scorecard"))))
+            if st.get("map"):
+                body.append(self.map(self.features[st["map"]]))
             if st.get("ladder"):
                 body.append(self.ladder(st["ladder"]))
             if st.get("flowpick"):
@@ -1752,6 +1792,9 @@ class Site:
                  "-": self.T("state_na"), "empty": self.T("state_empty"),
                  "best": self.T("score_band_best"), "tie": self.T("score_band_tie"),
                  "edge": self.T("score_band_edge"), "none": self.T("score_band_none"),
+                 "odd": self.T("score_band_odd"), "novalue": self.T("score_band_novalue"),
+                 "low_fine": self.T("score_band_low_fine"), "low_coarse": self.T("score_band_low_coarse"),
+                 "high_fine": self.T("score_band_high_fine"), "high_coarse": self.T("score_band_high_coarse"),
                  "fine": self.T("score_band_fine") if self.generator else "",
                  # the command stays out of the page while the generator is private
                  "cmd": "python3 -I calib.py pressure-advance" if self.generator else ""}
@@ -1775,6 +1818,8 @@ class Site:
                     _e(self.T("state_na")),
                     "".join("<span class=\"nc\"><i>%s</i>: %s</span>"
                             % (_e(x.get("short", x["name"])), _e(self.T("score_not_counted"))) for x in nc)))
+        if fs.get("map"):
+            r.append(self.map(fs))
         r.append("<div class=\"scheda-wrap\"><table class=\"scheda scheda-pa\" id=\"scheda\" data-words=\"%s\" "
                  "data-presets=\"%s\">"
                  % (_e(json.dumps(words, ensure_ascii=False)), _e(json.dumps(presets))))
@@ -1782,11 +1827,11 @@ class Site:
         for x in feats:
             if x in nc:
                 r.append("<th scope=\"col\" class=\"nc\" title=\"%s – %s\">%s</th>"
-                         % (_e(self.plain(x["name"])), _e(self.T("score_not_counted")), _e(x.get("short", x["name"]))))
+                         % (_e(self.plain(x["name"])), _e(self.T("score_not_counted")), self.column(x)))
             else:
                 r.append("<th scope=\"col\" title=\"%s\" class=\"%s\">%s</th>"
                          % (_e(self.plain(x["name"])), "secondaria" if x.get("weight") == "check" else "",
-                            _e(x.get("short", x["name"]))))
+                            self.column(x)))
         r.append("<th scope=\"col\">%s</th><th scope=\"col\">%s</th></tr></thead><tbody>"
                  % (_e(self.T("score_passes")), _e(self.T("score_notes"))))
         # band 1 is the bottom of the tower: the card lists it at the top, like the scoring order

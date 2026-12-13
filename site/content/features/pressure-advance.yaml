@@ -21,15 +21,22 @@ status: "pressure advance v1.3.0 (hex pinwheel, coarse and fine)"
 scoring: bands
 
 title: "Pressure advance scorecard"
-intro: "One row per band, one column per probe."
+intro: "One row per band, one column per feature."
+# the lettered top view (guide, scorecard on screen and in print): one `letter:`
+# per column, in column order; H, L and P are the card's marks, never letters
+map:
+  svg: maps/pressure-advance.svg
+  alt: "Top view of one band with lettered features, the front at the bottom. A1: 90° tip on the right. A2: 90° tip at the back left. B: 45° tip at the front left. C1, C2, C3: inside corners. D1 and D2: the long straights at the front right and front left. E: seam bump at the back. F1, F2, F3: plain 120° corners."
+  caption: "One band seen from above, with the engraved numbers facing you. The letters on a solid circle matter most, the outlined ones are cross-checks, and the dashed ones are not counted."
+  labels: ["band numbers", "(front, facing you)"]
 rule_title: "How the best band is chosen"
 rules:
-  - "Hold the tower with the engraved band numbers facing you. Score each band on its own, **in its middle**, away from the divider groove: **✓** pass, **L** fails because PA is too low (bulge, blob, filled corner), **H** fails because PA is too high (rounded, gap, slit), **–** cannot judge."
-  - "Go up from band 1. A band **qualifies** when both **90° tips** are ✓, the **Straights** are not L, and there is no H on the tips, the Straights or the 120° corners. **Seam** and **Inside** never rule a band out."
-  - "Your value is the **lowest band that qualifies**. The 45° tip may still be L there: that is normal."
-  - "**Tie:** if the band just above also qualifies and has at least as many ✓, take that **higher** band (when in doubt, lean higher)."
-  - "If the result is **band 1 or the top band**, the value may lie outside the range: print the other file of your firmware (coarse after fine, fine after coarse)."
-  - "**Sanity check:** L marks belong at the bottom (low PA) and H marks at the top. Marks scattered at random, or L and H on the same probe of one band, point to something else: see [Troubleshooting](page:pressure-advance#troubleshooting)."
+  - "Hold the tower with the engraved band numbers facing you. Score each band on its own, in its middle, away from the groove. Mark **✓** for a pass, **L** for a fail because PA is too low (bulge, blob), **H** for a fail because PA is too high (rounded, gap, slit), **–** if you cannot judge."
+  - "Go up from band 1. A band **qualifies** when both **90° tips** are ✓, the **Straights** are not L, and there is no H on the tips, the Straights or the 120° corners (columns A, B, D and F). **Seam** and **Inside** never rule a band out."
+  - "Your value is the **lowest band that qualifies**. The 45° tip may still be L there. Skip a band if the one just above it has an L on the 90° tips or the Straights: with less PA it cannot be better."
+  - "If the band just above also qualifies and has at least as many ✓, take that **higher** band."
+  - "If the result is **band 1 of the coarse file**, print the fine one. If it is the **top band of the fine file**, print the coarse one. If it is band 1 of the fine file or the top band of the coarse one, check the temperature and the test speed, then print again."
+  - "Check the pattern: L marks belong in the low bands and H marks in the high ones. If the marks are scattered at random, or one feature shows too-low and too-high signs in the same band, the cause is something else: see [Troubleshooting](page:pressure-advance#troubleshooting)."
 
 # For the scorecard's firmware menu: band 1 (bottom, always PA 0) first,
 # nine bands (pressure_advance.toml [presets], 0.4 mm nozzle), the coarse and
@@ -120,10 +127,11 @@ presets:
 
 features:
   - id: tip90
+    letter: A
     name: "90° blade tips"
     short: "90° tips"
     weight: primary
-    what: "**Right tip** (end of the front-right face) and **back-left tip** (end of the back face): the main reading. Follow each one from band 1 up, under raking light."
+    what: "Tips **A1** and **A2** on the drawing. They count most: follow each one from band 1 up, under raking light."
     pass: "Both tips are sharp, straight vertical edges. The two faces meet in a crisp line, with no swelling and no notch."
     fail_low: "The tip bulges outwards: a rounded, swollen edge or a vertical row of small blobs, often with a slight bump just before it on the long face."
     fail_high: "The tip is rounded off or \"eaten\": a dull, sunken edge. The last 1–2 mm before the tip look thin or gappy."
@@ -136,16 +144,12 @@ features:
         caption: "Against a light background the tip's outline is easy to read. Author's coarse PETG tower (PA 0 → 0.20): straight up to band 5, ragged from band 6 up, where PA is too high and eats the tip. With PA too low the same outline would be bumpy in the lowest bands instead."
         shot: "DONE from _A645952 (2026-10-09, owner's coarse PETG tower, klipper-dd coarse 0–0.200): front face with the band numbers, light panel behind, 3:4 crop. It shows the too-high side; a version with the blob row of a too-low tower (the fine PETG tower) would be a plus."
     more:
-      intro: "**Two tips:** the **right blade**, at the end of the long front-right face, and the **back-left blade**, at the end of the back face. The nozzle arrives at full speed along a straight, brakes hard and turns 90°. These convex tips are **the main reading**: they behave like the 90° corners of your real parts, and PA shows on them first."
+      intro: "At each of these tips the nozzle arrives at full speed along a straight, brakes hard and turns 90°. They behave like the 90° corners of your real parts, and PA shows on them first."
       points:
-        - "**Follow one tip from band 1 upward**, with the light raking along the face. With PA too low its edge carries a **vertical row of small blobs**; the row fades out at the right band. Then check the other tip."
         - "Look straight down the tip edge, as if sighting along a ruler. Then look from the side and imagine a set square on the tip."
-        - "Mark ✓ only when **both** tips pass. If one bulges and the other does not, mark L: the back-left tip has a shorter straight, so it often reacts a little later."
-        - beginner: "**Look at the tip edge-on against a light background** (a window, a sheet of white paper), or photograph it that way: the blobs stand out as a bumpy outline, and the band where the outline turns straight is easy to spot."
-        - beginner: "Compare with band 1 first. It is printed with PA off, so its tips show you exactly what \"bulge\" looks like on your printer. Then go up until the tips look like the corner of a sheet of paper."
-        - expert: "The reading is valid for the test speed (98 mm/s) and your external-perimeter acceleration (and, on Klipper, `square_corner_velocity`). Write them down with the result: a different acceleration moves the optimum."
-        - misread: "**Every band looks identical:** PA effects are small at low speed. Reprint faster with `--flow 12` (about 147 mm/s) or at your real external-perimeter speed ([the test speed](page:pressure-advance#speed)), staying below 0.8 × your filament's max volumetric speed."
-        - misread: "**Wrong temperature:** plastic that is too hot also swells corners, in every band. If even the top band bulges, check that you printed at the temperature chosen with the [temperature tower](page:temperature-tower) before raising PA."
+        - "If one tip bulges and the other does not, mark **L**. A2 has a shorter straight before it, so it often reacts a little later."
+        - beginner: "Hold the tower so that the tip is a silhouette against a window or a sheet of white paper, or photograph it that way. The blobs show as a bumpy outline, and the band where the outline turns straight is easy to spot."
+        - beginner: "Start from band 1. It is printed with PA 0, so its tips show what a bulge looks like on your printer. Then go up until the tips look like the corner of a sheet of paper."
       photos:
         - id: F2_coarse-ok_PETG_VC4
           aspect: "3/2"
@@ -159,73 +163,77 @@ features:
           shot: "DONE from _A645905, same crop size and framing as F2_coarse-ok_PETG_VC4, centred on band 8, the top of the tower just in frame."
 
   - id: tip45
+    letter: B
     name: "45° blade tip"
     short: "45° tip"
     weight: primary
-    what: "**Front-left blade tip**, at the end of the 18 mm front-left face: the most sensitive probe."
-    pass: "A thin, clean point. Both faces stay flat right up to the tip."
-    fail_low: "The point is fat or club-shaped, with a blob or a seam-like ridge on the tip."
-    fail_high: "The point is blunt, short or ragged. A small gap or hollow shows on the tip or just before it."
+    what: "Tip **B** on the drawing, at the end of the 18 mm straight. It is the most sensitive feature."
+    pass: "The tip is thin and clean. Both faces stay flat right up to it."
+    fail_low: "The tip is fat or club-shaped, with a blob or a seam-like ridge on it."
+    fail_high: "The tip is blunt, short or ragged. A small gap or hollow shows on it or just before it."
     points:
-      - "Compare its point with the bands above and below, rather than judging it alone."
+      - "Compare it with the bands above and below instead of judging one band alone."
     more:
-      intro: "**Front-left blade,** at the end of the long front-left face (18 mm). The nozzle almost stops here before turning back, so this is the **most sensitive** probe: the last to stop bulging as PA rises, and the first to blunt when it is too high."
+      intro: "The nozzle almost stops here before turning back. That is why this tip is the last to stop bulging as PA rises, and the first to go blunt when PA is too high."
       points:
-        - beginner: "It is normal for the 45° tip to still swell **slightly** in the band where the 90° tips already pass. Do not raise PA just for it."
+        - beginner: "It is normal for the 45° tip to still swell slightly in the band where the 90° tips already pass. Do not raise PA just for it."
         - expert: "Use it as the early warning for too high: when it starts to look blunt or gapped, the band above your choice is already too much."
-        - misread: "A blob on the tip in **every** band, the same size, is usually not PA: look at the seam settings, or at a wipe or retraction move ending there."
+        - misread: "A blob of the same size on the tip in every band is usually not PA. Look at the seam settings, or for a wipe or retraction move that ends there."
 
   - id: inner
+    letter: C
     name: "Inside corners"
     short: "Inside"
     weight: confirms
-    what: "**Three inside corners**, where each blade folds back onto the hexagon. **Not counted:** do not judge PA here."
+    what: "**C1**, **C2** and **C3** on the drawing: the corners where each blade folds back onto the hexagon. They are **not counted**: do not judge PA here."
     pass: "A slightly rounded crease, the same in every band. That is normal at any PA."
-    fail_low: "Do not mark L here: a filled, rounded crease is the width of the bead, not PA too low."
-    fail_high: "A dark slit or gap opens in the crease, only in the top bands. It confirms an H on the tips; it never decides alone."
+    fail_low: "Do not mark L here. A filled, rounded crease comes from the width of the line and does not mean PA is too low."
+    fail_high: "A dark slit or gap opens in the crease, only in the top bands. It only confirms an H on the tips."
     points:
-      - "Glance at them last, after the tips. If the crease looks the same in every band, that is what it should do: move on."
+      - "Look at them last, after the tips. A crease that looks the same in every band is what you should expect."
     more:
-      intro: "**Three inside corners,** where each blade folds back onto the hexagon: on the **back-right face** (behind the right blade), on the **back-left face**, and on the **front face**, left of the numbers (behind the 45° blade). **Do not judge PA here, and they are not counted.** On the outside of a print a concave corner is always slightly rounded, by about half a line width: the bead cannot form a sharp inward crease, whatever the PA."
+      intro: "On the outside of a print an inside corner is always slightly rounded, by about half a line width, because the line cannot form a sharp inward crease whatever the PA."
       points:
-        - misread: "**\"The inside corners are filled in every band, so PA must go higher.\"** No: a concave corner is always rounded by the bead width. On the first real print they looked the same in all nine bands while the tips had already found the value (0.04). Read the convex tips instead."
-        - misread: "A slit in **every** band, also in band 1, is not PA too high: it is under-extrusion or a gap between the two wall lines. Check the flow and the filament diameter."
+        - misread: "**\"The inside corners are filled in every band, so PA must go higher.\"** They are filled at any PA. On the first real print they looked the same in all nine bands while the tips had already found the value (0.04). Read the tips."
+        - misread: "A slit in every band, band 1 included, does not come from PA too high. It is under-extrusion or a gap between the two wall lines: check the flow and the filament diameter."
 
   - id: straight
+    letter: D
     name: "Long straights (speed change)"
     short: "Straights"
     weight: primary
-    what: "**Front-right face** (15 mm) and **front-left face** (18 mm): compare the line width at both ends, in light that skims along the face."
+    what: "Faces **D1** (15 mm) and **D2** (18 mm) on the drawing. Compare the line width at the two ends of each face, under raking light."
     pass: "Even line width and sheen along the whole face."
-    fail_low: "The first 3–5 mm after the plain hex corner look thin or matte (the pressure lags). The last few millimetres before the tip look swollen."
+    fail_low: "The first 3–5 mm after the 120° corner look thin or matte, because the pressure lags. The last few millimetres before the tip look swollen."
     fail_high: "The start of the face looks slightly swollen. The end before the tip looks thin or dull."
     more:
-      intro: "**Front-right face** (15 mm, into the right tip) and **front-left face** (18 mm, into the 45° tip). The nozzle speeds up after the previous corner and slows down into the tip: PA shows as a change in line width at both ends of the face."
+      intro: "D1 runs into tip A1, and D2 into tip B. The nozzle speeds up after the 120° corner and slows down into the tip, so PA shows as a change in line width at the two ends of the face."
       points:
-        - "Hold the face almost edge-on to a lamp, so the light skims along it. Look at the two ends, not the middle. The **last millimetre before the tip** is the most telling: it swells with PA too low and thins with PA too high."
-        - expert: "On fast profiles with high acceleration the acceleration phase is short: the effect at the start of the face can be faint. If you cannot tell, mark **–**: only a clear L rules the band out."
-        - misread: "**Ringing or ghosting is not PA.** Ripples that repeat after each corner and fade along the face are vibrations of the printer: they are fixed with input shaping, not with PA. PA changes the **width** of the line, it does not make waves."
-        - misread: "**Wet filament** gives a rough, uneven, sometimes bubbly surface in every band. It mimics the thin starts of PA too low. Dry the spool and print again."
+        - "Hold the face almost edge-on to a lamp and look at its two ends rather than its middle. The **last millimetre before the tip** tells the most: it swells with PA too low and thins with PA too high."
+        - expert: "On fast profiles with high acceleration the acceleration phase is short, so the effect at the start of the face can be faint. If you cannot tell, mark **–**: only a clear L rules the band out."
+        - misread: "**Ringing (ghosting):** ripples that repeat after each corner and fade along the face are vibrations of the printer, and input shaping fixes them. PA changes the width of the line and makes no ripples."
 
   - id: seam
+    letter: E
     name: "Seam: line start and end"
     short: "Seam"
     weight: check
-    what: "**Rear bump**, in the middle of the back face: every layer starts and ends there. It only **confirms** the corner reading."
+    what: "The **seam bump**, **E** on the drawing, where every layer starts and ends. It only confirms what the tips show."
     pass: "A small, even seam line: no blob, no hole."
     fail_low: "A blob or zit at the end of the line, with a thin or missing start next to it."
     fail_high: "A gap or hole at the line start or where the line ends; on the top bands of a coarse tower the seam opens clearly."
     more:
-      intro: "**Rear bump,** in the middle of the back face: a convex probe. Every layer starts and ends on its apex. Retraction and wipe also act on this spot, so the seam only **confirms** the corner reading: it never decides on its own."
+      intro: "Every layer starts and ends on the top of the bump. Retraction and wipe act on the same spot, which is why the seam only confirms and never rules a band out."
       points:
         - beginner: "Look at the bump from straight behind, with the light from one side. The seam is the thin vertical line on the top of the bump."
-        - misread: "A seam that looks the same in every band is set by retraction, wipe or the seam settings, not by PA. Score it – and move on."
+        - misread: "A seam that looks the same in every band is set by retraction, wipe or the seam settings, and PA is not acting on it. Mark it **–**."
 
   - id: hex120
+    letter: F
     name: "Plain 120° hex corners (reference)"
     short: "120°"
     weight: check
-    what: "**Three gentle corners:** front-right (next to the numbers), back-right and left. They should look fine over a wide range of PA: use them as a sanity check."
+    what: "**F1**, **F2** and **F3** on the drawing, the three plain corners of the hexagon. They should look fine over a wide range of PA, so use them as a cross-check."
     pass: "Clean in most bands."
     fail_low: "Even these corners bulge: PA is far too low (typical of band 1, PA 0)."
     fail_high: "Even these corners look dull or gapped: PA is far too high."
@@ -233,4 +241,4 @@ features:
       - "If the 120° corners already fail in the band you are about to choose, your choice is far off: look again at the tips."
     more:
       points:
-        - misread: "**The divider groove is not a defect.** At the bottom of every band a groove runs across the front face, and the wall changes slightly right where the new value starts. Judge each band in its middle, never at the groove."
+        - misread: "**The groove is not a defect.** At the bottom of every band a groove runs across the front face, and the wall changes slightly where the new value starts."

@@ -254,6 +254,25 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .approfondisci-corpo .avviso { margin-bottom: 1rem; }
 .foto-extra { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: .4rem 0 .6rem; }
 .occhiello-piu { margin: -1.4rem 0 2rem; }
+/* the lettered top view of a tower (features `map:`): in the guide, above the
+   scorecard's grid, and on the printed card. Black = decides, outline = check,
+   dashed = not counted, so it also reads in black and white. */
+.mappa { margin: 1.2rem 0; max-width: 440px; }
+.mappa svg { display: block; width: 100%; height: auto; }
+.mappa text { font: 700 25px var(--titoli); text-anchor: middle; fill: var(--testo); }
+.mappa .m-corpo { fill: var(--accento); stroke: var(--testo); stroke-width: 2; }
+.mappa .m-tratti { fill: none; stroke: var(--testo); stroke-width: 9; stroke-linecap: round; }
+.mappa .m-freccia { fill: none; stroke: var(--testo); stroke-width: 2.5; }
+.mappa g path { stroke: var(--testo); stroke-width: 2; }
+.mappa circle { fill: var(--fondo); stroke: var(--testo); stroke-width: 2.5; }
+.mappa .m-p circle { fill: var(--testo); }
+.mappa .m-p text { fill: var(--fondo); }
+.mappa .m-n circle { stroke: var(--muto); stroke-dasharray: 5 4; }
+.mappa .m-n text { fill: var(--muto); }
+.mappa .m-scritta { font-weight: 400; font-size: 23px; }
+.mappa .m-forte { font-weight: 700; }
+.scheda .lettera { display: block; font-size: 1.15rem; line-height: 1.2; font-style: normal; color: var(--testo); }
+
 /* the pencil sketch of the object beside a guide's intro (page `sketch:`):
    decorative, inline SVG drawn in currentColor, so it follows the theme */
 .apertura { display: flow-root; }
@@ -479,6 +498,10 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
   a { color: #000; text-decoration: none; }
   /* scorecard: rules on page 1, legend + the whole grid on page 2, sized to fit A4 portrait */
   .scorecard .legenda { break-before: page; margin-top: 0; font-size: 8.5pt; }
+  .scorecard .mappa { width: 88mm; max-width: none; margin: 0 auto 3mm; break-inside: avoid; }
+  .scorecard .mappa figcaption { display: none; }
+  .mappa svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .scheda .lettera { font-size: 10pt; }
   .scheda-wrap { overflow: visible; }
   .scheda { table-layout: fixed; width: 100%; font-size: 8pt; break-inside: avoid; }
   .scheda th, .scheda td { padding: 1.2mm .6mm; }
