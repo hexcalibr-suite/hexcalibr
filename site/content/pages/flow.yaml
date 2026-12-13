@@ -12,15 +12,15 @@ nav_title: "Flow (extrusion multiplier)"
 description: "Find the extrusion multiplier that fills top surfaces without gaps or ridges: seven hexagonal pads in a staircase, each printed at a different flow, then a fine pass around the best one."
 numbered: true
 intro: |
-  Seven hexagonal pads in a row, each one step taller than the one before. The top of every pad is printed with a slightly different amount of plastic, from 91 % to 109 %. Look at the tops with a low light, pick the smoothest one with no gaps and no ridges, then print the fine file for that pad: seven more pads, 1 % apart. The best one gives your new extrusion multiplier.
+  Seven hexagonal pads in a row, each one step taller than the one before. The top of each pad is printed with a slightly different amount of plastic, from 91 % to 109 %. You look at the tops under raking light and pick the smoothest one, with no gaps and no ridges. Then you print the fine file for that pad, which has seven more pads 1 % apart. Its best pad gives your new extrusion multiplier.
 
-  About 8 g of filament and **about 30 minutes** per print, with **no changes to your profiles**.
+  Each print takes about 8 g of filament and **about 30 minutes**, with **no changes to your profiles**.
 more:
   intro: |
-    PrusaSlicer has no flow setting per object, so the file sends a flow factor (`M221`) at the layer where each pad's top begins: the four top layers of pad 1 print at 91 %, those of pad 2 at 94 %, and so on. The pads below and above share those layers, but only their hidden insides. The file also fixes the speed of the pads at 60 mm/s, so every top is printed the same way, and puts everything back to 100 % at the end.
+    PrusaSlicer has no flow setting per object, so the file sends a flow factor (`M221`) at the layer where each pad's top begins. The four top layers of pad 1 print at 91 %, those of pad 2 at 94 %, and so on. The pads below and above share those layers, but only with their hidden insides. The file also fixes the speed of the pads at 60 mm/s, so every top is printed the same way. At the end it puts everything back to 100 %.
 callouts:
   - kind: warn
-    text: "Open the file with **File › Open project**. Never with **Import**, never as a ZIP: an import keeps the shape but drops the flow factors, and every pad would print the same."
+    text: "Open the file with **File › Open project**, never with **Import** and never as a ZIP. An import keeps the shape but drops the flow factors, so every pad would print the same."
 need:
   title: "What you need"
   columns:
@@ -44,8 +44,8 @@ steps:
   - id: what-for
     title: "What it is for, and when to run it"
     points:
-      - "It finds the **extrusion multiplier** of a filament: how much plastic PrusaSlicer asks for, so that solid layers are full without being overfilled."
-      - "Run it **after pressure advance**, once per filament (and per nozzle). The result goes into **Filament Settings › Filament › Extrusion multiplier**."
+      - "It finds the **extrusion multiplier** of a filament. This number sets how much plastic PrusaSlicer asks for, so that solid layers are full without being overfilled."
+      - "Run it **after pressure advance**, once per filament and per nozzle. The result goes into **Filament Settings › Filament › Extrusion multiplier**."
     photos:
       - id: F4_overview_PETG_VC4
         alt: "The coarse flow test printed: seven hexagonal pads in a staircase on a thin strip with the numbers 1 to 7"
@@ -54,9 +54,9 @@ steps:
         shot: "DONE: _A645991 (2026-10-11), the owner's coarse PETG print (v0.6.0, T0), from above, raking light from the top, dark background; straightened 1.2° (strip edge levelled), cropped 3:1."
     more:
       points:
-        - "Too little plastic leaves **gaps** between the top lines and weak walls; too much makes **ridges**, rough tops, blobs and parts that come out slightly too big."
-        - "Read it on **top surfaces**, not by measuring a wall with a caliper: a wall wobbles a little, so it always measures too thick, and 0.02 mm already means 5 %. That is why this test reads tops, as Ellis' guide recommends."
-        - "It comes **after pressure advance**: PA changes how the line starts and ends, which shows on the tops."
+        - "Too little plastic leaves **gaps** between the top lines and weak walls. Too much makes **ridges**, rough tops, blobs and parts that come out slightly too big."
+        - "The test is read on **top surfaces**, as Ellis' guide recommends, and not by measuring a wall with a caliper. A wall wobbles a little, so it always measures too thick, and 0.02 mm already means 5 %."
+        - "It comes **after pressure advance** because PA changes how each line starts and ends, and that shows on the tops."
         - beginner: "The multiplier is a correction on top of the filament diameter. Most filaments land between 0.92 and 1.05."
 
   - id: which-file
@@ -72,19 +72,19 @@ steps:
     more:
       points:
         - "The fine file covers ±3 % around the coarse pad you chose. The coarse step is 3 %, so the right value is always within that range."
-        - "Every file is 150 × 30 mm and about 8 mm tall: it fits any bed from 180 mm."
+        - "Every file is 150 × 30 mm and about 8 mm tall, so it fits any bed from 180 mm."
         - expert: "On an IDEX or multi-tool printer, assign the object to the tool you calibrate (right-click › Change extruder). The multiplier belongs to the filament profile of that tool."
 
   - id: before-print
     title: "Before you start"
     points:
-      - "**Write down the extrusion multiplier** in your filament profile (**Filament Settings › Filament**). You need it at the end."
-      - "Nothing else to change: layer height, speed and flow are set by the file for the pads only."
+      - "**Write down the extrusion multiplier** of your filament profile (**Filament Settings › Filament**). The selector asks for it at the end."
+      - "Change nothing else. The file sets layer height, speed and flow for the pads only."
     more:
       points:
-        - "The layer height is forced to **0.2 mm** (half the nozzle): the file must know where each pad's top begins."
-        - "The pads print at **60 mm/s**, every line, as Ellis' guide recommends for this test. The slicer sees a slow print and never slows the small top pads down; a speed factor (`M220`) brings them to 60 mm/s."
-        - "The narrow raised strip at the back of pad 7 is not a pad: its last layers put the flow and the speed back to 100 % and show the end message."
+        - "The layer height is forced to **0.2 mm** (half the nozzle), because the file must know at which layer each pad's top begins."
+        - "Every line of the pads prints at **60 mm/s**, as Ellis' guide recommends for this test. The slicer sees a slow print, so it never slows the small top pads down. A speed factor (`M220`) then brings them to 60 mm/s."
+        - "The narrow raised strip at the back of pad 7 is not a pad. Its last layers put the flow and the speed back to 100 % and show the end message."
         - "**If you cancel the print**, send `M221 S100` and `M220 S100` from the console before the next print."
 
   - part: "Print and read"
@@ -92,18 +92,18 @@ steps:
   - id: open
     title: "Open, slice and print"
     points:
-      - "**File › Open project**, then **Slice now**. In the preview the pads rise one step each, from 1 on the left to 7 on the right."
+      - "Choose **File › Open project**, then click **Slice now**. In the preview the pads rise one step each, from 1 on the left to 7 on the right."
       - "Print the coarse file. Do not touch speed or flow while it prints."
 
   - id: read
     title: "Read the tops"
     points:
-      - "Hold a light low, raking across the top lines, and look at the **middle** of each pad."
-      - "**Too little:** gaps or dark grooves between the lines; you may see the infill through them."
-      - "**Right:** lines joined with no gaps, a flat, even top; the lines are still faintly visible, and you can still feel them with a fingernail."
+      - "Use raking light: hold the lamp low, shining across the top lines. Look at the **middle** of each pad."
+      - "**Too little:** gaps or dark grooves between the lines. You may see the infill through them."
+      - "**Right:** lines joined with no gaps, in a flat, even top. The lines are still faintly visible, and you can still feel them with a fingernail."
       - "**Too much:** ridges (lines standing higher than their neighbours), a rough top that catches your fingernail, plastic piled up at the edges."
-      - "If two pads look alike, **run a fingernail across the lines** of both: keep the one where it glides evenly, without dropping into grooves or catching on a raised line."
-      - "If they still feel equally good, **take the higher one**: a little too much is better than a little too little."
+      - "If two pads look alike, **run a fingernail across the lines** of both. Keep the one where it glides evenly, without dropping into grooves or catching on a raised line."
+      - "If they still feel equally good, **take the one with the higher percent**. A little too much plastic is better than a little too little."
     photos:
       - id: F4_compare_PETG_VC4
         alt: "Pads 1, 4 and 7 of the same coarse print side by side under the same raking light: deep dark grooves between the lines on pad 1, an even top with faint lines on pad 4, raised, separate lines on pad 7"
@@ -117,17 +117,17 @@ steps:
         shot: "DONE: focus-stacked macros (Sony A6400, 2.83×, 1.3734 µm/px, f/8) of the yellow budget PETG coarse print, profile EM 0.90 (2026-11-27, media/photos/2026-11-27_macro-flow). Centre crops of 3200 px (4.4 mm), same scale, labels pad · percent, 1 mm bar on pad 7."
     more:
       points:
-        - misread: "**The edges always look fuller**: the perimeters and the turnarounds of the top lines add plastic there. Judge the middle."
-        - misread: "**A glossy, perfectly smooth top** can be too much: look for the faint lines, and for ridges under a fingernail."
-        - misread: "**You can feel lines on every pad**, even the best one: that is the shape of each printed line, not a flow error. The multiplier only makes the lines even; for a truly smooth top, turn on ironing (**Print Settings › Infill › Ironing**, expert mode) on the parts that need it."
-        - misread: "**Gaps only on one side of each line**, or rough patches that move from pad to pad: wet filament or a worn nozzle, not the multiplier."
-        - "Pad 1 is the lowest and pad 7 the highest, but every top is the same: four layers over sparse infill, with the lines running the same way on every pad. The height does not change the reading."
+        - misread: "**The edges always look fuller**, because the perimeters and the turnarounds of the top lines add plastic there. Judge the middle."
+        - misread: "**A glossy, perfectly smooth top** can be too much. Look for the faint lines, and feel for ridges with a fingernail."
+        - misread: "**You can feel lines on every pad**, even the best one. That is the shape of each printed line, not a flow error. The multiplier only makes the lines even. For a smooth top, turn on [ironing](page:ironing) (**Print Settings › Infill › Ironing**, expert mode) on the parts that need it."
+        - misread: "**Gaps only on one side of each line**, or rough patches that move from pad to pad, come from wet filament or a worn nozzle, not from the multiplier."
+        - "Pad 1 is the lowest and pad 7 the highest, but every top is built the same way: four layers over sparse infill, with the lines running in the same direction. The height of a pad does not change the reading."
 
   - id: choose
     title: "Choose the fine file, then the new value"
     points:
-      - "Tick the best pad of the coarse print: the selector names the fine file to print."
-      - "Print it, read it the same way, tick its best pad and type the extrusion multiplier your profile has now: the selector gives the new value."
+      - "Tick the best pad of the coarse print. The selector names the fine file to print."
+      - "Print that file and read it the same way. Tick its best pad and type the extrusion multiplier your profile has now. The selector gives the new value."
     flowpick:
       coarse: [91, 94, 97, 100, 103, 106, 109]
       half: 3
@@ -141,7 +141,7 @@ steps:
     title: "Save the value"
     points:
       - "Type the new value into **Filament Settings › Filament › Extrusion multiplier** and **save the filament preset** (the disk icon)."
-      - "Print the fine file `flow_fine_97-103` once more if you want to check it: pad 4 (100 %) should now look best."
+      - "If you want to check the new value, print the fine file `flow_fine_97-103`: pad 4 (100 %) should now look best."
     photos:
       - id: F4_verify-pad4_PETG_VC4
         alt: "Close-up of pad 4 of the check print flow_fine_97-103 after saving the new multiplier: the top lines are joined into a flat, even surface, still faintly visible, with no gaps and no raised lines"
@@ -150,5 +150,5 @@ steps:
         shot: "DONE: crop of _A646001 (2026-10-12) straightened 1.0°, the owner's check print at EM 0.88 (v0.6.0, T0), pads 4-6 in one shot; the owner picked pad 4 by fingernail."
     more:
       points:
-        - "The value belongs to this filament on this nozzle. A new spool of the same filament usually keeps it; a different brand or colour can differ by a few percent."
-        - "If you later change the nozzle or the hotend, run it again."
+        - "The value belongs to this filament on this nozzle. A new spool of the same filament usually keeps it. A different brand or colour can differ by a few percent."
+        - "If you later change the nozzle or the hotend, run the test again."

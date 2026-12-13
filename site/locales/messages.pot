@@ -853,9 +853,9 @@ msgstr ""
 #. interface: flow_edge_coarse
 msgctxt "ui/flow_edge_coarse"
 msgid ""
-"The best pad is at one end: the right value may lie beyond it. Set the "
-"extrusion multiplier to your value times this percent, then print the "
-"coarse file again."
+"The best pad is at one end, so the right value may lie beyond it. Multiply "
+"the extrusion multiplier of your filament profile by this pad's percent, "
+"save it, then print the coarse file again."
 msgstr ""
 
 #. interface: flow_pick_fine
@@ -888,8 +888,8 @@ msgstr ""
 #. interface: flow_perfect
 msgctxt "ui/flow_perfect"
 msgid ""
-"Spot on! Your extrusion multiplier is already right: keep %s, nothing to "
-"change. Your filament profile was well tuned."
+"The best pad is 100 %: your extrusion multiplier is already right. Keep %s, "
+"nothing to change."
 msgstr ""
 
 #. interface: flow_odd
@@ -1151,8 +1151,8 @@ msgstr ""
 #. page intro
 msgctxt "before-you-start"
 msgid ""
-"Five minutes here save a wasted test. These checks are the same for every "
-"test in the suite; each guide only adds what is special to it.\n"
+"Check these things once before you print any test. They are the same for "
+"every test in the suite, and each guide adds only what is specific to it.\n"
 msgstr ""
 
 #. step title
@@ -1163,8 +1163,8 @@ msgstr ""
 #. point
 msgctxt "before-you-start/version"
 msgid ""
-"Use **PrusaSlicer 2.9**. 2.7 and 2.8 also open the projects; older versions "
-"load only the shape, without the changes that make it a test."
+"Use **PrusaSlicer 2.9**. Versions 2.7 and 2.8 also open the projects. Older "
+"versions load only the shape, without the changes that make it a test."
 msgstr ""
 
 #. point
@@ -1176,8 +1176,8 @@ msgstr ""
 #. point
 msgctxt "before-you-start/version"
 msgid ""
-"Always open tests with **File › Open project**, never with **Import**, and "
-"download single .3mf files, never ZIPs."
+"Open every test with **File › Open project**, never with **Import**. "
+"Download the single .3mf file, not a ZIP."
 msgstr ""
 
 #. step title
@@ -1188,15 +1188,15 @@ msgstr ""
 #. point
 msgctxt "before-you-start/printer-ready"
 msgid ""
-"The tests calibrate the fine details. They assume the basics are right: "
-"tight belts, a level (or meshed) bed, a hotend without leaks, a working "
-"part-cooling fan."
+"The tests tune the fine details of a printer that already works. Check the "
+"basics first: tight belts, a level or meshed bed, a hotend without leaks "
+"and a working part-cooling fan."
 msgstr ""
 
 #. point
 msgctxt "before-you-start/printer-ready"
 msgid ""
-"Do the firmware checks first on a new printer: PID tuning of hotend and "
+"On a new printer, do the firmware checks first: PID tuning of hotend and "
 "bed, extruder steps (rotation distance), and input shaping if your printer "
 "has it."
 msgstr ""
@@ -1204,8 +1204,8 @@ msgstr ""
 #. point
 msgctxt "before-you-start/printer-ready"
 msgid ""
-"The **first layer** test comes before all the others: every test stands on "
-"its first layer."
+"Print the [first layer](page:first-layer) test before all the others, "
+"because every test stands on its first layer."
 msgstr ""
 
 #. step title
@@ -1223,29 +1223,29 @@ msgstr ""
 #. More: point
 msgctxt "before-you-start/dry-filament"
 msgid ""
-"Wet filament strings, pops, and makes weak layers at **every** temperature. "
-"It ruins the temperature, retraction and flow tests in ways that look like "
-"wrong settings."
+"Wet filament strings, pops and makes weak layers at **every** temperature. "
+"In the temperature, retraction and flow tests this looks like a wrong "
+"setting."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "before-you-start/dry-filament"
 msgid ""
-"Crackling or small bubbles on the extruded plastic are the classic signs of "
-"wet filament."
+"Crackling or small bubbles on the extruded plastic are signs of wet "
+"filament."
 msgstr ""
 
 #. step title
 msgctxt "before-you-start/profiles"
-msgid "Your profiles, not ours"
+msgid "Use your own profiles"
 msgstr ""
 
 #. point
 msgctxt "before-you-start/profiles"
 msgid ""
 "The tests carry no printer, filament or print profile. Before slicing, "
-"select in PrusaSlicer **your** printer, the **print profile you really "
-"use** and the **filament profile** of the spool you test."
+"select **your printer**, the **print profile** you really use and the "
+"**filament profile** of the spool you are testing."
 msgstr ""
 
 #. point
@@ -1258,8 +1258,8 @@ msgstr ""
 #. More: point
 msgctxt "before-you-start/profiles"
 msgid ""
-"A test printed with a different speed or layer height from your real prints "
-"gives an answer for a different situation."
+"A test printed at a different speed or layer height from your real prints "
+"gives a result that is valid for those settings."
 msgstr ""
 
 #. More: point
@@ -1277,9 +1277,9 @@ msgstr ""
 #. point
 msgctxt "before-you-start/global-settings"
 msgid ""
-"One test per plate. The per-layer changes belong to the plate, so opening a "
-"test replaces what was there, and another object on the plate would receive "
-"the same changes."
+"Print **one test per plate**. The per-layer changes belong to the plate, so "
+"opening a test replaces what was there. Any other object on the plate would "
+"get the same changes."
 msgstr ""
 
 #. point
@@ -1410,7 +1410,7 @@ msgstr ""
 msgctxt "before-you-start/idex"
 msgid ""
 "**Use a single tool for the temperature tests.** The temperature changes in "
-"the file are addressed to one tool: download the file for that tool and "
+"the file are addressed to one tool. Download the file for that tool and "
 "assign the object to the same extruder in PrusaSlicer."
 msgstr ""
 
@@ -1490,8 +1490,8 @@ msgstr ""
 #. point
 msgctxt "before-you-start/notes"
 msgid ""
-"Mark the printed test with the same information, on a piece of tape. A "
-"drawer of unlabelled towers tells you nothing."
+"Write the same information on a piece of tape and stick it on the printed "
+"test, so you can tell your prints apart later."
 msgstr ""
 
 #. page title
@@ -1502,40 +1502,41 @@ msgstr ""
 #. page description
 msgctxt "first-layer"
 msgid ""
-"Find the nozzle height that squishes the first layer just right: a chain of "
-"hexagons you step down live, side by side, then a whole-bed check."
+"Find the nozzle height for a flat, joined first layer: a chain of hexagons "
+"printed at eight heights that you compare side by side, then a check over "
+"the whole bed."
 msgstr ""
 
 #. page intro
 msgctxt "first-layer"
 msgid ""
-"A single layer: a chain of eight hexagons in the middle of the bed. While "
+"A chain of eight hexagons, one layer thick, in the middle of the bed. While "
 "it prints, you lower the nozzle a little at each hexagon with your "
-"printer's own Z buttons, so every hexagon is printed at a different height. "
+"printer's own Z buttons, so each hexagon is printed at a different height. "
 "Then you compare them side by side and keep the best one. A second file "
 "checks that value over the whole bed.\n"
 "\n"
-"A few minutes and about 1 g of filament, with **no changes to your "
-"profiles**. The file never moves the nozzle by itself: every change is "
-"yours.\n"
+"It takes a few minutes and about 1 g of filament, with **no changes to your "
+"profiles**.\n"
 msgstr ""
 
 #. More: intro
 msgctxt "first-layer"
 msgid ""
-"The first layer carries everything printed on top of it. Too high, and the "
-"lines stay round and separate: the part lets go, and every test that "
-"follows is read on a weak base. Too low, and the plastic has nowhere to go: "
-"ridges, waves, a scraped bed. Judging one patch on its own is hard; judging "
-"eight neighbours that differ by 0.025 mm each is easy.\n"
+"Everything else is printed on the first layer. If the nozzle is too high, "
+"the lines stay round and separate. The part can come loose, and every test "
+"that follows stands on a weak base. If the nozzle is too low, the plastic "
+"has nowhere to go: you get ridges, waves and a scraped bed. One patch on "
+"its own is hard to judge. Eight hexagons next to each other, 0.025 mm "
+"apart, are easy to compare.\n"
 msgstr ""
 
 #. callout
 msgctxt "first-layer"
 msgid ""
-"**You make every change.** The file contains no G-code at all. Never start "
-"much lower than your current value, and stop going down as soon as the "
-"surface turns wavy or ridged."
+"**You make every change.** The file contains no G-code at all and never "
+"moves the nozzle by itself. Never start much lower than your current value, "
+"and stop going down as soon as the surface turns wavy or ridged."
 msgstr ""
 
 #. box title
@@ -1574,7 +1575,7 @@ msgstr ""
 
 #. box item
 msgctxt "first-layer"
-msgid "About 1 g of filament (the map 1 to 2.5 g)"
+msgid "About 1 g of filament for the ladder, and 1 to 2.5 g for the map"
 msgstr ""
 
 #. box column title
@@ -1611,9 +1612,9 @@ msgstr ""
 #. point
 msgctxt "first-layer/what-for"
 msgid ""
-"It finds the **Z offset**: how far the nozzle sits from the bed on the "
-"first layer, so that the lines are pressed flat and joined, without being "
-"scraped."
+"It finds the **Z offset**, which sets how far the nozzle sits from the bed "
+"on the first layer. At the right value the lines are pressed flat and "
+"joined, without being scraped."
 msgstr ""
 
 #. point
@@ -1642,17 +1643,17 @@ msgstr ""
 #. More: point
 msgctxt "first-layer/what-for"
 msgid ""
-"The Z offset belongs to the **printer** (probe, nozzle, bed sheet), not to "
-"the filament. PETG usually likes a little less squish than PLA: if you "
-"print both, check it with PETG too."
+"The Z offset belongs to the **printer** (probe, nozzle, bed sheet) and not "
+"to the filament. PETG usually likes a little less squish than PLA, so if "
+"you print both, check it with PETG too."
 msgstr ""
 
 #. More: point
 msgctxt "first-layer/what-for"
 msgid ""
-"A **bed mesh** corrects a bed that is not flat; it does not set the height. "
-"If the first layer is good in the middle and bad in a corner, the problem "
-"is the mesh, not the Z offset: that is what the map file shows."
+"A **bed mesh** corrects a bed that is not flat, but it does not set the "
+"height. If the first layer is good in the middle and bad in a corner, the "
+"problem is the mesh. The [map file](page:first-layer#map) shows this."
 msgstr ""
 
 #. More: point (beginner)
@@ -1739,16 +1740,16 @@ msgstr ""
 #. point
 msgctxt "first-layer/before-print"
 msgid ""
-"**Write down the Z offset your printer shows now.** It is the starting "
-"point. Type it into the table below."
+"**Write down the Z offset your printer shows now**, and type it into the "
+"[table](page:first-layer#steps). It is your starting value."
 msgstr ""
 
 #. point
 msgctxt "first-layer/before-print"
 msgid ""
 "Find the Z buttons you will use while printing. Mainsail has a **±0.025** "
-"button: one click per hexagon. A Prusa's **Live Adjust Z** moves in small "
-"steps: turn it until the value has changed by 0.025."
+"button, so one click is one step. **Live Adjust Z** on a Prusa moves in "
+"small steps: turn it until the value has changed by 0.025."
 msgstr ""
 
 #. point
@@ -1759,8 +1760,8 @@ msgstr ""
 #. More: point
 msgctxt "first-layer/before-print"
 msgid ""
-"The model is 0.2 mm high on a 0.4 nozzle: it slices to **one layer** for "
-"any first-layer height from 0.1 to 0.39 mm. Keep your usual first-layer "
+"The model is 0.2 mm high on a 0.4 nozzle, and it slices to **one layer** "
+"for any first-layer height from 0.1 to 0.39 mm. Keep your usual first-layer "
 "height and speed."
 msgstr ""
 
@@ -1792,21 +1793,21 @@ msgstr ""
 #. callout
 msgctxt "first-layer/open"
 msgid ""
-"Open it with **File › Open project**, never with Import: an import drops "
-"the settings that make the nozzle sweep the chain in order."
+"Open it with **File › Open project**, never with **Import**. An import "
+"drops the settings that make the nozzle fill the hexagons in order."
 msgstr ""
 
 #. point
 msgctxt "first-layer/open"
-msgid "**File › Open project**, then **Slice now**."
+msgid "Choose **File › Open project**, then click **Slice now**."
 msgstr ""
 
 #. point
 msgctxt "first-layer/open"
 msgid ""
-"In the preview, play the first layer with the horizontal slider: after the "
-"outline, the nozzle fills **hexagon 1 first, then 2, and so on up to 8**. "
-"That is what makes the steps work."
+"In the preview, drag the horizontal slider through the first layer. After "
+"the outline, the nozzle must fill **hexagon 1 first, then 2, and so on up "
+"to 8**. The steps rely on this order."
 msgstr ""
 
 #. photo alt
@@ -1831,38 +1832,39 @@ msgstr ""
 #. point
 msgctxt "first-layer/steps"
 msgid ""
-"**While the skirt prints**, raise Z by **+0.075** from your starting value "
-"(on Mainsail: +0.05, then +0.025). The outline and hexagon 1 are printed at "
-"that height."
+"**While the skirt prints**, raise Z by **+0.075** from your starting value. "
+"On Mainsail click +0.05, then +0.025. The outline and hexagon 1 are printed "
+"at that height."
 msgstr ""
 
 #. point
 msgctxt "first-layer/steps"
 msgid ""
-"**Every time the nozzle reaches a number**, lower Z by **0.025**, one click "
-"on Mainsail. Nothing to write while it prints."
+"**Every time the nozzle reaches the next number**, lower Z by **0.025**, "
+"one click on Mainsail. The table shows the value for each hexagon, so you "
+"write nothing while it prints."
 msgstr ""
 
 #. point
 msgctxt "first-layer/steps"
 msgid ""
-"Stop going down early if the surface already turns **wavy, ridged or "
-"scraped**: you have found the bottom."
+"If the surface already turns **wavy, ridged or scraped**, stop going down: "
+"the nozzle is too low from there on."
 msgstr ""
 
 #. More: point
 msgctxt "first-layer/steps"
 msgid ""
 "Each hexagon takes about 10 to 35 seconds, depending on your first-layer "
-"speed: enough to press a button and look."
+"speed. That is enough time to press a button and look."
 msgstr ""
 
 #. More: point
 msgctxt "first-layer/steps"
 msgid ""
-"At the end, check the value the printer shows against the one under the "
-"table. If they differ, a click was missed or doubled: look at the hexagons "
-"to see where the step is missing, and shift the values after it."
+"At the end, compare the value the printer shows with the one under the "
+"table. If they differ, a click was missed or doubled. Look at the hexagons "
+"to find where the step is missing, and shift the values after it."
 msgstr ""
 
 #. More: point (expert)
@@ -1886,8 +1888,8 @@ msgstr ""
 #. point
 msgctxt "first-layer/read"
 msgid ""
-"Look at the hexagons side by side, with the light low and raking along the "
-"lines."
+"Look at the hexagons side by side under raking light: hold the lamp low, "
+"shining along the lines."
 msgstr ""
 
 #. point
@@ -1900,8 +1902,8 @@ msgstr ""
 #. point
 msgctxt "first-layer/read"
 msgid ""
-"**Right:** flat lines, joined with no gaps, still visible; smooth under a "
-"fingernail."
+"**Right:** flat lines, joined with no gaps but still visible. They feel "
+"smooth under a fingernail."
 msgstr ""
 
 #. point
@@ -1935,24 +1937,24 @@ msgstr ""
 #. More: point
 msgctxt "first-layer/read"
 msgid ""
-"**Peel and fold** the hexagon you chose (and its neighbours if in doubt): a "
-"good one comes off as **one sheet** and folds without splitting; one that "
-"splits into lines was too high; a sheet with waves or drag marks was too "
+"**Peel and fold** the hexagon you chose, and its neighbours if in doubt. A "
+"good one comes off as **one sheet** and folds without splitting. One that "
+"splits into lines was too high. A sheet with waves or drag marks was too "
 "low."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "first-layer/read"
 msgid ""
-"**A glassy, perfectly smooth surface** is often too low, not perfect: the "
-"lines should still be visible."
+"**A glassy, perfectly smooth surface** is often too low. The lines should "
+"still be visible."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "first-layer/read"
 msgid ""
-"**Gaps only at the edges**: a flow (extrusion multiplier) or speed effect, "
-"not Z. Judge the middle of each hexagon."
+"**Gaps only at the edges** come from flow (extrusion multiplier) or speed, "
+"not from Z. Judge the middle of each hexagon."
 msgstr ""
 
 #. step title
@@ -2042,15 +2044,15 @@ msgstr ""
 #. point
 msgctxt "first-layer/map"
 msgid ""
-"Every cell should look like the hexagon you chose. The web between them "
-"shows the zones in between."
+"Every cell should look like the hexagon you chose. The web shows the bed "
+"between the cells."
 msgstr ""
 
 #. point
 msgctxt "first-layer/map"
 msgid ""
-"**One corner different from the rest** points to the bed mesh, not to the Z "
-"offset: re-run the mesh and check that it is applied."
+"If **one corner differs from the rest**, the cause is the bed mesh and not "
+"the Z offset. Run the mesh again and check that it is applied."
 msgstr ""
 
 #. photo alt
@@ -2085,33 +2087,33 @@ msgstr ""
 msgctxt "flow"
 msgid ""
 "Seven hexagonal pads in a row, each one step taller than the one before. "
-"The top of every pad is printed with a slightly different amount of "
-"plastic, from 91 % to 109 %. Look at the tops with a low light, pick the "
-"smoothest one with no gaps and no ridges, then print the fine file for that "
-"pad: seven more pads, 1 % apart. The best one gives your new extrusion "
-"multiplier.\n"
+"The top of each pad is printed with a slightly different amount of plastic, "
+"from 91 % to 109 %. You look at the tops under raking light and pick the "
+"smoothest one, with no gaps and no ridges. Then you print the fine file for "
+"that pad, which has seven more pads 1 % apart. Its best pad gives your new "
+"extrusion multiplier.\n"
 "\n"
-"About 8 g of filament and **about 30 minutes** per print, with **no changes "
-"to your profiles**.\n"
+"Each print takes about 8 g of filament and **about 30 minutes**, with **no "
+"changes to your profiles**.\n"
 msgstr ""
 
 #. More: intro
 msgctxt "flow"
 msgid ""
 "PrusaSlicer has no flow setting per object, so the file sends a flow factor "
-"(`M221`) at the layer where each pad's top begins: the four top layers of "
+"(`M221`) at the layer where each pad's top begins. The four top layers of "
 "pad 1 print at 91 %, those of pad 2 at 94 %, and so on. The pads below and "
-"above share those layers, but only their hidden insides. The file also "
+"above share those layers, but only with their hidden insides. The file also "
 "fixes the speed of the pads at 60 mm/s, so every top is printed the same "
-"way, and puts everything back to 100 % at the end.\n"
+"way. At the end it puts everything back to 100 %.\n"
 msgstr ""
 
 #. callout
 msgctxt "flow"
 msgid ""
-"Open the file with **File › Open project**. Never with **Import**, never as "
-"a ZIP: an import keeps the shape but drops the flow factors, and every pad "
-"would print the same."
+"Open the file with **File › Open project**, never with **Import** and never "
+"as a ZIP. An import keeps the shape but drops the flow factors, so every "
+"pad would print the same."
 msgstr ""
 
 #. box title
@@ -2190,15 +2192,15 @@ msgstr ""
 #. point
 msgctxt "flow/what-for"
 msgid ""
-"It finds the **extrusion multiplier** of a filament: how much plastic "
-"PrusaSlicer asks for, so that solid layers are full without being "
-"overfilled."
+"It finds the **extrusion multiplier** of a filament. This number sets how "
+"much plastic PrusaSlicer asks for, so that solid layers are full without "
+"being overfilled."
 msgstr ""
 
 #. point
 msgctxt "flow/what-for"
 msgid ""
-"Run it **after pressure advance**, once per filament (and per nozzle). The "
+"Run it **after pressure advance**, once per filament and per nozzle. The "
 "result goes into **Filament Settings › Filament › Extrusion multiplier**."
 msgstr ""
 
@@ -2220,24 +2222,24 @@ msgstr ""
 #. More: point
 msgctxt "flow/what-for"
 msgid ""
-"Too little plastic leaves **gaps** between the top lines and weak walls; "
-"too much makes **ridges**, rough tops, blobs and parts that come out "
+"Too little plastic leaves **gaps** between the top lines and weak walls. "
+"Too much makes **ridges**, rough tops, blobs and parts that come out "
 "slightly too big."
 msgstr ""
 
 #. More: point
 msgctxt "flow/what-for"
 msgid ""
-"Read it on **top surfaces**, not by measuring a wall with a caliper: a wall "
-"wobbles a little, so it always measures too thick, and 0.02 mm already "
-"means 5 %. That is why this test reads tops, as Ellis' guide recommends."
+"The test is read on **top surfaces**, as Ellis' guide recommends, and not "
+"by measuring a wall with a caliper. A wall wobbles a little, so it always "
+"measures too thick, and 0.02 mm already means 5 %."
 msgstr ""
 
 #. More: point
 msgctxt "flow/what-for"
 msgid ""
-"It comes **after pressure advance**: PA changes how the line starts and "
-"ends, which shows on the tops."
+"It comes **after pressure advance** because PA changes how each line starts "
+"and ends, and that shows on the tops."
 msgstr ""
 
 #. More: point (beginner)
@@ -2312,7 +2314,8 @@ msgstr ""
 #. More: point
 msgctxt "flow/which-file"
 msgid ""
-"Every file is 150 × 30 mm and about 8 mm tall: it fits any bed from 180 mm."
+"Every file is 150 × 30 mm and about 8 mm tall, so it fits any bed from 180 "
+"mm."
 msgstr ""
 
 #. More: point (expert)
@@ -2331,36 +2334,36 @@ msgstr ""
 #. point
 msgctxt "flow/before-print"
 msgid ""
-"**Write down the extrusion multiplier** in your filament profile "
-"(**Filament Settings › Filament**). You need it at the end."
+"**Write down the extrusion multiplier** of your filament profile "
+"(**Filament Settings › Filament**). The selector asks for it at the end."
 msgstr ""
 
 #. point
 msgctxt "flow/before-print"
 msgid ""
-"Nothing else to change: layer height, speed and flow are set by the file "
-"for the pads only."
+"Change nothing else. The file sets layer height, speed and flow for the "
+"pads only."
 msgstr ""
 
 #. More: point
 msgctxt "flow/before-print"
 msgid ""
-"The layer height is forced to **0.2 mm** (half the nozzle): the file must "
-"know where each pad's top begins."
+"The layer height is forced to **0.2 mm** (half the nozzle), because the "
+"file must know at which layer each pad's top begins."
 msgstr ""
 
 #. More: point
 msgctxt "flow/before-print"
 msgid ""
-"The pads print at **60 mm/s**, every line, as Ellis' guide recommends for "
-"this test. The slicer sees a slow print and never slows the small top pads "
-"down; a speed factor (`M220`) brings them to 60 mm/s."
+"Every line of the pads prints at **60 mm/s**, as Ellis' guide recommends "
+"for this test. The slicer sees a slow print, so it never slows the small "
+"top pads down. A speed factor (`M220`) then brings them to 60 mm/s."
 msgstr ""
 
 #. More: point
 msgctxt "flow/before-print"
 msgid ""
-"The narrow raised strip at the back of pad 7 is not a pad: its last layers "
+"The narrow raised strip at the back of pad 7 is not a pad. Its last layers "
 "put the flow and the speed back to 100 % and show the end message."
 msgstr ""
 
@@ -2384,8 +2387,8 @@ msgstr ""
 #. point
 msgctxt "flow/open"
 msgid ""
-"**File › Open project**, then **Slice now**. In the preview the pads rise "
-"one step each, from 1 on the left to 7 on the right."
+"Choose **File › Open project**, then click **Slice now**. In the preview "
+"the pads rise one step each, from 1 on the left to 7 on the right."
 msgstr ""
 
 #. point
@@ -2401,22 +2404,22 @@ msgstr ""
 #. point
 msgctxt "flow/read"
 msgid ""
-"Hold a light low, raking across the top lines, and look at the **middle** "
-"of each pad."
+"Use raking light: hold the lamp low, shining across the top lines. Look at "
+"the **middle** of each pad."
 msgstr ""
 
 #. point
 msgctxt "flow/read"
 msgid ""
-"**Too little:** gaps or dark grooves between the lines; you may see the "
+"**Too little:** gaps or dark grooves between the lines. You may see the "
 "infill through them."
 msgstr ""
 
 #. point
 msgctxt "flow/read"
 msgid ""
-"**Right:** lines joined with no gaps, a flat, even top; the lines are still "
-"faintly visible, and you can still feel them with a fingernail."
+"**Right:** lines joined with no gaps, in a flat, even top. The lines are "
+"still faintly visible, and you can still feel them with a fingernail."
 msgstr ""
 
 #. point
@@ -2429,7 +2432,7 @@ msgstr ""
 #. point
 msgctxt "flow/read"
 msgid ""
-"If two pads look alike, **run a fingernail across the lines** of both: keep "
+"If two pads look alike, **run a fingernail across the lines** of both. Keep "
 "the one where it glides evenly, without dropping into grooves or catching "
 "on a raised line."
 msgstr ""
@@ -2437,8 +2440,8 @@ msgstr ""
 #. point
 msgctxt "flow/read"
 msgid ""
-"If they still feel equally good, **take the higher one**: a little too much "
-"is better than a little too little."
+"If they still feel equally good, **take the one with the higher percent**. "
+"A little too much plastic is better than a little too little."
 msgstr ""
 
 #. photo alt
@@ -2478,39 +2481,39 @@ msgstr ""
 #. More: point (misread)
 msgctxt "flow/read"
 msgid ""
-"**The edges always look fuller**: the perimeters and the turnarounds of the "
-"top lines add plastic there. Judge the middle."
+"**The edges always look fuller**, because the perimeters and the "
+"turnarounds of the top lines add plastic there. Judge the middle."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "flow/read"
 msgid ""
-"**A glossy, perfectly smooth top** can be too much: look for the faint "
-"lines, and for ridges under a fingernail."
+"**A glossy, perfectly smooth top** can be too much. Look for the faint "
+"lines, and feel for ridges with a fingernail."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "flow/read"
 msgid ""
-"**You can feel lines on every pad**, even the best one: that is the shape "
+"**You can feel lines on every pad**, even the best one. That is the shape "
 "of each printed line, not a flow error. The multiplier only makes the lines "
-"even; for a truly smooth top, turn on ironing (**Print Settings › Infill › "
-"Ironing**, expert mode) on the parts that need it."
+"even. For a smooth top, turn on [ironing](page:ironing) (**Print Settings › "
+"Infill › Ironing**, expert mode) on the parts that need it."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "flow/read"
 msgid ""
 "**Gaps only on one side of each line**, or rough patches that move from pad "
-"to pad: wet filament or a worn nozzle, not the multiplier."
+"to pad, come from wet filament or a worn nozzle, not from the multiplier."
 msgstr ""
 
 #. More: point
 msgctxt "flow/read"
 msgid ""
-"Pad 1 is the lowest and pad 7 the highest, but every top is the same: four "
-"layers over sparse infill, with the lines running the same way on every "
-"pad. The height does not change the reading."
+"Pad 1 is the lowest and pad 7 the highest, but every top is built the same "
+"way: four layers over sparse infill, with the lines running in the same "
+"direction. The height of a pad does not change the reading."
 msgstr ""
 
 #. step title
@@ -2521,15 +2524,15 @@ msgstr ""
 #. point
 msgctxt "flow/choose"
 msgid ""
-"Tick the best pad of the coarse print: the selector names the fine file to "
+"Tick the best pad of the coarse print. The selector names the fine file to "
 "print."
 msgstr ""
 
 #. point
 msgctxt "flow/choose"
 msgid ""
-"Print it, read it the same way, tick its best pad and type the extrusion "
-"multiplier your profile has now: the selector gives the new value."
+"Print that file and read it the same way. Tick its best pad and type the "
+"extrusion multiplier your profile has now. The selector gives the new value."
 msgstr ""
 
 #. More: point
@@ -2554,7 +2557,7 @@ msgstr ""
 #. point
 msgctxt "flow/save"
 msgid ""
-"Print the fine file `flow_fine_97-103` once more if you want to check it: "
+"If you want to check the new value, print the fine file `flow_fine_97-103`: "
 "pad 4 (100 %) should now look best."
 msgstr ""
 
@@ -2578,13 +2581,13 @@ msgstr ""
 msgctxt "flow/save"
 msgid ""
 "The value belongs to this filament on this nozzle. A new spool of the same "
-"filament usually keeps it; a different brand or colour can differ by a few "
+"filament usually keeps it. A different brand or colour can differ by a few "
 "percent."
 msgstr ""
 
 #. More: point
 msgctxt "flow/save"
-msgid "If you later change the nozzle or the hotend, run it again."
+msgid "If you later change the nozzle or the hotend, run the test again."
 msgstr ""
 
 #. page title
@@ -2636,8 +2639,8 @@ msgstr ""
 #. More: point
 msgctxt "further-reading/books"
 msgid ""
-"You start from what you see on the print (stringing, warping, layer shifts, "
-"gaps, elephant foot) and it points you to the chapters with causes and "
+"You start from what you see on the print: stringing, warping, layer shifts, "
+"gaps, elephant foot. The book points you to the chapters with causes and "
 "fixes, including hardware faults such as heaters, thermistors, stepper "
 "motors and clogs. It also covers maintenance, electrical safety and "
 "materials."
@@ -2646,15 +2649,15 @@ msgstr ""
 #. More: point (beginner)
 msgctxt "further-reading/books"
 msgid ""
-"Read it when something is clearly broken, before calibrating: a test cannot "
-"be read on a printer with a partial clog or a loose belt."
+"Read it before calibrating when something is clearly broken. A test printed "
+"with a partial clog or a loose belt cannot be read."
 msgstr ""
 
 #. More: point (expert)
 msgctxt "further-reading/books"
 msgid ""
 "It was written for 2021–2022 printers and its slicer examples use Cura. Use "
-"it for diagnosis; for the settings, follow the PrusaSlicer names in these "
+"it for diagnosis. For the settings, follow the PrusaSlicer names in these "
 "guides."
 msgstr ""
 
@@ -2721,27 +2724,101 @@ msgstr ""
 #. page intro
 msgctxt "home"
 msgid ""
-"{suite} is a set of small calibration tests that you open in "
-"**PrusaSlicer** and print with your own profiles. Every test comes with a "
-"guide like this one: how to print it, how to read it, block by block, and "
-"which setting to change afterwards.\n"
+"{suite} is a set of small calibration tests for 3D printers. Each test is a "
+"file that you open in **PrusaSlicer** and print with your own profiles. Its "
+"guide tells you how to print it, how to read the result and which setting "
+"to change.\n"
 msgstr ""
 
 #. More: intro
 msgctxt "home"
 msgid ""
-"It is meant for everyone: the beginner who just wants a filament to print "
-"well, and the expert who wants to know what each test really measures. "
-"Klipper, Marlin and Prusa printers, single tool and IDEX.\n"
+"It is for beginners who want a filament to print well, and for experts who "
+"want to know what each test measures. It works with Klipper, Marlin and "
+"Prusa printers, single tool or IDEX.\n"
 msgstr ""
 
 #. callout
 msgctxt "home"
 msgid ""
-"Open every test with **File › Open project** (Ctrl+O / ⌘O). **Never with "
-"Import**, and never \"Import 3D models only\" when you drop a file on "
-"PrusaSlicer: the shape loads, but the temperature or speed changes that "
-"make it a test are silently dropped. Download the single .3mf, not a ZIP."
+"Open every test with **File › Open project** (Ctrl+O, or ⌘O on macOS), "
+"never with **Import**. If you drag the file onto PrusaSlicer, never choose "
+"**Import 3D models only**. An import loads the shape but drops the "
+"temperature or speed changes that make it a test. Download the single .3mf "
+"file, not a ZIP."
+msgstr ""
+
+#. step title
+msgctxt "home/what-it-is"
+msgid "What it is and what you need"
+msgstr ""
+
+#. point
+msgctxt "home/what-it-is"
+msgid ""
+"Each test is a **PrusaSlicer project (.3mf)**. It holds the test object and "
+"the changes made while it prints, for example a new temperature at every "
+"block."
+msgstr ""
+
+#. point
+msgctxt "home/what-it-is"
+msgid ""
+"The projects contain **no printer, filament or print profile**. PrusaSlicer "
+"keeps yours, so the test prints the way your real parts print."
+msgstr ""
+
+#. point
+msgctxt "home/what-it-is"
+msgid ""
+"You need **PrusaSlicer 2.9** (2.7 is the minimum), a printer that already "
+"prints, and your own profiles. [Before you start](page:before-you-start) "
+"lists what to check."
+msgstr ""
+
+#. point
+msgctxt "home/what-it-is"
+msgid ""
+"Each test uses a few grams of filament. Every guide starts with the list of "
+"what that test needs."
+msgstr ""
+
+#. photo alt
+msgctxt "home/what-it-is"
+msgid ""
+"Screen recording: the temperature tower downloaded from Printables, opened "
+"with File › Open project in PrusaSlicer, sliced, and the layer-slider "
+"markers showing each block's M104 temperature; at the end, the nozzle "
+"camera on the tower printing at 240 °C"
+msgstr ""
+
+#. photo caption
+msgctxt "home/what-it-is"
+msgid ""
+"Half a minute, start to finish: download the single .3mf, File › Open "
+"project, slice, check the markers. Then print as usual."
+msgstr ""
+
+#. More: point
+msgctxt "home/what-it-is"
+msgid ""
+"The tests are small on purpose, with one variable per test. A big \"torture "
+"test\" can fail for ten reasons at once, so it does not tell you what to "
+"change."
+msgstr ""
+
+#. More: point
+msgctxt "home/what-it-is"
+msgid ""
+"Every guide tells you **what to look at**, with photos of a failed and a "
+"good result, and **which PrusaSlicer setting to change**."
+msgstr ""
+
+#. More: point
+msgctxt "home/what-it-is"
+msgid ""
+"For PrusaSlicer 3.x the tests will be prepared as Lua plugins, once its "
+"plugin system is stable."
 msgstr ""
 
 #. step title
@@ -2752,18 +2829,19 @@ msgstr ""
 #. step intro
 msgctxt "home/release-1"
 msgid ""
-"The first public release has eight tests. Each comes with a guide and its "
-"files on Printables; four also have a scorecard, the first-layer guide has "
-"a step table, the flow guide a selector that works out the new value and "
-"the retraction guide a page that rewrites the G-code."
+"The first public release has eight tests. Each has a guide on this site and "
+"its files on Printables. Four guides also have a scorecard. The first-layer "
+"guide has a table of the steps, the flow guide has a selector that works "
+"out the new value, and the retraction guide has a page that rewrites the "
+"G-code."
 msgstr ""
 
 #. point
 msgctxt "home/release-1"
 msgid ""
 "[First layer and Z offset](page:first-layer): the nozzle height that "
-"squishes the first layer just right, stepped live. [Files on "
-"Printables](link:printables-first-layer)"
+"presses the first layer flat. You change it while the test prints. [Files "
+"on Printables](link:printables-first-layer)"
 msgstr ""
 
 #. point
@@ -2806,16 +2884,16 @@ msgstr ""
 #. point
 msgctxt "home/release-1"
 msgid ""
-"[Ironing](page:ironing): smooth top surfaces, with the ironing flow and "
-"speed for each filament. [Files on Printables](link:printables-ironing)"
+"[Ironing](page:ironing): the ironing flow and speed that give a filament "
+"smooth top surfaces. [Files on Printables](link:printables-ironing)"
 msgstr ""
 
 #. point
 msgctxt "home/release-1"
 msgid ""
 "[Retraction](page:retraction): the shortest retraction that stops "
-"stringing, one length per gap of a ring of pillars, in a 16-minute print. "
-"[Files on Printables](link:printables-retraction)"
+"stringing. A ring of pillars tries one length per gap, in a 16-minute "
+"print. [Files on Printables](link:printables-retraction)"
 msgstr ""
 
 #. point
@@ -2827,65 +2905,8 @@ msgstr ""
 #. point
 msgctxt "home/release-1"
 msgid ""
-"The files are updated often: download them from Printables, not from a "
-"re-upload, to get the latest version."
-msgstr ""
-
-#. step title
-msgctxt "home/what-it-is"
-msgid "What the suite is"
-msgstr ""
-
-#. point
-msgctxt "home/what-it-is"
-msgid ""
-"Each test is a **PrusaSlicer project (.3mf)**: the test object plus the "
-"changes it makes while printing (for example a new temperature at every "
-"block)."
-msgstr ""
-
-#. point
-msgctxt "home/what-it-is"
-msgid ""
-"The projects contain **no printer, filament or print profile**. PrusaSlicer "
-"keeps yours, so the test prints the way your real parts print."
-msgstr ""
-
-#. point
-msgctxt "home/what-it-is"
-msgid ""
-"Made for PrusaSlicer 2.9 (2.7 is the minimum). For PrusaSlicer 3.x the "
-"tests will be prepared as Lua plugins, once its plugin system is stable."
-msgstr ""
-
-#. photo alt
-msgctxt "home/what-it-is"
-msgid ""
-"Screen recording: the temperature tower downloaded from Printables, opened "
-"with File › Open project in PrusaSlicer, sliced, and the layer-slider "
-"markers showing each block's M104 temperature; at the end, the nozzle "
-"camera on the tower printing at 240 °C"
-msgstr ""
-
-#. photo caption
-msgctxt "home/what-it-is"
-msgid ""
-"Half a minute, start to finish: download the single .3mf, File › Open "
-"project, slice, check the markers. Then print as usual."
-msgstr ""
-
-#. More: point
-msgctxt "home/what-it-is"
-msgid ""
-"The tests are small on purpose: a few grams each, with one variable per "
-"test. Big \"torture tests\" fail for ten reasons at once and teach nothing."
-msgstr ""
-
-#. More: point
-msgctxt "home/what-it-is"
-msgid ""
-"Every guide tells you **what to look at**, with photos of a failed and a "
-"good result, and **which PrusaSlicer setting to change**."
+"The files are updated often. To get the latest version, download them from "
+"Printables and not from a re-upload."
 msgstr ""
 
 #. step title
@@ -2984,16 +3005,16 @@ msgstr ""
 #. More: point
 msgctxt "home/fast-or-full"
 msgid ""
-"**Firmware checks** are not printed tests: belts, PID tuning, extruder "
+"**Firmware checks** are not printed tests. Belts, PID tuning, extruder "
 "steps (rotation distance) and input shaping are done with your firmware's "
-"own tools. Do them before the first layer."
+"own tools, before the first layer test."
 msgstr ""
 
 #. More: point
 msgctxt "home/fast-or-full"
 msgid ""
-"On an IDEX or multi-tool printer, calibrate each tool's filament on that "
-"tool, or at least on the tool you will use."
+"On an IDEX or multi-tool printer, run the filament tests on each tool, or "
+"at least on the tool you will print with."
 msgstr ""
 
 #. step title
@@ -3004,8 +3025,8 @@ msgstr ""
 #. point
 msgctxt "home/order"
 msgid ""
-"Follow the contents from top to bottom: each test builds on the ones before "
-"it."
+"Print the tests in the order of the contents, from top to bottom. Each test "
+"builds on the ones before it."
 msgstr ""
 
 #. More: point
@@ -3016,15 +3037,15 @@ msgstr ""
 #. More: point
 msgctxt "home/order"
 msgid ""
-"**Temperature before everything else for a filament:** flow, pressure "
-"advance and retraction all change with temperature."
+"**Temperature first for each filament:** flow, pressure advance and "
+"retraction all change with temperature."
 msgstr ""
 
 #. More: point
 msgctxt "home/order"
 msgid ""
 "**Maximum volumetric flow before pressure advance:** pressure advance is "
-"calibrated at speeds the hotend can really melt."
+"tested at a speed the hotend can keep up with."
 msgstr ""
 
 #. More: point
@@ -5298,13 +5319,13 @@ msgstr ""
 msgctxt "ironing"
 msgid ""
 "Fifteen hexagons on one thin plate. The top of each one is ironed with a "
-"different amount of plastic (5 % to 25 %, the columns) and at a different "
-"speed (15, 30 and 60 mm/s, the rows). Look at the tops under a low light, "
-"run a fingernail over them, and pick the smoothest: its column and row "
-"labels are your ironing flow and speed.\n"
+"different flow and at a different speed. The columns go from 5 % to 25 % "
+"flow, and the rows are 15, 30 and 60 mm/s. You look at the tops under "
+"raking light, run a fingernail over them and pick the smoothest. Its column "
+"and row labels are your ironing flow and speed.\n"
 "\n"
-"About 5 g of filament and **about 47 minutes**, with **no changes to your "
-"profiles**.\n"
+"The print takes about 5 g of filament and **about 47 minutes**, with **no "
+"changes to your profiles**.\n"
 msgstr ""
 
 #. More: intro
@@ -5312,8 +5333,8 @@ msgctxt "ironing"
 msgid ""
 "Each hexagon has its own modifier in PrusaSlicer, which sets the ironing "
 "flow and speed for that hexagon only. There is no custom G-code and no "
-"firmware command: the file works on any printer that PrusaSlicer can slice "
-"for. The labels and the plate around the hexagons are not ironed.\n"
+"firmware command, so the file works on any printer that PrusaSlicer can "
+"slice for. The labels and the plate around the hexagons are not ironed.\n"
 msgstr ""
 
 #. box title
@@ -5388,8 +5409,8 @@ msgstr ""
 #. point
 msgctxt "ironing/what-for"
 msgid ""
-"**Ironing** is a last pass of the hot nozzle over a top surface, with a "
-"trickle of plastic, to flatten the lines into a smooth, even top."
+"**Ironing** is a last pass of the hot nozzle over a top surface, with very "
+"little plastic. It flattens the lines into a smooth, even top."
 msgstr ""
 
 #. point
@@ -5419,24 +5440,22 @@ msgstr ""
 msgctxt "ironing/what-for"
 msgid ""
 "Too little plastic leaves the **top lines visible**, in stripes. Too much "
-"makes the top **rough and bumpy**: the extra plastic gathers in small "
-"scales and ridges."
+"makes the top **rough and bumpy**, because the extra plastic gathers in "
+"small scales and ridges."
 msgstr ""
 
 #. More: point
 msgctxt "ironing/what-for"
 msgid ""
 "Flow and speed work together. The flow is plastic per millimetre of path, "
-"so the speed does not change how much plastic goes down; it changes how "
-"long the hot nozzle stays on each spot. That is why the test is a grid and "
-"not a single row."
+"so the speed does not change how much plastic goes down. It changes how "
+"long the hot nozzle stays on each spot. This is why the test is a grid of "
+"flows and speeds, and not a single row."
 msgstr ""
 
 #. More: point (beginner)
 msgctxt "ironing/what-for"
-msgid ""
-"Ironing makes tops look moulded, but it is slow: turn it on only for the "
-"parts that need a smooth top."
+msgid "Ironing makes tops look moulded, but it is slow."
 msgstr ""
 
 #. step title
@@ -5447,7 +5466,7 @@ msgstr ""
 #. point
 msgctxt "ironing/which-file"
 msgid ""
-"There is only one file: the 5 % steps are close enough to choose a value."
+"There is only one file. Its 5 % steps are close enough to choose a value."
 msgstr ""
 
 #. table header
@@ -5485,16 +5504,16 @@ msgstr ""
 #. More: point
 msgctxt "ironing/which-file"
 msgid ""
-"The plate is 133 × 69 mm and three layers thick (about 0.6 mm): it fits any "
-"bed from 180 mm."
+"The plate is 133 × 69 mm, so it fits any bed from 180 mm. It is three "
+"layers thick, about 0.6 mm."
 msgstr ""
 
 #. More: point
 msgctxt "ironing/which-file"
 msgid ""
 "The file sets the spacing between ironing passes to 0.1 mm, the PrusaSlicer "
-"default. A closer spacing adds plastic exactly like a higher flow, so "
-"changing both would blur the reading."
+"default. A closer spacing adds plastic exactly like a higher flow, so the "
+"test changes only the flow."
 msgstr ""
 
 #. More: point (expert)
@@ -5512,8 +5531,8 @@ msgstr ""
 #. point
 msgctxt "ironing/before-print"
 msgid ""
-"Nothing to change in your profiles: the file turns ironing on for the "
-"hexagons only and sets their flow and speed."
+"Change nothing in your profiles. The file turns ironing on for the hexagons "
+"only and sets their flow and speed."
 msgstr ""
 
 #. point
@@ -5550,16 +5569,17 @@ msgstr ""
 #. point
 msgctxt "ironing/open"
 msgid ""
-"**File › Open project**, then **Slice now**. In the object list each "
-"hexagon has a modifier named after its flow and speed, for example `ironing "
-"15% 30 mm/s`."
+"Choose **File › Open project**, then click **Slice now**. In the object "
+"list each hexagon has a modifier named after its flow and speed, for "
+"example `ironing 15% 30 mm/s`."
 msgstr ""
 
 #. point
 msgctxt "ironing/open"
 msgid ""
-"Print it. **Leave the speed factor at 100 %** while it prints: it changes "
-"the ironing speed too, and the rows would no longer match their labels."
+"Print it, and **leave the speed factor at 100 %** while it prints. The "
+"speed factor changes the ironing speed too, so the rows would no longer "
+"match their labels."
 msgstr ""
 
 #. More: point
@@ -5573,10 +5593,10 @@ msgstr ""
 msgctxt "ironing/open"
 msgid ""
 "To check the file, look at the preview with the **Speed** legend: the three "
-"rows show different colours (15 and 30 mm/s can be close shades if your "
-"profile prints fast). The **Volumetric flow rate** legend shows them all in "
-"the lowest colour: ironing uses so little plastic that the scale, made for "
-"the other lines, cannot tell them apart."
+"rows show different colours. The colours of 15 and 30 mm/s can be close if "
+"your profile prints fast. The **Volumetric flow rate** legend shows all the "
+"hexagons in the lowest colour. Ironing uses so little plastic that the "
+"scale, made for the other lines, cannot tell them apart."
 msgstr ""
 
 #. step title
@@ -5587,21 +5607,21 @@ msgstr ""
 #. point
 msgctxt "ironing/read"
 msgid ""
-"Hold a light low and look at the **middle** of each hexagon, then tilt the "
+"Hold a lamp low and look at the **middle** of each hexagon, then tilt the "
 "plate until the light reflects off the tops."
 msgstr ""
 
 #. point
 msgctxt "ironing/read"
 msgid ""
-"**Too little:** the lines of the top layer still show, in stripes; the top "
-"looks streaky."
+"**Too little:** the lines of the top layer still show, and the top looks "
+"striped."
 msgstr ""
 
 #. point
 msgctxt "ironing/read"
 msgid ""
-"**Right:** an even top with no stripes and no bumps; at most a very fine "
+"**Right:** an even top with no stripes and no bumps, at most a very fine "
 "texture. A fingernail glides over it."
 msgstr ""
 
@@ -5616,8 +5636,8 @@ msgstr ""
 msgctxt "ironing/read"
 msgid ""
 "Run a fingernail over the best ones and keep the smoothest. If two speeds "
-"feel the same, **take the faster one**: ironing is slow, and the fastest "
-"row that still looks right saves time on every print."
+"feel the same, **take the faster one**. Ironing is slow, so a faster row "
+"saves time on every print."
 msgstr ""
 
 #. photo alt
@@ -5657,23 +5677,23 @@ msgstr ""
 #. More: point (misread)
 msgctxt "ironing/read"
 msgid ""
-"**Marks at the corners** of a hexagon: that is where the nozzle starts and "
-"ends each hexagon. Judge the middle."
+"**Marks at the corners** of a hexagon are where the nozzle starts and ends "
+"that hexagon. Judge the middle."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "ironing/read"
 msgid ""
-"**A blob or a scratch** on one hexagon only: plastic that built up on the "
-"nozzle and dropped onto it or dragged across it, not a flow problem. Clean "
-"the nozzle and judge its neighbours."
+"**A blob or a scratch** on one hexagon only is plastic that built up on the "
+"nozzle, then dropped onto the hexagon or dragged across it. It is not a "
+"flow problem. Clean the nozzle and judge the neighbours."
 msgstr ""
 
 #. More: point (misread)
 msgctxt "ironing/read"
 msgid ""
 "**Fine scratches** that show only under raking light come from handling. "
-"Read the overall texture, not the scratches."
+"Read the overall texture and ignore the scratches."
 msgstr ""
 
 #. More: point
@@ -5691,44 +5711,44 @@ msgstr ""
 #. point
 msgctxt "ironing/save"
 msgid ""
-"Ironing is a **print setting**, in expert mode. Set **Print Settings › "
-"Infill › Ironing**: tick **Enable ironing**, choose the **Ironing Type** "
-"(usually **All top surfaces**) and type the **Flow rate** of your best "
-"hexagon."
+"Ironing is a print setting, in expert mode. Go to **Print Settings › Infill "
+"› Ironing** and tick **Enable ironing**. Choose the Ironing Type, usually "
+"All top surfaces, and type the **Flow rate** of your best hexagon."
 msgstr ""
 
 #. point
 msgctxt "ironing/save"
 msgid ""
-"Check that **Spacing between ironing passes**, on the same page, is **0.1 "
-"mm**: the flow you found is valid at that spacing."
+"On the same page, check that **Spacing between ironing passes** is **0.1 "
+"mm**. The flow you found is valid at that spacing."
 msgstr ""
 
 #. point
 msgctxt "ironing/save"
 msgid ""
-"Type its speed in **Print Settings › Speed › Ironing**, then **save the "
-"print preset** (the disk icon)."
+"Type the speed of your best hexagon in **Print Settings › Speed › "
+"Ironing**, then **save the print preset** (the disk icon)."
 msgstr ""
 
 #. More: point
 msgctxt "ironing/save"
 msgid ""
-"The values belong to the filament, but ironing is a print setting: keep one "
-"print preset per material, or turn ironing on for single objects "
-"(right-click › Add settings › Ironing, and › Speed for the ironing speed)."
+"The values belong to the filament, but ironing is a print setting. Keep one "
+"print preset per material, or turn ironing on for single objects: "
+"right-click › Add settings › Ironing, and › Speed for the ironing speed."
 msgstr ""
 
 #. More: point
 msgctxt "ironing/save"
 msgid ""
-"Ironing makes the print longer: use it on parts that need a smooth top, not "
-"on every print."
+"Ironing makes the print longer, so use it only on the parts that need a "
+"smooth top."
 msgstr ""
 
 #. More: point
 msgctxt "ironing/save"
-msgid "If you change the nozzle or the flow of the filament, run it again."
+msgid ""
+"If you change the nozzle or the flow of the filament, run the test again."
 msgstr ""
 
 #. page title
@@ -5898,7 +5918,7 @@ msgctxt "license/credits"
 msgid ""
 "[Ellis' Print Tuning Guide](https://ellis3dp.com/Print-Tuning-Guide/) by "
 "Andrew Ellis: the one-variable-per-test approach, the order of filament "
-"tests, and the pattern methods for pressure advance and flow, and judging "
+"tests, the pattern methods for pressure advance and flow, and judging "
 "first-layer squish by eye."
 msgstr ""
 

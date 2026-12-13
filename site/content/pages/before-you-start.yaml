@@ -5,21 +5,21 @@ title: "Before you start"
 nav_title: "Before you start"
 description: "What to check in PrusaSlicer and on the printer before printing any calibration test."
 intro: |
-  Five minutes here save a wasted test. These checks are the same for every test in the suite; each guide only adds what is special to it.
+  Check these things once before you print any test. They are the same for every test in the suite, and each guide adds only what is specific to it.
 steps:
   - id: version
     title: "PrusaSlicer version"
     points:
-      - "Use **PrusaSlicer 2.9**. 2.7 and 2.8 also open the projects; older versions load only the shape, without the changes that make it a test."
+      - "Use **PrusaSlicer 2.9**. Versions 2.7 and 2.8 also open the projects. Older versions load only the shape, without the changes that make it a test."
       - "PrusaSlicer 3.x is still alpha and these files are not tested with it yet."
-      - "Always open tests with **File › Open project**, never with **Import**, and download single .3mf files, never ZIPs."
+      - "Open every test with **File › Open project**, never with **Import**. Download the single .3mf file, not a ZIP."
 
   - id: printer-ready
     title: "A printer that already prints"
     points:
-      - "The tests calibrate the fine details. They assume the basics are right: tight belts, a level (or meshed) bed, a hotend without leaks, a working part-cooling fan."
-      - "Do the firmware checks first on a new printer: PID tuning of hotend and bed, extruder steps (rotation distance), and input shaping if your printer has it."
-      - "The **first layer** test comes before all the others: every test stands on its first layer."
+      - "The tests tune the fine details of a printer that already works. Check the basics first: tight belts, a level or meshed bed, a hotend without leaks and a working part-cooling fan."
+      - "On a new printer, do the firmware checks first: PID tuning of hotend and bed, extruder steps (rotation distance), and input shaping if your printer has it."
+      - "Print the [first layer](page:first-layer) test before all the others, because every test stands on its first layer."
 
   - id: dry-filament
     title: "Dry filament"
@@ -27,17 +27,17 @@ steps:
       - "If a spool has been out of its bag for weeks (days for PETG, TPU, nylon and PC), dry it before calibrating."
     more:
       points:
-        - "Wet filament strings, pops, and makes weak layers at **every** temperature. It ruins the temperature, retraction and flow tests in ways that look like wrong settings."
-        - beginner: "Crackling or small bubbles on the extruded plastic are the classic signs of wet filament."
+        - "Wet filament strings, pops and makes weak layers at **every** temperature. In the temperature, retraction and flow tests this looks like a wrong setting."
+        - beginner: "Crackling or small bubbles on the extruded plastic are signs of wet filament."
 
   - id: profiles
-    title: "Your profiles, not ours"
+    title: "Use your own profiles"
     points:
-      - "The tests carry no printer, filament or print profile. Before slicing, select in PrusaSlicer **your** printer, the **print profile you really use** and the **filament profile** of the spool you test."
+      - "The tests carry no printer, filament or print profile. Before slicing, select **your printer**, the **print profile** you really use and the **filament profile** of the spool you are testing."
       - "Save every result in a **new** filament profile with a clear name (brand, type, colour, value). Keep the original."
     more:
       points:
-        - "A test printed with a different speed or layer height from your real prints gives an answer for a different situation."
+        - "A test printed at a different speed or layer height from your real prints gives a result that is valid for those settings."
         - "Some tests set a few per-object settings (layer height, perimeters, infill). Leave them: they are part of the test."
 
   - id: global-settings
@@ -52,7 +52,7 @@ steps:
         - ["Wipe tower", "**Print Settings › Multiple Extruders › Wipe tower**", "Off for single-tool tests"]
         - ["Cooling", "**Filament Settings › Cooling**", "As you normally print: the test must match your real parts"]
     points:
-      - "One test per plate. The per-layer changes belong to the plate, so opening a test replaces what was there, and another object on the plate would receive the same changes."
+      - "Print **one test per plate**. The per-layer changes belong to the plate, so opening a test replaces what was there. Any other object on the plate would get the same changes."
       - "Do not scale, rotate, cut or sink a test object: its changes are at fixed heights."
     more:
       points:
@@ -61,7 +61,7 @@ steps:
   - id: idex
     title: "IDEX and multi-tool printers"
     points:
-      - "**Use a single tool for the temperature tests.** The temperature changes in the file are addressed to one tool: download the file for that tool and assign the object to the same extruder in PrusaSlicer."
+      - "**Use a single tool for the temperature tests.** The temperature changes in the file are addressed to one tool. Download the file for that tool and assign the object to the same extruder in PrusaSlicer."
       - "Turn off the wipe tower and **Ooze prevention** for single-tool tests: there is no tool change to prepare for."
       - "Check that your start G-code does not heat the unused tool, or that it stays parked. A hot idle nozzle oozes and may drip onto the test."
     more:
@@ -81,4 +81,4 @@ steps:
     title: "Keep notes"
     points:
       - "For every test write down: filament brand, type and colour; nozzle size and material; print speed; date; result."
-      - "Mark the printed test with the same information, on a piece of tape. A drawer of unlabelled towers tells you nothing."
+      - "Write the same information on a piece of tape and stick it on the printed test, so you can tell your prints apart later."
