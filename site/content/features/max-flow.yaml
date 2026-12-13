@@ -25,12 +25,12 @@ title: "Maximum volumetric flow scorecard"
 intro: "One row per band: the wall, the heater, the extruder."
 rule_title: "How the limit is chosen"
 rules:
-  - "Read **from the bottom up**, on the **middle of the two long straights, both walls**, in the **upper two thirds** of each band (its first layers are the transition)."
-  - "Mark the wall of each band: **✓** pass (even, complete, same gloss as below), **◐** degrading (matte or satin, the odd thin line, lines still complete), **✕** fail (gaps, missing or stringy lines, light through the wall), **–** not scored."
+  - "Read from the bottom up. Judge each band on the **middle of both long straights**, in the **upper two thirds** of the band, because its first layers are the transition."
+  - "Mark the wall of each band **✓** for a pass (even, complete, the same gloss as the band below), **◐** for degrading (matte or satin, a thin line here and there, the lines still complete), **✕** for a fail (gaps, missing or stringy lines, light through the wall), **–** if it is not scored."
   - "Tick **Heater sag** if the hotend temperature sagged more than about 3 °C during that band, and **Clicks** if the extruder clicked or knocked. Either one counts as a fail, even if the wall still looks fine."
   - "The **onset** is the lowest band that fails. The **limit** is the band just below it."
-  - "Set the filament's **Max volumetric speed** to **85 %** of the limit (**80 %** if the limit band was already degrading; up to **90 %** for a clean, sharp onset)."
-  - "**Band 1 already fails:** not a flow problem (temperature far too low, clog, wet filament, wrong filament diameter). **Nothing fails:** print the next file up for your nozzle."
+  - "Set the filament's **Max volumetric speed** to **85 %** of the limit. Use **80 %** if the limit band was already degrading, and up to **90 %** if the onset is clean and sharp."
+  - "**Band 1 already fails:** the cause is not the flow. Check for a temperature far too low, a clog, wet filament or the wrong filament diameter. **Nothing fails:** print the next file up for your nozzle."
   - "**IDEX:** one card per tool. Write the tool, nozzle and temperature on it."
 
 # For the scorecard's file menu: band 1 (bottom) first, flows in mm3/s
@@ -67,8 +67,8 @@ features:
     pass: "A continuous, even wall: every line touches the next, with the same gloss as the low bands."
     fail: "Thin or missing lines, gaps between layers, a rough \"sandpaper\" texture or stringy lines. It starts in the middle of the straights and spreads in the next bands."
     points:
-      - "Hold the part at arm's length first, then close up with a light raking along each straight. The straight along X faces the back: turn the part round."
-      - "**TPU and flexible filaments:** the first sign is usually a **crosshatch texture** on the straights, not a torn wall. On clear TPU the numbers are hard to read: count the bands from the bottom, using the divider lines."
+      - "Look at the tower at arm's length first, then close up under raking light along each straight. The straight along X faces the back, so turn the tower round for it."
+      - "**TPU and flexible filaments:** the first sign is usually a **crosshatch texture** on the straights, before the wall tears. On clear TPU the numbers are hard to read, so count the bands from the bottom, using the grooves between them."
     photos:
       - id: F3_face-good_PETG_VC4
         alt: "Close-up of the middle of the front straight, bands 14 to 30 of the yellow PETG wedge: fine, even layer lines, the wall closed and smooth"
@@ -83,23 +83,23 @@ features:
         caption: "flex-0.4, clear TPU 87A, T0: clean up to band 3, crosshatch from band 4, collapsed from band 7. Limit 3 mm³/s, set 2.5."
         shot: "DONE from _A646105 (media/photos/2026-10-25_reflex-maxflow-tpu, back light): centre crop 4350×2900, Adobe RGB to sRGB, 2400×1600."
     more:
-      intro: "The engraved number is the flow **on the long straights**: the nozzle speeds up out of the column, holds full speed along the straight, keeps most of it through the round end and brakes back into the column. So judge **the middle third of each straight**, in the **upper two thirds** of each band: the first layers of a band are the transition while the hotend settles at the new flow."
+      intro: "The engraved number is the flow **on the long straights**. The nozzle speeds up out of the column, holds full speed along the straight, keeps most of it through the round end and brakes back into the column. The first layers of a band are the transition, while the hotend settles at the new flow. That is why you judge the upper two thirds of each band."
       points:
-        - beginner: "Find the **lowest band that fails**, not the worst-looking one. The band just below it is your limit."
-        - misread: "**The divider groove is not a defect.** At the bottom of every band a groove runs across the numbers face, and the first layers change. Judge each band above it."
-        - misread: "**The seam is not a failure.** The seam is on the column's rear corner, away from the straights you read: a small zit or gap there means nothing here."
-        - misread: "**Wavy lines near the start of a straight** are ringing (vibration) after the corner, not flow. They fade along the straight and look the same in many bands."
+        - beginner: "Look for the **lowest band that fails**, even if a higher band looks worse. The band just below it is your limit."
+        - misread: "**The groove is not a defect.** At the bottom of every band a groove runs across the numbers face, and the first layers change. Judge each band above it."
+        - misread: "**The seam is not a failure.** It is on the column's rear corner, away from the straights you read. A small zit or gap there says nothing about the flow."
+        - misread: "**Wavy lines near the start of a straight** are ringing, a vibration after the corner. The flow does not cause them. They fade along the straight and look the same in many bands."
 
   - id: light
     name: "See-through test"
     weight: primary
-    what: "Hold the part against a lamp or a bright window, or shine a phone torch inside the wedge, at one straight at a time."
+    what: "Hold the tower against a lamp or a bright window, or shine a phone torch inside the wedge. Look at one straight at a time."
     pass: "Light shows evenly through the wall: no bright dots, no slits."
     fail: "Bright pinholes or horizontal slits along the straights. The first band with them is the onset."
     more:
       intro: "The wall is a single line, so under-extrusion lets light through long before it is obvious from outside. In a dark room the failing bands light up."
       points:
-        - misread: "Dark filament shows little; a light colour works best. With black filament, rely on the straights and the squeeze test."
+        - misread: "Dark filament lets little light through, and a light colour works best. With black filament, rely on the look of the straights and on the squeeze test."
 
   - id: sheen
     name: "Sheen (early cue)"
@@ -108,7 +108,7 @@ features:
     pass: "The same gloss as the bands below."
     fail: "The wall turns **matte or satin** while the lines are still complete: you are close to the limit, usually one band before the onset."
     more:
-      intro: "As the flow rises, the plastic leaves the nozzle colder, and the surface loses its gloss. It is an **early cue**: mark that band **◐ degrading** on the card."
+      intro: "As the flow rises, the plastic leaves the nozzle colder and the surface loses its gloss. This is an **early cue**: mark that band **◐** (degrading) on the card."
       points:
         - misread: "Some filaments (matte PLA, silk, carbon-filled) never shine: skip this cue for them."
 
@@ -117,11 +117,11 @@ features:
     weight: check
     what: "The hex column, compared with the long straights of the same band."
     pass: "When the straights fail, the column still looks solid: the nozzle nearly stops at its corners, so this is a true melt (flow) limit."
-    fail: "The column fails in the same band as the straights, or before them: suspect something else (extruder skipping, temperature too low, a partial clog, or the slicer slowing the layer down)."
+    fail: "The column fails in the same band as the straights, or before them. Suspect something else: the extruder skipping, a temperature too low, a partial clog, or the slicer slowing the layer down."
     more:
       points:
         - expert: "On a slow-accelerating printer (1000 mm/s² and below) the fast 0.4 files hold the top band's speed for only 0.1–0.2 s on the straights. Print the larger-nozzle file of your tier if you can: same flow, lower speed."
-        - "The round end slows the fastest bands a little (above about 140–170 mm/s). It is not read; if it looks better than the straights, that is why."
+        - "The round end slows the fastest bands a little, above about 140–170 mm/s. It is not read. If it looks better than the straights, that is the reason."
 
   - id: clicks
     name: "Extruder clicks (listen while printing)"
@@ -138,14 +138,14 @@ features:
   - id: heater
     name: "Heater sag (watch the temperature)"
     weight: primary
-    what: "The hotend temperature graph (Mainsail, Fluidd, OctoPrint or the printer's screen) during the upper bands."
+    what: "Watch the hotend temperature graph (Mainsail, Fluidd, OctoPrint or the printer's screen) during the upper bands."
     pass: "The temperature stays within about **2–3 °C** of the target through the band."
     fail: "It drops further and recovers only after the band, or Klipper stops with \"Heater extruder not heating at expected rate\": the heater cannot melt that flow. That band is at or above the limit."
     points:
       - "Tick **Heater sag** on the card for the first band where it sags."
       - warn: "Never raise the temperature above the hotend's or the filament's rated maximum to chase a higher band."
     more:
-      intro: "Melting 50 mm³/s and more takes a lot of heater power. When the heater cannot keep up, the hotend cools, and the melt with it: the wall fails a band or two later."
+      intro: "Melting 50 mm³/s and more takes a lot of heater power. When the heater cannot keep up, the hotend cools and the melt cools with it, so the wall fails a band or two later."
 
   - id: bottleneck
     name: "Extruder or hotend? (diagnosis)"

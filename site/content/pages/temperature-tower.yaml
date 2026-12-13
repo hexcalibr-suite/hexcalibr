@@ -15,17 +15,17 @@ description: "Find the nozzle temperature for a filament with a compact tower pr
 sketch: sketches/temperature-tower.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
-  A hexagonal tower printed hot to cold, one step colder per 7 mm block. Score each block, let a few fixed rules pick the winner, and type that temperature into your filament profile.
+  A hexagonal tower printed in blocks of 7 mm, each one step colder than the block below. You score each block, a few fixed rules pick the best one, and you type its temperature into your filament profile.
 
-  About 40 minutes and 7 to 10 g of filament, with **no changes to your profiles**.
+  It takes about 40 minutes and 7 to 10 g of filament, with **no changes to your profiles**.
 more:
   intro: |
-    Each block is printed one step colder than the one below: **10 °C** on the **coarse** file, **5 °C** on the **fine** one. Every block carries the same features, one group per face: four that decide (the snap flag, the string ladder, a steep overhang ramp and a 22 mm bridge), two that only confirm (the engraved temperature and a smooth face), and a round hole you look through that is not counted. Each fails in a recognisable way when the plastic is too hot or too cold.
+    The step is **10 °C** on the **coarse** file and **5 °C** on the **fine** one. Every block carries the same features, one group per face. Four of them decide: the snap flag, the string ladder, a steep overhang ramp and a 22 mm bridge. Two only confirm: the engraved temperature and a smooth face. A round hole that you look through is not counted. Each feature fails in a recognisable way when the plastic is too hot or too cold.
 
-    The tower prints at a fixed flow of 10 mm³/s (TPU at 3 mm³/s, so it takes much longer). The time was measured on the author's printer, the grams are our estimate; PrusaSlicer shows the figures for your profiles after slicing.
+    The tower prints at a fixed flow of 10 mm³/s. TPU prints at 3 mm³/s, so it takes much longer. The time was measured on the author's printer and the grams are our estimate; PrusaSlicer shows the figures for your profiles after slicing.
 callouts:
   - kind: warn
-    text: "Open the file with **File › Open project**. Never with **Import**, never as a ZIP: an import keeps the shape but silently drops the temperature changes, and you would print a whole tower at one temperature."
+    text: "Open the file with **File › Open project**, never with **Import** and never from a ZIP: an import keeps the shape but drops the temperature changes, and the whole tower would print at one temperature."
 need:
   title: "What you need"
   columns:
@@ -34,8 +34,7 @@ need:
         - "The [tower file for your material](page:temperature-tower#download)"
         - "PrusaSlicer 2.9 (2.7 is the minimum that opens the project)"
         - "Your own printer, print and filament profiles, already working"
-        - "The filament to test, **dry**"
-        - "7 to 10 g of it"
+        - "The filament to test, **dry**, 7 to 10 g of it"
     - title: "To read it"
       items:
         - "A lamp you can move, and a dark card or cloth"
@@ -49,7 +48,7 @@ steps:
   - id: what-for
     title: "What it is for, and when to run it"
     points:
-      - "It finds the **nozzle temperature** that gives strong layers without strings, sagging or melted details, **for your printer, your speed and this filament**."
+      - "Find the **nozzle temperature** that gives strong layers without strings, sagging or melted details, **for your printer, your speed and this filament**."
       - "Run it for every new filament **type** or **brand**, after the first layer and before pressure advance."
     photos:
       - id: F1_overview_PETG_VC4
@@ -60,25 +59,23 @@ steps:
         shot: "FRONT face. Whole tower, front view, camera square to the front (label) face at mid-height, tripod; the front-left bridge beams on their long ribs show on the left. Matte grey card, one hard light raking from the left at 15°, soft fill from the right. A steel ruler standing vertically beside the tower. To replace with the v2.2 PETG coarse tower (270→200). 4:3 portrait is fine for this one."
     more:
       points:
-        - "Run it for every new filament **type** or **brand**, and when a colour behaves differently from the last spool."
-        - "Run it again after changing the hotend, the nozzle size or material (a hardened steel nozzle usually wants it a little hotter), or when you start printing much faster."
-        - "In the full sequence it comes **after the first layer** is right and **before** pressure advance, flow and retraction: those all depend on the temperature you choose here."
-        - beginner: "The temperature printed on the spool is a range, often 40 °C wide. This test tells you where in that range your printer is happiest."
-        - expert: "The result is valid for the flow and cooling the tower prints with: **10 mm³/s** and your filament's big-part fan setting. If you print at a very different volumetric flow, the best temperature moves (usually hotter for faster)."
+        - "It comes after the first layer is right. It comes before pressure advance, flow and retraction because they all depend on the temperature you choose here."
+        - beginner: "The temperature printed on the spool is a range, often 40 °C wide. This test finds where in that range your printer prints best."
+        - expert: "The result is valid for the flow and the cooling the tower prints with: **10 mm³/s** and the fan setting your filament uses for big parts. If you print at a very different volumetric flow, the best temperature moves, usually hotter when you print faster."
 
   - id: coarse-or-fine
     title: "Coarse or fine: which file first"
     points:
-      - "**Known brand and type:** print the **fine** file (5 °C steps)."
-      - "**New or unknown filament:** print the **coarse** file (10 °C steps), then a fine pass around its best block."
+      - "Print the **fine** file (5 °C steps) if you know the filament's brand and type."
+      - "Print the **coarse** file (10 °C steps) if the filament is new or unknown to you, then the fine file."
     more:
-      intro: "Every material has two files. Print the coarse one **only if you do not know the filament's range well**."
+      intro: "Every material has two files."
       points:
-        - "**Fine (5 °C steps):** the usual range for the material. Start here with a known brand and type, for example a PLA or PETG that prints like the ones you already use."
-        - "**Coarse (10 °C steps):** a wider range, for a new brand, an unusual blend, a spool without a label, or any filament whose printing range you are not sure of. It tells you roughly where the filament is happy."
-        - "**Then a fine pass around the best coarse block:** print the **fine** file for your material (5 °C steps, table below). If the best coarse block lies outside the fine file's range, take that block's temperature: the coarse result is your value."
-        - "If the coarse tower's best block is at its top or bottom, the right temperature may be outside the range: check the manufacturer's range before going further."
-        - expert: "`--centre` makes 5 blocks (centre ± 10 °C); add `--half-blocks 3` for 7. Custom files are named like `temp-tower_PETG-custom_250-230_5C.3mf`."
+        - "**Fine** covers the usual range for the material. Start here with a known brand and type, for example a PLA or PETG that prints like the ones you already use."
+        - "**Coarse** covers a wider range. Use it for a new brand, an unusual blend, a spool without a label, or any filament whose printing range you are not sure of. It shows roughly where the filament prints well."
+        - "**After a coarse tower**, print the fine file for your material and score it the same way. If the best coarse block lies outside the fine file's range, keep that block's temperature."
+        - "If the best block of the coarse tower is its top or its bottom block, the right temperature may lie outside the range. Check the manufacturer's range before going further."
+        - expert: "For a pass centred on your own temperature, generate a file with `--centre`: it makes 5 blocks (centre ± 10 °C), or 7 with `--half-blocks 3`. The command is under [the test flow](page:temperature-tower#flow). Custom files are named like `temp-tower_PETG-custom_250-230_5C.3mf`."
 
   - id: download
     title: "Download the right file"
@@ -92,17 +89,17 @@ steps:
         - ["PC", "`temp-tower_PC_coarse_310-250_10C.3mf`\n310 → 250 °C, 7 blocks", "`temp-tower_PC_fine_300-260_5C.3mf`\n300 → 260 °C, 9 blocks", "7.9 / 10.0 g", "Prints at 8 mm³/s. All-metal hotend rated for 310 °C, enclosure, hot bed. The files add a 4 mm brim (included in the grams)."]
     points:
       - warn: "**Above about 250 °C, hotends with a PTFE (Teflon) tube down to the nozzle are not safe:** the tube degrades and gives off harmful fumes. The PETG, ABS/ASA and PC files all go above 250 °C: print them only on an all-metal hotend, and check your hotend's maximum temperature first."
+      - "Find your material in the table and download that **single .3mf file**, for example `temp-tower_PETG_fine_260-220_5C.3mf`. The name must end in **.3mf**: never use \"Download all\", which gives a ZIP."
       - "Get it from the {suite} page on Printables (below)."
-      - "Download the **single .3mf file** named in the table, for example `temp-tower_PETG_fine_260-220_5C.3mf`: the name must end in **.3mf**. Never \"Download all\" as a ZIP."
     printables: printables-temperature-tower
     more:
-      intro: "Two files per material family, coarse and fine. Each starts hot at the bottom and goes down one step per block."
+      intro: "Each material family has two files, coarse and fine. Each starts hot at the bottom and goes down one step per block."
       points:
-        - "Every block is 7 mm tall, on a 0.6 mm floor, with a 0.6 mm cap on top: 7 blocks make a 50.2 mm tower, 8 blocks 57.2 mm, 9 blocks 64.2 mm."
-        - "Print time, measured on the author's printer (PETG): about 38 minutes for the coarse tower and 40 for the fine one. TPU prints at 3 mm³/s and takes much longer. The file prints with 0.45 mm lines and 0.2 mm layers; the grams assume 1.75 mm filament and no skirt. After slicing, PrusaSlicer shows the figures for your profiles."
-        - "The files are named like `temp-tower_PETG_coarse_270-200_10C.3mf` and `temp-tower_PETG_fine_260-220_5C.3mf`: material, variant, the bottom and top temperatures, and the **step**. They are made for a **0.4 mm nozzle**."
-        - "Download the **single .3mf file**, not \"Download all\" as a ZIP: PrusaSlicer opens a ZIP's 3MF as plain geometry and the temperature changes are lost."
-        - "**IDEX and multi-tool printers:** print the whole tower with **one tool**: in PrusaSlicer, set the object's extruder to that tool. The temperature commands (`M104` without a tool number) act on the active tool. `temp-tower_PETG_coarse_270-200_10C_T0.3mf` is a ready example already set to T0; for another tool, use the plain file and set the extruder."
+        - "The blocks are 7 mm tall and stand on a 0.6 mm floor, with a 0.6 mm cap on top. A tower of 7 blocks is 50.2 mm tall, one of 8 blocks 57.2 mm and one of 9 blocks 64.2 mm."
+        - "The print time measured on the author's printer with PETG is about 38 minutes for the coarse tower and 40 for the fine one. The file prints with 0.45 mm lines and 0.2 mm layers, and the grams assume 1.75 mm filament and no skirt."
+        - "File names such as `temp-tower_PETG_coarse_270-200_10C.3mf` and `temp-tower_PETG_fine_260-220_5C.3mf` give the material, coarse or fine, the bottom and top temperatures and the step. The files are made for a **0.4 mm nozzle**."
+        - "\"Download all\" gives you a ZIP, and PrusaSlicer opens a ZIP's 3MF as plain geometry, without the temperature changes."
+        - "**IDEX and multi-tool printers:** print the whole tower with **one tool**. In PrusaSlicer, set the object's extruder to that tool. The temperature commands are `M104` without a tool number, so they act on the active tool. `temp-tower_PETG_coarse_270-200_10C_T0.3mf` is an example already set to T0. For another tool, use the plain file and set the extruder."
         - "**Bambu Studio and OrcaSlicer:** the files are made for PrusaSlicer. Other slicers may load the shape only, without the temperature changes."
 
   - part: "Print it"
@@ -112,14 +109,13 @@ steps:
     callouts:
       - kind: warn
         title: "Before you print: one marker per block"
-        text: "After opening, slice and look at the vertical layer slider in the Preview: it must show **one marker per block**. Hovering a marker shows `M104 S<temp>`."
+        text: "After opening, slice and look at the vertical layer slider in the Preview. It must show **one marker per block**."
         items:
-          - "On multi-extruder printer profiles (IDEX, XL, MMU) there may be more than one marker per block. That is fine."
           - "**No markers: do not print.** Open the file again with **File › Open project**, and check in **Preferences** that the load project dialog is on (see below)."
-          - "Quick check: export the G-code and search it for \"M104\": [details in the next step](page:temperature-tower#check)."
+          - "What the markers must show, and a quick check in the G-code, are in [the next step](page:temperature-tower#check)."
     points:
-      - "In PrusaSlicer, **File › Open project** (Ctrl+O, or ⌘O on macOS) and choose the .3mf."
-      - "Dragging the file in? Choose **Open as project**, never **Import 3D models only**."
+      - "In PrusaSlicer choose **File › Open project** (Ctrl+O, or ⌘O on macOS) and pick the .3mf."
+      - "If you drag the file in instead, choose **Open as project**, never **Import 3D models only**."
       - "Do not scale, rotate, cut or sink the tower."
       - warn: "Opening the project replaces anything already on the plate, and any custom G-code you had added there. The temperature changes belong to the plate, so print the tower **on its own**."
     photos:
@@ -130,11 +126,10 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, the Load project file dialog after dropping temp-tower_PETG_coarse_270-200_10C.3mf, whole dialog, Open as project highlighted in amber."
     more:
       points:
-        - "If you drag the file onto the window instead, PrusaSlicer asks what to do: choose **Open as project**. **Import 3D models only** drops the temperature changes."
-        - "If you once ticked \"don't show again\" with the wrong choice, dragging will import silently. Turn the question back on in **Preferences › General › Show load project dialog**."
+        - "PrusaSlicer asks how to open the file each time you drag one in, unless you once ticked \"don't show again\". If you did that with the wrong choice, dragging imports without asking. Turn the question back on in **Preferences › General › Show load project dialog**."
         - "Downloads started from Printables inside PrusaSlicer go through the same question: answer **Open as project**."
-        - "The project carries **no printer, filament or print profile**: PrusaSlicer keeps yours. It only carries the tower, a few per-object settings the test needs (0.2 mm layers, 0.45 mm lines, two perimeters, Arachne walls, 15 % infill, no supports, the seam at the back, the test flow) and the temperature changes."
-        - beginner: "Do not scale, rotate, cut or sink the tower. The temperature changes are fixed heights: if the tower changes size, the changes land in the wrong place."
+        - "The project carries no printer, filament or print profile, so PrusaSlicer keeps yours. It holds the tower, the temperature changes and the per-object settings the test needs: 0.2 mm layers, 0.45 mm lines, two perimeters, Arachne walls, 15 % infill, no supports, the seam at the back and the test flow."
+        - beginner: "The temperature changes sit at fixed heights. If the tower changes size, they land in the wrong place."
 
   - id: check
     title: "Check that the temperature changes are there"
@@ -158,11 +153,8 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, coarse PETG tower (270→200) sliced, legend on Feature type, 3D view and vertical slider; markers and the block 5/8 tooltip highlighted in amber."
     more:
       points:
-        - "Pick **your** printer, print and filament profiles in the right-hand panel, as for any print."
-        - "Click **Slice now** and switch to **Preview**. On the vertical layer slider there is a small marker at the first layer of each block."
-        - "Hover a marker: it shows the custom G-code, for example `M104 S240` and `M220 S1445` (the test flow, [see below](page:temperature-tower#flow)). The values must go down by the file's step going up the tower: 10 °C on a coarse file, 5 °C on a fine one. The last marker, at the top, sets `M220 S100` back."
-        - "No markers on the slider? The file was imported, not opened: [open it as a project](page:temperature-tower#open-project)."
-        - expert: "In the exported G-code each block starts with a comment such as `;CALIB temp_tower block=3/8 temp=250` followed by `M104 S250` and `M220 S1445`. The same line may appear more than once in a block (see [why](page:temperature-tower#troubleshooting)); that is harmless. `M104` without a tool number acts on the active tool, which is why the whole tower must be printed with one tool."
+        - "A marker shows its custom G-code, for example `M104 S240` and `M220 S1445`. The second command sets the test flow ([next step](page:temperature-tower#flow)). The last marker, at the top, sets the speed back with `M220 S100`."
+        - expert: "In the exported G-code each block starts with a comment such as `;CALIB temp_tower block=3/8 temp=250`, followed by `M104 S250` and `M220 S1445`. The same line may appear more than once in a block, which is harmless ([why](page:temperature-tower#troubleshooting)). `M104` without a tool number acts on the active tool, so the whole tower must be printed with one tool."
 
   - id: flow
     title: "The test flow: nothing to change"
@@ -171,8 +163,8 @@ steps:
         title: "If you cancel the print, send M220 S100"
         text: "The file speeds the printer up with `M220`, and the cap at the top sets it back with `M220 S100`. If you **cancel** the print before the top, type **`M220 S100`** in the printer's console (or terminal): Klipper, Marlin and RepRapFirmware keep the factor, and your next print would run many times too fast. Prusa Buddy printers (MK4, Core One, XL, MINI) reset it at the next print start by themselves."
     points:
-      - "**No profile changes are needed:** the blocks print at a fixed **10 mm³/s** (TPU 3, PC 8)."
-      - "To check, switch the Preview legend to **Volumetric flow rate**: about **10 mm³/s** in every block."
+      - "You change nothing in your profiles for this. The blocks print at a fixed **10 mm³/s** (TPU 3, PC 8)."
+      - "To check, switch the Preview legend to **Volumetric flow rate**: the walls show about **10 mm³/s** in every block."
     photos:
       - id: F1_ui-flow-preview_PS29
         aspect: "1600/999"
@@ -181,24 +173,24 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, coarse PETG tower sliced, legend on Volumetric flow rate (0.55–20.09 mm³/s), walls at about 10 mm³/s; legend highlighted in amber."
     more:
       points:
-        - "**No profile changes are needed.** The blocks print at a fixed flow of **10 mm³/s** (123 mm/s with the file's 0.2 mm layers and 0.45 mm lines): a moderate, typical flow. TPU prints at 3 mm³/s, PC at 8."
-        - "How: the file asks PrusaSlicer for a very low speed (about 8.5 mm/s), so the slicer sees long layers and never slows them down for cooling. Every block also sends a speed factor of about **`M220 S1450`** that the printer applies (8.5 × 14.45 ≈ 123 mm/s; the exact value is in each file). `M220` works on every firmware, so the files stay universal."
+        - "10 mm³/s is a moderate, typical flow. With the file's 0.2 mm layers and 0.45 mm lines it means 123 mm/s."
+        - "How it works: the file asks PrusaSlicer for a very low speed, about 8.5 mm/s, so the slicer sees long layers and never slows them down for cooling. Every block then sends a speed factor of about **`M220 S1450`**, which the printer applies: 8.5 × 14.45 ≈ 123 mm/s. The exact value is in each file. `M220` works on every firmware, so no extra file variants are needed."
         - "The floor, the first layer and the 0.6 mm cap at the top print at **100 %**, with your own speeds. Bridges and overhangs print at 25 mm/s."
-        - "**Check in the Preview:** slice, and in the legend at the bottom left switch the view to **Volumetric flow rate**: the walls show about **10 mm³/s** in every block (**Speed**: about 123 mm/s). The print time is the real one. This works with Klipper, Marlin and Prusa printer profiles."
-        - "**RepRapFirmware printer profiles:** PrusaSlicer ignores `M220` in the preview there. The legend shows the low base speed and the time is many times too long; the printer still prints at full speed."
-        - "**Fan: big-part cooling.** The slicer sees long layers, so the fan runs at your filament's **minimum** fan speed, with the **bridge fan** on the bridge, the ladder rungs and the overhang tongues: exactly how a big part is cooled. The real layers take only a few seconds, so the ladder posts and the flag get a little less time to cool than on a big part: their hot-side failures come slightly early, which points you to a slightly cooler, safer temperature."
-        - expert: "**Another flow:** generate a file with `--flow <mm³/s>` or `--speed <mm/s>` (`python3 -I calib.py temp-tower --material PETG --flow 12`, in the {suite} [repository](link:repository)). PrusaSlicer can no longer cap the flow with your filament's **max volumetric speed**, so stay below it: use about **0.8 × your filament's max volumetric speed** (with 15 mm³/s, `--flow 12`), or the flow you usually print at."
+        - "The legend is at the bottom left of the Preview. In **Speed** the walls show about 123 mm/s. The print time shown is the real one. All this holds with Klipper, Marlin and Prusa printer profiles."
+        - "**RepRapFirmware printer profiles:** there PrusaSlicer ignores `M220` in the preview, so the legend shows the low base speed and the time is many times too long. The printer still prints at full speed."
+        - "**Fan:** because the slicer sees long layers, the fan runs at your filament's **minimum** fan speed, which is how a big part is cooled. The bridge, the ladder rungs and the overhang tongues get the **bridge fan** speed. The real layers take only a few seconds, so the ladder posts and the flag have a little less time to cool than on a big part. They fail on the hot side slightly early, and that points you to a slightly cooler, safer temperature."
+        - expert: "**Another flow:** generate a file with `--flow <mm³/s>` or `--speed <mm/s>` in the {suite} [repository](link:repository), for example `python3 -I calib.py temp-tower --material PETG --flow 12`. PrusaSlicer can no longer cap the flow with your filament's **max volumetric speed**, so stay below it: use about **0.8 × your filament's max volumetric speed** (with 15 mm³/s, `--flow 12`), or the flow you usually print at."
 
   - id: settings
     title: "Set the filament profile"
     points:
-      - "In **Filament Settings › Filament › Temperature**, set **First layer** and **Other layers** both to the **bottom block's** temperature."
+      - "In **Filament Settings › Filament › Temperature**, set **Nozzle › First layer** and **Other layers** both to the **bottom block's** temperature."
       - "Leave everything else as in your normal profile."
     more:
       points:
-        - "In **Filament Settings › Filament › Temperature**, set **Nozzle: First layer** and **Other layers** both to the **bottom block's** temperature (240 °C for the PLA coarse tower, 230 °C for the fine one). The tower starts with a 0.6 mm solid floor, printed at that temperature too."
-        - "Why both: PrusaSlicer switches to the \"Other layers\" temperature at the second layer. If that value is different, it overrides the first block and your bottom block is printed at the wrong temperature."
-        - "Leave the bed temperature, fan and everything else as in your normal profile: the file sets the flow, your profile does the rest."
+        - "The bottom block is at 240 °C on the PLA coarse tower and at 230 °C on the fine one. The 0.6 mm solid floor under it prints at that temperature too."
+        - "Both fields, because PrusaSlicer switches to the \"Other layers\" temperature at the second layer. If that value is different, the bottom block prints at the wrong temperature."
+        - "The file sets the flow, and your profile does the rest: bed temperature, fan and everything else."
         - beginner: "Skirt loops at 0 save filament (see [Before you start](page:before-you-start#global-settings)). A brim is fine if the tower tends to come loose."
 
   - id: print
@@ -209,9 +201,7 @@ steps:
       - "Let the tower cool completely before you take it off the bed."
     more:
       points:
-        - "Watch the first block go down: it must stick well. A tower that comes loose halfway is wasted filament."
-        - "When the nozzle reaches each new block, the target temperature on the printer's screen drops by one step (10 or 5 °C). The printer does **not** stop to wait: it keeps printing while the hotend cools, so the first 1–2 layers of each block are in between."
-        - "Let the tower cool completely before taking it off the bed, and before the snap test."
+        - "At each new block the target temperature on the printer's screen drops by one step (10 or 5 °C). The printer does **not** stop to wait. It keeps printing while the hotend cools, so the first 1–2 layers of each block print between the two temperatures."
         - beginner: "Write the filament brand, colour, nozzle and print speed on a piece of tape on the tower. In a month you will not remember which tower was which."
 
   - part: "Read it"
@@ -219,9 +209,10 @@ steps:
   - id: how-to-read
     title: "How to read it: score each block"
     points:
-      - "Open the [scorecard](page:temperature-tower-scorecard). Hold the tower with the **engraved numbers facing you**: block 1, at the bottom, is the hottest."
-      - "Mark each feature of each block **✓**, **H** (too hot), **C** (too cold) or **–**, judging above the block's bottom 1 mm."
+      - "Open the [scorecard](page:temperature-tower-scorecard) and choose your file in the menu. Hold the tower with the **engraved numbers facing you**: block 1, at the bottom, is the hottest."
+      - "Mark each feature of each block **✓**, **H** (too hot), **C** (too cold) or **–** (cannot judge). Judge above the block's bottom 1 mm."
       - "Score the **strings first**, before you touch the tower, and break the **snap flags last**."
+    scorecard: temperature-tower-scorecard
     photos:
       - id: F1_layout-top_render
         alt: "Top view of one block of the hexagonal tower, the front face at the bottom"
@@ -229,15 +220,14 @@ steps:
         shot: "RENDER, already done: copy of docs/previews/hex-block-top.png (front face at the bottom). Replace with a real top-down photo of the top block only if it reads as clearly."
     more:
       points:
-        - "Open the [scorecard](page:temperature-tower-scorecard) (print it, or fill it on screen). One row per block, one column per feature."
-        - "Hold the tower with the **engraved numbers facing you**, then turn it clockwise (seen from above), one face at a time: **front**, the temperature; **front-right**, the plain smooth face; **back-right**, four overhang tongues; **back**, plain (the seam is there); on the **back corner**, the string ladder; **back-left**, a shelf with the thin snap flag at its outer edge; **front-left**, plain, with the long bridge beam in front of it; the beam's **front rib**, next to the numbers, has a round hole in every block."
-        - "Block 1 is the **bottom** of the tower, the **hottest**. Each block's temperature is engraved on its front."
-        - "For each block and each feature, write **✓** (pass), **H** (fails because too hot), **C** (fails because too cold) or **–** (can't judge). The next steps show what each looks like."
-        - "Judge each block **above its bottom 1 mm**: there the temperature was still changing, and no feature starts there."
-        - "Score the features in the order of the steps below: **the strings first, before you touch or brush the tower** (photograph the ladder now if you want a record), and **the snap flags last**: once broken, they cannot be looked at again. Write the ramp angle in the Notes column."
-        - "**Not every feature changes from block to block.** On the author's coarse PETG tower (270 → 200 °C, at the file's flow) the strings showed the hot end, and the smooth face and the top of the bridge beam showed the cold end; the label, the hole and the ramp tongues seen from the side looked the same on every block. A column that does not change gets ✓ on every block: the flags and the columns that do change decide. The label and the smooth face are marked **Confirms only**; the hole is marked **Confirms** and is not counted at all."
-        - "Then apply the [rules for choosing the block](page:temperature-tower#choose). The on-screen card applies them for you."
-        - beginner: "You do not need to know why a feature fails. You only need to compare blocks: the descriptions tell you which way each failure points."
+        - "The scorecard has one row per block and one column per feature. Print it or fill it in on screen. Choosing your file in the menu fills in the temperature of every block."
+        - "From the front, turn the tower clockwise (seen from above), one face at a time. Front: the engraved temperature. Front-right: the plain smooth face. Back-right: four overhang tongues. Back: plain, with the seam. Back corner: the string ladder. Back-left: a shelf with the thin snap flag at its outer edge. Front-left: plain, with the long bridge beam in front of it. The beam's front rib, next to the numbers, has a round hole in every block."
+        - "The next steps show what a pass, an H and a C look like on each feature."
+        - "In the bottom 1 mm of a block the temperature was still changing, and no feature starts there."
+        - "Score the features in the order of the steps below. The strings come first because touching or brushing the tower removes them. The snap flags come last because a broken flag cannot be looked at again."
+        - "**Not every feature changes from block to block.** On the author's coarse PETG tower (270 → 200 °C, at the file's flow) the strings showed the hot end, and the smooth face and the top of the bridge beam showed the cold end. The label, the hole and the ramp tongues seen from the side looked the same on every block. If a column does not change, mark it ✓ on every block: the flags and the columns that do change decide. The label and the smooth face are marked **Confirms only**. The hole is marked **Confirms** and is not counted at all."
+        - "When every block is scored, apply the [rules for choosing the block](page:temperature-tower#choose). The on-screen card applies them for you."
+        - beginner: "You do not need to know why a feature fails. Compare the blocks: the descriptions tell you whether a failure means too hot or too cold."
         - misread: "Reading the tower upside down, or counting from the top. Always find the engraved temperature before you score a row."
       photos:
         - id: F1_scoring-setup_PETG_VC4
@@ -250,28 +240,28 @@ steps:
   - id: not-scored
     title: "Also worth a look (not scored)"
     points:
-      - "Not scored, but worth a glance: the layer lines, the tower's outline, colour and gloss."
+      - "Look at the layer lines, the tower's outline, and its colour and gloss. None of them is scored."
     more:
       points:
-        - "**Layer lines:** uneven or wobbly lines that look the same on every block are a mechanical or extrusion problem, not temperature."
-        - "**The whole tower leaning or with a wavy outline:** the tower is slim; a loose bed, a wobbly gantry or a weak first layer shows up here first."
-        - "**Colour and gloss bands:** many filaments get glossier when hotter. A useful hint, already scored under the smooth face."
+        - "**Layer lines:** uneven or wobbly lines that look the same on every block come from the mechanics or the extrusion. Temperature does not cause them."
+        - "**The whole tower leans or has a wavy outline:** the tower is slim, so a loose bed, a wobbly gantry or a weak first layer shows here first."
+        - "**Colour and gloss bands:** many filaments get glossier when hotter. The smooth face already scores this."
 
   - id: choose
     title: "Choose the temperature"
-    intro: "Apply the rules in this order; the on-screen card does it for you."
+    intro: "The on-screen scorecard applies these rules for you. On paper, apply them in this order."
     points:
-      - "Cross out every block whose **snap flag** failed (not for TPU)."
-      - "Of the rest, the block with the **most ✓** wins."
-      - "Tie: fewer failures (H + C) wins. Still a tie: the **cooler** block wins."
+      - "A block whose **snap flag** fails is out: cross it out. With TPU the flag is not scored, so skip this rule."
+      - "Among the blocks left, the one with the **most ✓** wins. The **Hole** column is not counted."
+      - "**Tie:** the block with fewer failures (H + C) wins. **Still a tie:** the **cooler** block wins."
     more:
       points:
         - "For parts that must be strong, go **one block hotter** than the block the rules picked."
-        - "Example: PLA fine tower, blocks 220, 215 and 210 °C all score 5 ✓ with one failure each, block 205 fails the snap flag. The cooler of the tied blocks wins: **210 °C**. For strong parts, use 215 °C."
-        - "Example from the author's coarse tower, PETG 270 → 200: the strings are clearly worse at 250, 260 and 270 °C (H); the top of the bridge is rough at 230 °C and colder, the smooth face streaky from 220 °C down (C). 240 °C is the only block with neither; if its flag holds, the rules pick **240 °C**, and a fine pass 250 → 230 then settles it to 5 °C."
-        - misread: "Choosing the block with the **cleanest ladder**. The coldest blocks string the least and are the weakest: on the author's PETG the 200–220 °C blocks had almost no strings, but a streaky face and rough bridges. That is why the snap flag comes first."
-        - misread: "Taking the coldest block with no strings. Stringing is also a retraction problem, tuned later in the sequence."
-        - expert: "If the H marks do not all sit below the C marks, something other than temperature is varying across the tower: cooling, wet filament, or transition layers read as blocks. Fix that before trusting the result."
+        - "**An example** with the PLA fine tower. Blocks 220, 215 and 210 °C all score 5 ✓ with one failure each, and block 205 fails the snap flag. The cooler of the tied blocks wins: **210 °C**. For strong parts, use 215 °C."
+        - "**An example from the author's coarse tower**, PETG 270 → 200. The strings are clearly worse at 250, 260 and 270 °C, so those blocks get an H. The top of the bridge is rough at 230 °C and colder, and the smooth face is streaky from 220 °C down, so those blocks get a C. 240 °C is the only block with neither. If its flag holds, the rules pick **240 °C**. A fine pass from 250 to 230 then narrows it down to 5 °C."
+        - misread: "Choosing the block with the **cleanest ladder**. The coldest blocks string the least and are also the weakest. On the author's PETG the 200–220 °C blocks had almost no strings, but a streaky face and rough bridges. That is why the snap flag rule comes first."
+        - misread: "Taking the coldest block with no strings. Stringing also depends on retraction, which is tuned later in the sequence."
+        - expert: "If the H marks do not all sit below the C marks, something other than temperature varies along the tower: the cooling, wet filament, or transition layers read as part of a block. Fix that before you trust the result."
 
   - part: "Apply the result"
 
@@ -288,11 +278,9 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, Filament Settings › Filament, Temperature group (Nozzle 240/240); the two Nozzle fields highlighted in amber."
     more:
       points:
-        - "Open **Filament Settings › Filament › Temperature**."
-        - "Set **Nozzle › Other layers** (`temperature`) to the chosen block's temperature."
-        - "Set **Nozzle › First layer** (`first_layer_temperature`): see the next step."
-        - "Save the profile under a new name with the save icon next to the preset name, for example `Brand PLA White – 215`. Keep the original as it was."
-        - "The temperature lives in the **filament** profile, not in the printer or print profile, so it follows the spool to any printer profile you use it with."
+        - "In the configuration the two nozzle fields are `temperature` (**Other layers**) and `first_layer_temperature` (**First layer**). The first layer is the subject of the next step."
+        - "To save under a new name, use the save icon next to the preset name. Keep the original profile as it was."
+        - "The temperature is stored in the **filament** profile, so it follows the spool to any printer profile you use it with."
 
   - id: first-layer
     title: "First layer and other layers"
@@ -301,10 +289,10 @@ steps:
     more:
       points:
         - "The tower tells you the temperature for **all layers after the first**."
-        - "For the first layer, a common choice is **5 °C hotter** than the other layers: the plastic flows a little better into the bed and sticks better. Prusa's own PLA profiles do this."
-        - "Do not go above the hottest block that scored well, and keep it the same if your first layers already stick fine."
+        - "5 °C hotter is a common choice, because the plastic flows a little better onto the bed and sticks better. Prusa's own PLA profiles do this."
+        - "If your first layers already stick well, keep the first layer at the same temperature as the others."
         - "PETG often prints its first layer up to 10 °C hotter; TPU usually needs no difference."
-        - expert: "If you also use `idle_temperature` (only active with **Ooze prevention**), set it from a standby-temperature test (planned), not from this tower."
+        - expert: "If you also use `idle_temperature`, which is only active with **Ooze prevention**, do not take it from this tower. A standby-temperature test is planned for it."
 
   - id: idex-apply
     title: "IDEX and multi-tool printers"
@@ -313,9 +301,9 @@ steps:
       - "Different hotends or nozzles each need their own tower."
     more:
       points:
-        - "The result belongs to the filament **and the hotend** you tested. Two identical hotends with the same filament usually agree within a block; different hotends or nozzles each need their own tower."
-        - "In PrusaSlicer each extruder uses its own filament profile: make sure every extruder that will use this filament gets the updated profile."
-        - "Standby temperatures for the idle tool are a separate test (planned): this tower only sets the printing temperature."
+        - "The result belongs to the filament **and the hotend** you tested. Two identical hotends with the same filament usually agree within a block."
+        - "In PrusaSlicer each extruder has its own filament profile, so select the updated profile on each one."
+        - "This tower only sets the printing temperature. Standby temperatures for the idle tool are a separate test, which is planned."
 
   - id: when-again
     title: "When to run it again"
@@ -325,7 +313,8 @@ steps:
       - "A big jump in print speed or volumetric flow."
     more:
       points:
-        - "Then, in the sequence: **maximum volumetric flow**, then **pressure advance**, then **flow**. Pressure advance in particular must be redone whenever the temperature changes a lot."
+        - "A hardened steel nozzle usually wants the temperature a little hotter."
+        - "Next in the sequence come **maximum volumetric flow**, then **pressure advance**, then **flow**. Run pressure advance again whenever the temperature changes a lot."
 
   - id: share
     title: "Share your result"
@@ -341,29 +330,26 @@ steps:
   - id: troubleshooting
     title: "Every block looks the same"
     points:
-      - "**No markers on the slider:** open the single .3mf with **File › Open project**, not Import."
+      - "**No markers on the slider:** the file was imported instead of opened, came from a ZIP, was dropped together with other files, or PrusaSlicer is older than 2.7. Open the single .3mf with **File › Open project**."
       - "**Strings and weak flags on every block:** wet filament. Dry it and print again."
-      - "**The next print runs far too fast:** send `M220 S100` (Klipper: or `RESTART`)."
+      - "**The next print runs far too fast:** the tower was cancelled before its top, and the speed factor is still set. Send `M220 S100` (Klipper: or `RESTART`)."
     more:
       points:
-        - "**No markers on the slider:** the file was imported instead of opened, came from a ZIP, was dropped together with other files, or PrusaSlicer is older than 2.7. With **Import** instead of **Open project**, PrusaSlicer loads the shape and silently drops every temperature code: nothing warns you. Open the single .3mf with **File › Open project**."
+        - "With **Import** instead of **Open project**, PrusaSlicer loads the shape and drops every temperature command, and nothing warns you."
         - "**Why each temperature code is repeated:** in the file, every block's `M104` is repeated on a 0.01 mm grid over the first few tenths of a millimetre of the block. On multi-extruder printer profiles (IDEX, XL, MMU), PrusaSlicer keeps a custom G-code only if it lands exactly on the top of a layer, and the file cannot know your layer height. The grid makes sure that one copy always lands on a layer top, for any layer height in steps of 0.01 mm. On a single-tool profile the copies merge into one marker per block; on a multi-extruder profile you may see two, with the same temperature."
         - "**Markers are there but the printer never changed temperature:** look at the printer's screen while it prints. Some start or tool-change macros reset the temperature; with a single tool and no tool changes this should not happen."
         - "**The bottom block was printed at the wrong temperature:** the filament profile's First layer and Other layers temperatures were different ([see why](page:temperature-tower#settings))."
         - "**Changes at the wrong heights:** the tower was scaled, cut, sunk or rotated. Open the file again and leave it as it is."
         - "**The blocks printed slowly:** check the Volumetric flow rate view ([the test flow](page:temperature-tower#flow)). If it shows much less than 10 mm³/s, the file was imported instead of opened (no `M220` markers), or your filament's **Slow down if layer print time is below** is above 28 s: lower it for this print only, without saving."
-        - "**The next print runs far too fast:** the tower was cancelled before its top, and the speed factor is still set. Send `M220 S100` (Klipper: or `RESTART`)."
 
   - id: troubleshooting-more
     title: "Other problems"
     points:
-      - "**An error or the wrong tool heating at a block change (IDEX):** use the file for the tool the object is assigned to."
-      - "**\"Temperature out of range\":** do not raise the firmware limit; use the fine file or a cooler range."
+      - "**The printer stops with an error at a block change** (for example \"heater not found\", or a Klipper error about an extruder): on an IDEX or multi-tool printer you printed a file for another tool. Use the file for the tool the object is assigned to."
+      - "**\"Temperature out of range\" or above maximum:** the hottest blocks are above your hotend's limit. Do not raise the firmware limit for this test, because it protects the hotend. Use the fine file if only the coarse one is too hot, or a cooler range."
     more:
       points:
-        - "**The printer stops with an error at a block change** (for example \"heater not found\", or a Klipper error about an extruder): on an IDEX or multi-tool printer you printed a file for another tool. Use the file for the tool the object is assigned to."
         - "**The other tool on an IDEX printer heats or cools:** the object is assigned to the wrong extruder. In the object list, set its extruder to the one the file is for."
-        - "**\"Temperature out of range\" / above maximum:** the hottest blocks are above your hotend's limit. Do not raise the firmware limit for this test: it exists to protect the hotend. Use the fine file if only the coarse one is too hot."
         - "**Everything fails hot, even the top block:** check that the part cooling fan works and is on. If it is, the best temperature may be below the tower's range: take the coldest block that passes the snap flag and check the manufacturer's range."
         - "**No flag passes:** wet filament, an extruder that under-extrudes (do the first-layer and extruder checks), or a speed far above the hotend's melting capacity (see the [maximum volumetric flow](page:max-flow) test)."
         - "**The tower came loose or a ladder post broke off:** clean the bed, check the first layer, and use a brim. Score the damaged features –."

@@ -18,17 +18,17 @@ description: "Find how much plastic your hotend can melt per second with a hex c
 numbered: true
 sketch: sketches/max-flow.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 intro: |
-  A thin wall printed in bands, each one faster than the one below: a small hex column with a long wedge, whose two straight walls keep the nozzle at full speed long enough for the hotend to show its real limit. The number on the column beside each band is its flow in mm³/s, measured on the two long straights. **Read the straights, not the column**: find the last band that is still clean there, and put 80–90 % of it into your filament profile.
+  A thin wall printed in bands, each one faster than the band below. The part is a small hex column with a long wedge, and the wedge's two long straights keep the nozzle at full speed long enough for the hotend to show its real limit. The number on the column beside each band is its flow in mm³/s on those straights. You read **the straights and never the column**: find the last band that is still clean there, and put 80–90 % of its flow into your filament profile.
 
-  9 to 35 minutes and 7 to 45 g of filament, with **no changes to your profiles**.
+  It takes 9 to 35 minutes and 7 to 45 g of filament, with **no changes to your profiles**.
 more:
   intro: |
-    The wall is **one thick line** (1.75 × the nozzle wide, 0.75 × the nozzle high: 0.70 × 0.30 mm on a 0.4 nozzle), so the same flow needs half the speed of an ordinary line. A speed factor sent at each band (`M220`) makes the printer run faster; the slicer itself sees a slow, steady print and never slows it down. The numbers are the flow in the middle of the two long straights.
+    The wall is **one thick line**, 1.75 × the nozzle wide and 0.75 × the nozzle high (0.70 × 0.30 mm on a 0.4 nozzle), so the same flow needs half the speed of an ordinary line. At each band the file sends a speed factor (`M220`) that makes the printer run faster. The slicer itself sees a slow, steady print and never slows it down.
 
-    The result is the **Max volumetric speed** of the filament profile: PrusaSlicer then caps every speed it writes so that the hotend is never asked for more plastic than it can melt.
+    The result is the **Max volumetric speed** of the filament profile. With it PrusaSlicer caps every speed it writes, so that the hotend is never asked for more plastic than it can melt.
 callouts:
   - kind: warn
-    text: "Open the file with **File › Open project**. Never with **Import**, never as a ZIP: an import keeps the shape but drops the per-band speed factors, and the whole tower would print at a crawl."
+    text: "Open the file with **File › Open project**, never with **Import** and never from a ZIP: an import keeps the shape but drops the speed factor of each band, and the whole tower would print at the slow base speed."
 need:
   title: "What you need"
   columns:
@@ -38,7 +38,7 @@ need:
         - "PrusaSlicer 2.9 (2.7 is the minimum that opens the project)"
         - "Your own printer, print and filament profiles, already working"
         - "The temperature from the [temperature tower](page:temperature-tower)"
-        - "The filament to test, **dry**: 7 to 45 g of it"
+        - "The filament to test, **dry**, 7 to 45 g of it"
         - "A bed at least **180 mm** wide (the `uhf-0.4` file needs 200 mm: a MK4, a Core One or larger)"
     - title: "To read it"
       items:
@@ -52,8 +52,8 @@ steps:
   - id: what-for
     title: "What it is for, and when to run it"
     points:
-      - "It finds the **maximum flow your hotend can melt** for this filament **at this temperature**, before the wall starts to starve."
-      - "Run it **after the temperature tower** and before pressure advance. The result goes into **Filament Settings › Advanced › Max volumetric speed**, at 80–90 %."
+      - "Find the **maximum flow your hotend can melt** with this filament **at this temperature**, before the wall starts to under-extrude."
+      - "Run it **after the temperature tower** and before pressure advance. 80–90 % of the result goes into **Filament Settings › Advanced › Max volumetric speed**."
     photos:
       - id: F3_overview_PETG_VC4
         alt: "The whole maximum flow test in yellow PETG, front view: the hex column on the left with the band numbers 10 to 50 on its face, the long wedge with its round end on the right; the lower part of the wall is smooth, the upper part torn and rough"
@@ -68,20 +68,20 @@ steps:
         shot: "DONE: IMG_9683.mov, 8 s phone video, HLG converted to SDR, tools/clip.sh with GRADE=none, full length."
     more:
       points:
-        - "Every speed PrusaSlicer writes is capped by the filament's **Max volumetric speed**. Too high, and fast perimeters and infill under-extrude; too low (or left at the profile's default), and the printer never runs as fast as it could."
-        - "The limit belongs to the filament **and** the hotend, nozzle, temperature and extruder. Hotter plastic melts faster: that is why it comes **after the temperature tower**, at the temperature you chose there."
-        - "It comes **before** pressure advance: PA depends on the flow you print at."
+        - "The filament's **Max volumetric speed** caps every speed PrusaSlicer writes. If it is too high, fast perimeters and infill under-extrude. If it is too low, or left at the profile's default, the printer never runs as fast as it could."
+        - "**After the temperature tower** because hotter plastic melts faster: run this test at the temperature you chose there. The limit belongs to the filament together with the hotend, the nozzle, the temperature and the extruder."
+        - "**Before pressure advance** because PA depends on the flow you print at."
         - beginner: "The number on the spool box or in a generic profile is a guess for an average hotend. This test measures your own."
-        - "**Why long straights.** Max flow is a steady limit: the hotend must melt the plastic as fast as it leaves. The melt zone keeps a little hot plastic in reserve, so a short burst above the limit can still come out right. Each long straight holds the top band's speed for 0.3–0.5 s, and the nozzle keeps most of its speed through the round end, so the reserve runs out and the wall shows the real limit. Our earlier hexagon held full speed for only about 0.1 s per face and could read too high."
+        - "**Why long straights.** Max flow is a steady limit: the hotend must melt the plastic as fast as it leaves the nozzle. The melt zone keeps a little hot plastic in reserve, so a short burst above the limit can still print well. Each long straight holds the top band's speed for 0.3–0.5 s, and the nozzle keeps most of its speed through the round end. That is long enough to use up the reserve, so the wall shows the real limit. Our earlier hexagon held full speed for only about 0.1 s per face and could read too high."
         - expert: "**Compared with OrcaSlicer's test.** Orca prints a continuous vase-mode spiral and raises the flow smoothly with height; you measure the height where the wall fails. Here each band has one flow and its number printed beside it, and the long straights hold full speed about as long as Orca's spiral does on a part of the same size."
 
   - id: which-file
     title: "Which file"
     points:
-      - "Find your hotend in the table, then take the file for **your nozzle**. Not listed? Use the row with the closest claim."
+      - "Find your hotend in the table, then take the file for **your nozzle**. If your hotend is not listed, use the row with the closest claim."
       - "**TPU and other flexible filaments:** take `flex-0.4`, whatever your hotend. Their limit comes from the filament, far below what any hotend melts in PLA or PETG."
-      - "**IDEX:** test each tool on its own: `_T0` and `_T1` files ([see below](page:max-flow#apply))."
-      - "The code in the table is the middle of the **file name**: `hf-0.4` is **`max-flow_hf-0.4_10-50.3mf`** (the numbers are the flow range). Get that **single .3mf** from the {suite} page on Printables (below), never \"Download all\" as a ZIP."
+      - "**IDEX:** test each tool on its own, with the `_T0` and `_T1` files ([see below](page:max-flow#apply))."
+      - "The code in the table is the middle of the file name: `hf-0.4` is **`max-flow_hf-0.4_10-50.3mf`**, where the numbers are the flow range. Download that **single .3mf** from the {suite} page on Printables (below). Never use \"Download all\", which gives a ZIP."
     printables: printables-max-flow
     table:
       head: ["Hotend", "Claim (mm³/s)", "Measured independently", "0.4 nozzle", "0.6 nozzle", "0.8 / 1.0 nozzle"]
@@ -106,7 +106,7 @@ steps:
         aspect: "1/1"
         shot: "RENDER, already done: copy of docs/previews/flow-tower-iso.png. Replace only with a real photo that reads as clearly."
     more:
-      intro: "Ten files in five tiers. The tier comes from your hotend (for TPU, from the filament), the file from your nozzle. Each file's top band is at least **120 % of the highest claim** of its tier, so a hotend that really reaches its claim still shows a failing band."
+      intro: "There are ten files in five tiers. Your hotend sets the tier (for TPU, the filament does) and your nozzle sets the file. The top band of each file is at least **120 % of the highest claim** of its tier, so a hotend that really reaches its claim still shows a failing band."
       table:
         head: ["File", "Bands (mm³/s)", "Line × layer", "Top speed", "Footprint", "PETG", "Time"]
         rows:
@@ -121,13 +121,13 @@ steps:
           - ["`max-flow_extreme-0.8_30-180.3mf`", "30, 55 … 180 (7)", "1.40 × 0.60 mm", "236 mm/s", "170 × 68 mm", "30.8 g", "≈ 12 min"]
           - ["`max-flow_extreme-1.0_30-180.3mf`", "30, 55 … 180 (7)", "1.75 × 0.75 mm", "151 mm/s", "154 × 60 mm", "45.0 g", "≈ 17 min"]
       points:
-        - "**Claims are not measurements.** Makers state their figure with different filaments, temperatures, nozzles (often 0.8–1.2 mm) and failure criteria; on a 0.4 nozzle every hotend reaches far less. **≈** marks a figure we found only through a retailer or a search excerpt, not on the maker's own page: treat it as approximate."
+        - "**Claims are not measurements.** Makers state their figure with different filaments, temperatures, nozzles (often 0.8–1.2 mm) and failure criteria, and on a 0.4 nozzle every hotend reaches far less. **≈** marks a figure that we found only through a retailer or a search excerpt and not on the maker's own page: treat it as approximate."
         - "Times are estimates at 4000 mm/s²; PrusaSlicer shows the real time after slicing. Grams are PETG, 1.75 mm filament. The footprint includes the 3 mm brim."
-        - "**Seven wide bands on the bigger files.** `hf-0.6`, `uhf-0.6`, `uhf-0.8` and both `extreme` files go up in larger steps (8, 12 and 25 mm³/s, about 12–14 % of the top band) to save a third or more of the filament. Each band is as tall as on the other files, so it is just as easy to judge; the limit is simply less precise ([what that changes](page:max-flow#choose))."
-        - "**Bed fit.** Every file fits a 180 × 180 mm bed (Prusa MINI, Bambu Lab A1 mini) with room for a skirt, except `uhf-0.4`: it is 193 mm long, because holding 336 mm/s for 0.3 s needs it. It fits a MK4 (250 × 210), a Core One (250 × 220) and any larger bed."
+        - "**Seven wide bands on the bigger files.** `hf-0.6`, `uhf-0.6`, `uhf-0.8` and both `extreme` files go up in larger steps (8, 12 and 25 mm³/s, about 12–14 % of the top band) to save a third or more of the filament. Each band is as tall as on the other files, so it is just as easy to judge. Only the limit is less precise ([what that changes](page:max-flow#choose))."
+        - "**Bed fit.** Every file fits a 180 × 180 mm bed (Prusa MINI, Bambu Lab A1 mini) with room for a skirt, except `uhf-0.4`. That file is 193 mm long, because it needs that length to hold 336 mm/s for 0.3 s. It fits a MK4 (250 × 210), a Core One (250 × 220) and any larger bed."
         - "**Nothing failed?** Print the next tier for your nozzle (standard → hf → uhf → extreme). **Everything failed?** Print the tier below."
-        - "**`flex-0.4`, for TPU and other flexible filaments.** Its base speed is 5 mm/s (under 1 mm³/s), below the lowest flex limit in the Prusa profiles (1.35 mm³/s), so PrusaSlicer never slows it down. The top band, 10 mm³/s, is about three times what flexible filaments usually reach. The time above is measured: the slow bands take most of it."
-        - "**IDEX and multi-tool:** `max-flow_hf-0.4_10-50_T0.3mf` / `_T1.3mf`, `max-flow_uhf-0.4_16-64_T0.3mf` / `_T1.3mf` and `max-flow_flex-0.4_1-10_T0.3mf` / `_T1.3mf` are assigned to that tool, object and speed codes. Per-tool versions of the other files are not published yet."
+        - "**`flex-0.4`, for TPU and other flexible filaments.** Its base speed is 5 mm/s (under 1 mm³/s), below the lowest flex limit in the Prusa profiles (1.35 mm³/s), so PrusaSlicer never slows it down. The top band, 10 mm³/s, is about three times what flexible filaments usually reach. The time in the table is measured, and the slow bands take most of it."
+        - "**IDEX and multi-tool:** `max-flow_hf-0.4_10-50_T0.3mf` / `_T1.3mf`, `max-flow_uhf-0.4_16-64_T0.3mf` / `_T1.3mf` and `max-flow_flex-0.4_1-10_T0.3mf` / `_T1.3mf` are assigned to their tool, both the object and the speed commands. Per-tool versions of the other files are not published yet."
         - expert: "**Your own range:** `python3 -I calib.py max-flow --start 6 --end 30 --step 3 --nozzle 0.4 --name PETG-revo`. Add `--estimate` for grams, time, top speed and the acceleration the top band needs."
         - expert: "**Worked example, the author's RatRig V-Core 4 IDEX** (Klipper): Phaetus Rapido UHF and an LDO Orbiter 2.5 on both tools; T0 has an \"Alpha\" PCD 0.4 nozzle, T1 a Phaetus PS M6 copper 0.4. Files: `max-flow_hf-0.4_10-50_T0.3mf` and `_T1.3mf`. **T0, PETG at 240 °C:** band 30 is the last clean wall, band 34 the onset; the heater held within ±0.8 °C (72 % power at most) and the extruder never clicked, so the hotend's melt was the limit, not the extruder. Set **25 mm³/s** (85 %). T1 has the same V6 bore: expect a band or two either way, and give it its own number."
         - misread: "**Taking the 0.6 or 0.8 file for a 0.4 nozzle because the hotend is UHF.** A 0.4 nozzle caps even a UHF hotend: Ellis measured about 30 mm³/s on a Rapido UHF with a 0.4 brass nozzle against the 75 claimed. Pick the file for the nozzle you print with."
@@ -137,8 +137,8 @@ steps:
   - id: open-project
     title: "Open it as a project and check the preview"
     points:
-      - "**File › Open project** (Ctrl+O, ⌘O on macOS), pick your profiles, slice."
-      - "Leave it as it opens: the **long side along X** (left to right). Every file but `uhf-0.4` fits a 180 mm bed."
+      - "In PrusaSlicer choose **File › Open project** (Ctrl+O, or ⌘O on macOS) and pick the .3mf. Select your profiles and slice."
+      - "Leave the tower as it opens, with the **long side along X** (left to right)."
       - "In the Preview legend choose **Volumetric flow rate** and hover each band on a long straight: it must show **the number on the column**."
       - "The print time shown is the real one."
     photos:
@@ -150,15 +150,16 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, max-flow_hf-0.4_10-50 sliced, legend on Volumetric flow rate (0.74–42.5 mm³/s: the top of the legend is 42.5, not 50), band markers on the slider, band 6/11 tooltip; legend and tooltip highlighted in amber."
     more:
       points:
-        - "Dragging the file in? Choose **Open as project**, never **Import 3D models only**."
-        - "**Volumetric flow rate** is the check that nothing in the slicer capped the test: on the long straights band 1 shows the lowest number, the top of the legend the highest (32.0 on standard-0.4). On the fast files the top of the legend can stay below the top label (on the screenshot above, 42.5 instead of 50 on hf-0.4): read each band's value from its marker on the slider (`flow=…`), and make sure the printer itself allows the top speed ([firmware limits](page:max-flow#firmware-limits)). The numbers on the column print at half speed and show lower values: that is intended. With **Actual volumetric flow rate**, the column's short faces stay well below the band value on the fast bands: the nozzle has no room to reach full speed there, which is why the column is not read. **Speed** shows the band speeds (21–168 mm/s on standard-0.4). The layer height is 0.75 × the nozzle (0.30 mm on the 0.4 files), whatever your profile says."
-        - "**Feature type:** one **External perimeter** line per layer, and **nothing inside the wedge**: no infill, no floor, no gap fill. The numbers face is a small solid block on the column. The **seam** sits on the column's rear corner on every layer, never on the long straights or the round end."
-        - "The vertical slider shows one marker per band; hovering shows `M220 S…`. In the G-code each band starts with `;CALIB max_flow band=N/M flow=X`, where M is the file's number of bands (15 on standard-0.4, 11 on hf-0.4)."
+        - "If you drag the file in instead, choose **Open as project**, never **Import 3D models only**."
+        - "**Volumetric flow rate** is the check that nothing in the slicer capped the test. On the long straights band 1 shows the lowest number and the top of the legend the highest (32.0 on standard-0.4). On the fast files the top of the legend can stay below the top label: on the screenshot above it is 42.5 instead of 50 on hf-0.4. Then read each band's value from its marker on the slider (`flow=…`), and make sure the printer itself allows the top speed ([firmware limits](page:max-flow#firmware-limits))."
+        - "The numbers on the column print at half speed and show lower values, as intended. With **Actual volumetric flow rate**, the column's short faces stay well below the band value on the fast bands, because the nozzle has no room to reach full speed there. That is why the column is not read. **Speed** shows the band speeds (21–168 mm/s on standard-0.4). The layer height is 0.75 × the nozzle (0.30 mm on the 0.4 files), whatever your profile says."
+        - "**Feature type** shows one **External perimeter** line per layer and **nothing inside the wedge**: no infill, no floor, no gap fill. The numbers face is a small solid block on the column. The **seam** sits on the column's rear corner on every layer, never on the long straights or the round end."
+        - "The vertical slider shows one marker per band, and hovering one shows `M220 S…`. In the G-code each band starts with `;CALIB max_flow band=N/M flow=X`, where M is the file's number of bands (15 on standard-0.4, 11 on hf-0.4)."
         - "**The print time is reliable** with Klipper, Marlin and Prusa printer profiles: PrusaSlicer's preview and time estimate apply `M220`."
         - "**RepRapFirmware printer profiles:** the preview ignores `M220`. The legend shows the slow base speed (5–17 mm/s; 13.5 on standard-0.4) and the time is several times too long; the printer still prints the real bands."
-        - "**All bands lower than the engraved numbers, by the same ratio?** Your filament profile slowed the base speed down. For this slice only: in **Filament Settings › Cooling** set **Slow down if layer print time is below** and **Enable fan if layer print time is below** to 5 s, and/or raise **Max volumetric speed** above 6.5 mm³/s; slice, export, then **discard** the change (never save it)."
+        - "**All bands show less than the engraved numbers, by the same ratio:** your filament profile slowed the base speed down. Fix it for this slice only. In **Filament Settings › Cooling** set **Slow down if layer print time is below** and **Enable fan if layer print time is below** to 5 s, or raise **Max volumetric speed** above 6.5 mm³/s, or both. Slice and export, then **discard** the change and never save it."
         - "**Spiral vase** and **Sequential printing** must be off. Gap fill or infill must not appear: if it does, the file was imported."
-        - expert: "**Why along X.** On a bed slinger, X moves only the toolhead, the lighter axis. On CoreXY either axis is fine; keep X so results compare."
+        - expert: "**Why along X.** On a bed slinger, X moves only the toolhead, the lighter axis. On CoreXY either axis is fine, but keep X so that results can be compared."
 
   - id: how-it-works
     title: "No profile changes: how the speed rises"
@@ -171,17 +172,17 @@ steps:
     more:
       points:
         - "The file asks PrusaSlicer for one slow speed (13.5 mm/s on standard-0.4). At the start of each band, `M220 S<percent>` tells the printer to run everything that many times faster: `M220 S1010` is 10.1 ×."
-        - "**Flow = speed × line area.** standard-0.4, band 26: 13.5 mm/s × 10.10 × 0.1907 mm² = 26.0 mm³/s."
-        - "PrusaSlicer's cooling logic (**Slow down if layer print time is below**, **Enable fan if below**) and the filament's max volumetric speed only see the slow speed: they never slow the bands down, and the fan stays at your filament's normal setting."
-        - "`M220` works on Marlin, Prusa firmware (MK4/MK4S, MK3.9/3.5, Core One, XL, MINI, MK3), Klipper and RepRapFirmware: one file for every printer."
+        - "**Flow = speed × line area.** On standard-0.4, band 26 is 13.5 mm/s × 10.10 × 0.1907 mm² = 26.0 mm³/s."
+        - "PrusaSlicer's cooling logic (**Slow down if layer print time is below**, **Enable fan if below**) and the filament's max volumetric speed only see the slow speed. So they never slow the bands down, and the fan stays at your filament's normal setting."
+        - "`M220` works on Marlin, Prusa firmware (MK4/MK4S, MK3.9/3.5, Core One, XL, MINI, MK3), Klipper and RepRapFirmware, so one file serves every printer."
         - "`M220` also speeds up travel and retraction moves. Your firmware limits cap them."
-        - expert: "The factors go up to about 2900 %. One unconfirmed report says factors of 1000 % or more misbehave on an unnamed printer; no firmware source we read clamps them. If yours does, the bands above it stop getting faster and look better than their label: generate a file with `--max-factor 999`."
+        - expert: "The factors go up to about 2900 %. One unconfirmed report says factors of 1000 % or more misbehave on an unnamed printer; no firmware source we read clamps them. If yours does, the bands above that factor stop getting faster and look better than their label says. In that case generate a file with `--max-factor 999`."
 
   - id: firmware-limits
     title: "Check your firmware limits"
     points:
-      - "**Klipper:** `max_velocity` in `[printer]` at least the top speed in the table, `max_accel` at least the acceleration (or `SET_VELOCITY_LIMIT` for this session)."
-      - "**Marlin:** `M203` X/Y at least the top speed and **`M203 E`** at least the filament speed. **Prusa:** **Printer Settings › Machine limits**."
+      - "**Klipper:** in `[printer]`, `max_velocity` must be at least the top speed in the table and `max_accel` at least the acceleration (or use `SET_VELOCITY_LIMIT` for this session)."
+      - "**Marlin:** `M203` X/Y must be at least the top speed and **`M203 E`** at least the filament speed. **Prusa:** check **Printer Settings › Machine limits**."
       - "Above a limit the speed stops rising: the band prints below its label and looks better than it should."
     table:
       head: ["File", "Top band (mm³/s)", "Top speed: max velocity ≥", "Acceleration for 0.3 s at full speed", "Marlin `M203 E` ≥ (filament)"]
@@ -196,7 +197,7 @@ steps:
         - ["extreme-0.8", "180", "236 mm/s", "1670 mm/s²", "74.8 mm/s"]
         - ["extreme-1.0", "180", "151 mm/s", "490 mm/s²", "74.8 mm/s"]
     more:
-      intro: "**Read the middle of the two long straights.** The nozzle leaves the column, speeds up along the first straight, goes round the end, runs back along the second and brakes into the column. The engraved number is the flow at **full speed** on the straights. The test runs at your profile's **external perimeter acceleration** (**Print Settings › Speed › Acceleration control (advanced)**)."
+      intro: "The nozzle leaves the column, speeds up along the first straight, goes round the end, runs back along the second straight and brakes into the column. The engraved number is the flow at **full speed** on the straights. The test runs at your profile's **external perimeter acceleration** (**Print Settings › Speed › Acceleration control (advanced)**)."
       table:
         head: ["Top band of the file", "1000 mm/s²", "3000 mm/s²", "4000 mm/s²", "10000 mm/s²"]
         rows:
@@ -210,9 +211,9 @@ steps:
           - ["extreme-0.8 (180)", "0.23 s", "0.35 s", "0.36 s", "0.39 s"]
           - ["extreme-1.0 (180)", "0.45 s", "0.50 s", "0.50 s", "0.52 s"]
       points:
-        - "The table shows how long the top band holds full speed on the shorter straight, after speeding up and before braking. Every file reaches its label on the straights from 1000 mm/s² up; the lower bands hold it much longer."
-        - "**Klipper's `minimum_cruise_ratio`** (default 0.5, `[printer]`; formerly `max_accel_to_decel`) limits the peak speed of a short move. The straights are long enough that it changes nothing at 4000 mm/s²; at 1000 mm/s² the fast 0.4 files peak a little below their top label (table)."
-        - "**The round end:** the nozzle keeps the band's speed through it up to about 140–170 mm/s and slows to that on faster bands (Klipper's default `square_corner_velocity` 5). Do not read it; read the straights."
+        - "The table shows how long the top band holds full speed on the shorter straight, after speeding up and before braking. Every file reaches its label on the straights from 1000 mm/s² up, and the lower bands hold it much longer."
+        - "**Klipper's `minimum_cruise_ratio`** (default 0.5, `[printer]`; formerly `max_accel_to_decel`) limits the peak speed of a short move. The straights are long enough that it changes nothing at 4000 mm/s². At 1000 mm/s² the fast 0.4 files peak a little below their top label, as the table shows."
+        - "**The round end:** the nozzle keeps the band's speed through it up to about 140–170 mm/s, and slows down to that on faster bands (with Klipper's default `square_corner_velocity` of 5). That is why the round end is not read."
         - "`[extruder] max_extrude_cross_section` needs no change: the tower's line is 0.30 × nozzle², the default limit 4 × nozzle². Klipper has no extruder speed limit on printing moves; `max_extrude_only_velocity` only matters for the [extrude-in-air check](page:max-flow#air)."
         - "**Marlin:** `M203 E` caps the whole move, printing moves included (filament speed = flow ÷ 2.405). `M201 E` caps the extruder acceleration. **Prusa:** with **Emit to G-code**, the machine limits in the printer profile are what the printer uses; standard-0.4 fits every Prusa profile, hf-0.4 needs 262 mm/s (MK4/Core One normal mode, not stealth)."
         - "**Bed slingers at 1000–3000 mm/s²:** the straights reach the label, but hold it for less time on the fast 0.4 files. Prefer the larger-nozzle file of your tier if you have that nozzle: the same flow at a lower speed."
@@ -239,7 +240,7 @@ steps:
       - warn: "If the extruder grinds hard for several bands, stop the print and send `M220 S100`."
     more:
       points:
-        - "A thin, wavy or broken line on the straights, seen at the nozzle, is the onset. The printer's console also shows the band being printed (`;CALIB max_flow band=N`)."
+        - "If you see a thin, wavy or broken line on the straights at the nozzle, that band is the onset. The printer's console also shows the band being printed (`;CALIB max_flow band=N`)."
         - "Let the part cool before taking it off. Keep the brim on until you have read it: it holds the thin wall straight."
         - beginner: "Write the filament, the temperature, the nozzle and the tool on a piece of tape on the brim."
         - expert: "**Nozzle-cam recording:** `python3 -I calib.py record --test max-flow --printer <printer URL> --camera <camera name>` follows the print and records one clip per band over its upper two thirds (`max-flow_wall_band8_18mm3s.mp4`). Compare a clean band with the onset band side by side."
@@ -256,9 +257,10 @@ steps:
   - id: how-to-read
     title: "How to read it"
     points:
-      - "Read **from the bottom up**, on the **middle of the two long straights, both walls**, in the **upper two thirds** of each band."
-      - "On the [scorecard](page:max-flow-scorecard), mark the wall of each band **✓**, **◐** (degrading), **✕** (fail) or **–**, and tick **Heater sag** and **Clicks** where you noted them."
+      - "Open the [scorecard](page:max-flow-scorecard) and choose your file in the menu. Read from the bottom up, on the **middle of both long straights**, in the **upper two thirds** of each band."
+      - "Mark the wall of each band **✓**, **◐** (degrading), **✕** (fail) or **–** (not scored). Tick **Heater sag** and **Clicks** in the bands where you noted them."
       - "Do the squeeze test **last**."
+    scorecard: max-flow-scorecard
     photos:
       - id: F3_layout-top_render
         alt: "Top view of the flow test: the hex column on the left, the straight along X, the straight at 30° and the round end"
@@ -267,43 +269,43 @@ steps:
         shot: "RENDER, already done: copy of docs/previews/flow-top.png (front at the bottom)."
     more:
       points:
-        - "**The numbers** are on the column's front-left face, which is doubled (thicker): the flow of each band in mm³/s. The **seam** is on the column's rear corner, away from the straights you read."
-        - "**Both walls:** the 30° straight faces the front, like the numbers; the straight along X faces the back. Turn the part round, or look at it from inside the wedge. They must agree."
-        - "**Primary signals:** the long straights, the see-through test, extruder clicks and heater sag. Any one of them failing makes the band fail. The sheen, the column and the squeeze test confirm and explain."
-        - "The steps below show what each looks like. Then [choose the value](page:max-flow#choose); the on-screen card does it for you."
+        - "The **numbers** on the column's front-left face are the flow of each band in mm³/s. That face is doubled, so it is thicker. The **seam** is on the column's rear corner, away from the straights you read."
+        - "**Both straights:** the 30° straight faces the front, like the numbers, and the straight along X faces the back. Turn the tower round, or look at that straight from inside the wedge. The two straights must agree."
+        - "A band fails when any one of these fails: the long straights, the see-through test, the extruder clicks or the heater sag. The sheen, the column and the squeeze test only confirm or explain."
+        - "The next steps show what each one looks like. Then [choose the value](page:max-flow#choose). The on-screen card does it for you."
         - misread: "**Judging the column or the round end.** The nozzle nearly stops at the column's corners and slows in the round end on fast bands, so they look good longer than the straights. Read the middle of the straights."
-        - misread: "**Reading the transition layers.** The first layers of each band are still settling at the new flow; judge above them."
+        - misread: "**Reading the transition layers.** In the first layers of each band the hotend is still settling at the new flow. Judge above them."
 
   - features: max-flow
 
   - id: choose
     title: "Choose the value"
-    intro: "The on-screen card does this for you."
+    intro: "The on-screen scorecard applies this rule for you. On paper, do it in this order."
     points:
-      - "The **onset** is the lowest band that fails (wall ✕, light through it, clicks or heater sag). The **limit** is the band just below it."
-      - "Use **80–90 % of the limit**: 85 % as a rule, 80 % if the limit band was already degrading."
+      - "The **onset** is the lowest band that fails: wall ✕, Heater sag or Clicks. The **limit** is the band just below it."
+      - "Set the filament's **Max volumetric speed** to **85 %** of the limit. Use **80 %** if the limit band was already degrading, and up to **90 %** if the onset is clean and sharp."
       - "**IDEX:** each tool gets its own result."
     more:
       points:
-        - "Example, the author's PETG on hf-0.4 (T0, PCD 0.4 nozzle, 240 °C): band 30 is clean, band 34 shows the first gaps, the heater stays within ±0.8 °C and the extruder is silent. Onset 34, limit **30**: the hotend's melt capacity. **25 mm³/s** (85 %)."
-        - "Example, standard-0.4: band 18 fails, band 16 is clean. Limit 16: **13–14 mm³/s**."
-        - "Example, the author's clear TPU 87A on flex-0.4 (T0): band 3 is clean, a crosshatch texture starts on the straights in band 4, the wall collapses from band 7, and the extruder never clicked. Onset 4, limit **3**: **2.5 mm³/s**."
-        - "**Band 1 already fails:** not a flow problem. Check the temperature, a partial clog, wet filament and the filament diameter in the profile."
+        - "**The author's PETG on hf-0.4** (T0, PCD 0.4 nozzle, 240 °C): band 30 is clean and band 34 shows the first gaps. The heater stays within ±0.8 °C and the extruder is silent, so the limit is the hotend's melt capacity. Onset 34, limit **30**, value **25 mm³/s** (85 %)."
+        - "**An example on standard-0.4:** band 18 fails and band 16 is clean. Limit 16, value **13–14 mm³/s**."
+        - "**The author's clear TPU 87A on flex-0.4** (T0): band 3 is clean, a crosshatch texture starts on the straights in band 4, and the wall collapses from band 7. The extruder never clicked. Onset 4, limit **3**, value **2.5 mm³/s**."
+        - "**Band 1 already fails:** the cause is not the flow. Check the temperature, a partial clog, wet filament and the filament diameter in the profile."
         - "**Nothing fails:** print the next file up for your nozzle, or a custom range above the top band."
-        - "**Seven-band files** (`hf-0.6`, `uhf-0.6`, `uhf-0.8`, `extreme`): one step is 12–14 % of the top band, so your real limit lies somewhere between the last clean band and the onset. 80–90 % of the last clean band is still a safe setting: you only leave part of one step unused. Example, PETG on uhf-0.6: band 64 is clean, band 76 shows gaps. Limit 64: **51–58 mm³/s**."
+        - "**Seven-band files** (`hf-0.6`, `uhf-0.6`, `uhf-0.8`, `extreme`): one step is 12–14 % of the top band, so your real limit lies somewhere between the last clean band and the onset. 80–90 % of the last clean band is still a safe setting, and you only leave part of one step unused. For example, with PETG on uhf-0.6, band 64 is clean and band 76 shows gaps. Limit 64, value **51–58 mm³/s**."
         - "The jump between two wide bands is large, so a **degrading** band is rarer and the loss of gloss may show up on the onset band itself. Judge each band just as on the other files."
-        - expert: "**Fine pass, when the last mm³/s matter:** print 7 narrow bands centred midway between your last clean band and the onset, same file family: `python3 -I calib.py max-flow --preset uhf-0.6 --centre 70` gives `max-flow_uhf-0.6_fine_58-82.3mf` (steps of 3 on hf-0.6, 4 on uhf, 8 on extreme). It costs about as much filament as the first file (14–40 g), so print it only if you need the precision. Read it the same way; on the scorecard, type its flows as a custom range. `--tool 1` works here too."
-        - "**IDEX:** T0 and T1 may differ by a band or two, even with identical hotends: nozzles, extruders and thermistors differ. Write both down and use each on its own tool."
-        - misread: "**Using the onset band itself, or 100 % of the limit.** The limit is the edge of a cliff: real prints have longer moves, bridges and infill that heat the hotend differently. The 10–20 % margin keeps them clear."
+        - expert: "**Fine pass, when the last mm³/s matter:** print 7 narrow bands centred midway between your last clean band and the onset, from the same file family. `python3 -I calib.py max-flow --preset uhf-0.6 --centre 70` gives `max-flow_uhf-0.6_fine_58-82.3mf` (steps of 3 on hf-0.6, 4 on uhf, 8 on extreme). It costs about as much filament as the first file (14–40 g), so print it only if you need the precision. Read it the same way. On the scorecard, type its flows as a custom range. `--tool 1` works here too."
+        - "**IDEX:** T0 and T1 may differ by a band or two, even with identical hotends, because nozzles, extruders and thermistors differ. Write both down and use each on its own tool."
+        - misread: "**Using the onset band itself, or 100 % of the limit.** Real prints have longer moves, bridges and infill that heat the hotend differently from this wall. The 10–20 % margin covers them."
 
   - part: "Apply the result"
 
   - id: apply
     title: "Put it in your filament profile"
     points:
-      - "**Filament Settings › Advanced › Max volumetric speed** = your value. Save the profile, e.g. `Brand PETG – 240 °C – 25`."
+      - "Type your value in **Filament Settings › Advanced › Max volumetric speed** and save the profile, for example as `Brand PETG – 240 °C – 25`."
       - "Leave **Print Settings › Speed › Autospeed (advanced) › Max volumetric speed** at **0**."
-      - "**IDEX:** one filament profile per tool, each with its own value, selected on its extruder."
+      - "**IDEX:** make one filament profile per tool, each with its own value, and select it on its extruder."
     photos:
       - id: F3_ui-max-volumetric_PS29
         aspect: "1600/435"
@@ -312,11 +314,11 @@ steps:
         shot: "DONE: PrusaSlicer 2.9.6, dark theme, English UI, Retina 2x, Filament Settings › Advanced, Print speed override group, Max volumetric speed typed as 25 for the shot (reverted after); the field highlighted in amber."
     more:
       points:
-        - "This is the **one change you keep**. PrusaSlicer then slows down any move that would need more plastic than this."
-        - "The print-wide **Autospeed (advanced) › Max volumetric speed** is a second cap that applies to every filament and every tool: keep it at 0 (off), or at least at the filament value."
-        - "**IDEX and multi-tool:** PrusaSlicer has no per-extruder max volumetric speed in the printer settings; each extruder uses its own filament profile. Make one per tool (for example `PETG T0 ALPHA 0.4` and `PETG T1 PS 0.4`) and select each on its extruder in the plater."
+        - "This is the only change to your profiles that you keep. From then on PrusaSlicer slows down any move that would need more plastic than this."
+        - "The print-wide **Autospeed (advanced) › Max volumetric speed** is a second cap that applies to every filament and every tool. 0 means off. If you do use it, keep it at least at the filament value."
+        - "**IDEX and multi-tool:** PrusaSlicer has no max volumetric speed per extruder in the printer settings, and each extruder uses its own filament profile. That is why you make one profile per tool, for example `PETG T0 ALPHA 0.4` and `PETG T1 PS 0.4`, and select each on its extruder in the plater."
         - "The value belongs to this filament **at this temperature**, with this hotend, nozzle and extruder. **After any temperature change, test again.**"
-        - "Then re-check **pressure advance**: it depends on the flow you print at."
+        - "Then check **pressure advance** again, because it depends on the flow you print at."
 
   - id: when-again
     title: "When to run it again"
@@ -326,20 +328,20 @@ steps:
     more:
       points:
         - "Two spools of the same brand and type usually agree; a different colour can differ by a band."
-        - "Then, in the sequence: **pressure advance**, then **flow**."
+        - "Next in the sequence come **pressure advance** and then **flow**."
 
   - id: air
     title: "Optional: the extrude-in-air check"
     points:
-      - "For a precise number without a tower, or to confirm a borderline band: extrude a fixed length of filament in the air at each flow and **weigh** (or measure) what came out."
+      - "Use it for a precise number without a tower, or to confirm a borderline band. Extrude a fixed length of filament in the air at each flow, then **weigh** or measure what came out."
       - "The tower's result is the one to use for printing: it is usually a little lower."
     more:
-      intro: "In the printer's console: `M83` (relative extrusion), a short prime, then one `G1 E45 F…` per flow: a 2 mm³/s reference, then each band of your file. With 1.75 mm filament, F is the flow × 24.95 (2 mm³/s: `F50`; 20 mm³/s: `F499`). Pause after each step to cut the blob. There is no X or Y move."
+      intro: "In the printer's console send `M83` (relative extrusion) and a short prime. Then send one `G1 E45 F…` per flow: first a 2 mm³/s reference, then each band of your file. With 1.75 mm filament, F is the flow × 24.95, so 2 mm³/s is `F50` and 20 mm³/s is `F499`. There is no X or Y move."
       points:
         - "Heat the hotend to your printing temperature and **park the nozzle at least 50 mm above the bed**."
         - "Send the commands one step at a time. After each step, cut the blob with tweezers and put it on a numbered paper."
-        - "**Weigh it** (a 0.01 g scale): each blob should weigh **0.137 g** in PETG (45 mm of 1.75 mm filament). Efficiency = blob ÷ the 2 mm³/s reference blob. The limit is the last flow above about **97 %**."
-        - "**Or measure it** (Ellis' method): before each step, mark the filament 65 mm above the extruder inlet; after it, 20 mm should remain. More than 21 mm left means more than 2 % lost."
+        - "**Weigh it** on a 0.01 g scale. Each blob should weigh **0.137 g** in PETG (45 mm of 1.75 mm filament). The efficiency is the weight of the blob divided by the weight of the 2 mm³/s reference blob. The limit is the last flow above about **97 %**."
+        - "**Or measure it**, with Ellis' method. Before each step, mark the filament 65 mm above the extruder inlet. After the step, 20 mm should remain. More than 21 mm left means more than 2 % lost."
         - "45 mm per step stays under Klipper's `max_extrude_only_distance` (50 mm by default) and Marlin's `EXTRUDE_MAXLENGTH`. Klipper's `max_extrude_only_velocity` and Marlin's `M203 E` cap these steps."
         - expert: "At UHF flows a 45 mm step lasts under 2 s: prefer the tower there."
 
@@ -357,21 +359,21 @@ steps:
   - id: troubleshooting
     title: "The bands do not get faster"
     points:
-      - "**The tower printed at a crawl, no markers on the slider:** open the single .3mf with **File › Open project**, not Import."
-      - "**The upper bands all look the same, too good:** a firmware limit capped them ([check](page:max-flow#firmware-limits))."
-      - "**The next print runs far too fast:** send `M220 S100` (Klipper: or `RESTART`)."
+      - "**The tower printed at the slow base speed and the slider has no markers:** the file was imported. Open the single .3mf with **File › Open project**."
+      - "**The upper bands all look the same, and too good:** a firmware limit capped them ([check your limits](page:max-flow#firmware-limits))."
+      - "**The next print runs far too fast:** the tower was cancelled before its top, and the speed factor is still set. Send `M220 S100` (Klipper: or `RESTART`)."
     more:
       points:
-        - "**The legend shows lower flows than the engraved numbers on the straights:** your filament's cooling slowdown or max volumetric speed capped the base speed; see [the session-only fix](page:max-flow#open-project)."
-        - "**The time shown is several times too long and the legend shows the slow base speed (5–17 mm/s):** a RepRapFirmware printer profile. The printer still prints the real bands."
-        - "**The top bands stop getting faster on a printer that accepts high factors badly** (above 999 %): generate the file with `--max-factor 999`."
+        - "**The legend shows lower flows than the engraved numbers on the straights:** your filament's cooling slowdown or max volumetric speed capped the base speed. See [the fix for this slice only](page:max-flow#open-project)."
+        - "**The time shown is several times too long and the legend shows the slow base speed (5–17 mm/s):** you are using a RepRapFirmware printer profile. The printer still prints the real bands."
+        - "**The top bands stop getting faster, on a printer that handles speed factors above 999 % badly:** generate the file with `--max-factor 999`."
         - "**Klipper stops with \"Move exceeds maximum extrusion\":** `max_extrude_cross_section` was lowered below its default. The tower needs 0.30 × nozzle²."
 
   - id: troubleshooting-more
     title: "Other problems"
     points:
-      - "**Band 1 already fails:** too cold, a partial clog, wet filament, or the wrong filament diameter."
-      - "**The column fails with the straights:** the extruder is skipping or something slows the whole layer; not a melt limit."
+      - "**Band 1 already fails:** the temperature is too low, or there is a partial clog, wet filament or the wrong filament diameter."
+      - "**The column fails together with the straights:** this is not a melt limit. The extruder is skipping, or something slows the whole layer down."
       - "**Klipper: \"Heater extruder not heating at expected rate\":** the heater could not keep up. The band where it stopped is above your limit."
     more:
       points:
