@@ -4639,7 +4639,8 @@ msgctxt "idex-alignment/diagnosis"
 msgid ""
 "Check both X belts (same tension, same belt), the pulley set screws and the "
 "motor mounts. If T0 measures right on a dimensional test, set T1's "
-"`rotation_distance` to old × (1 + slope)."
+"`rotation_distance` to old × (1 + slope ÷ 100), with the slope in mm per "
+"100 mm as the card shows it."
 msgstr ""
 
 #. table cell
@@ -4751,8 +4752,9 @@ msgstr ""
 #. More: point (expert)
 msgctxt "idex-alignment/diagnosis"
 msgid ""
-"The slope is in mm per mm: an X slope of +0.0005 means T1 travels 0.05 % "
-"farther than T0, about +0.1 mm at 200 mm from the centre."
+"The card shows each slope in mm per 100 mm. An X slope of +0.05 means T1 "
+"travels 0.05 % farther than T0, about +0.1 mm at 200 mm from the centre. If "
+"T1's `rotation_distance` is 40, the new value is 40 × 1.0005 = 40.02."
 msgstr ""
 
 #. step title
@@ -9928,8 +9930,8 @@ msgctxt "retraction-rewriter"
 msgid ""
 "The page takes plain .gcode and binary .bgcode, and always gives back plain "
 ".gcode, which every printer prints. Only the retractions on the travels "
-"between neighbouring pillars change; every other line stays as PrusaSlicer "
-"wrote it."
+"between neighbouring pillars change. Everything else prints as PrusaSlicer "
+"sliced it."
 msgstr ""
 
 #. page title
@@ -12166,7 +12168,8 @@ msgctxt "features/idex-alignment/dx_dx"
 msgid ""
 "Check both X belts (same tension, same belt), the pulley set screws and the "
 "motor mounts. If T0 measures right on a dimensional test, set T1's "
-"rotation_distance to old × (1 + slope)."
+"rotation_distance to old × (1 + slope ÷ 100), with the slope in mm per 100 "
+"mm as the card shows it."
 msgstr ""
 
 #. feature name

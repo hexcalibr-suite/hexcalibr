@@ -48,7 +48,7 @@ features:
     name: "X scale (X reading changes from left to right)"
     pattern: "X reading changes from left to right"
     cause: "The two carriages travel different distances in X: belt tension or pitch, a pulley, or the X `rotation_distance` of one carriage."
-    action: "Check both X belts (same tension, same belt), the pulley set screws and the motor mounts. If T0 measures right on a dimensional test, set T1's rotation_distance to old × (1 + slope)."
+    action: "Check both X belts (same tension, same belt), the pulley set screws and the motor mounts. If T0 measures right on a dimensional test, set T1's rotation_distance to old × (1 + slope ÷ 100), with the slope in mm per 100 mm as the card shows it."
   - id: dy_dx
     name: "Rails or gantry (Y reading changes from left to right)"
     pattern: "Y reading changes from left to right"

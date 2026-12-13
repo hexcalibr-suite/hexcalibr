@@ -646,7 +646,8 @@ IDEX_FIT = """
 /*IDEX_FIT*/
 var IDEX_FIT = (function () {
   // eps: a reading of exactly 0.05 or 0.10 mm must not flip on float noise ("ok below 0.05")
-  var A = { sigma: 0.025, ok: 0.05, fix: 0.10, finePitch: 1.1, fineRange: 0.5, coarseStep: 0.2, eps: 1e-9 };
+  // fineRepeat is T1's tick pitch: the label read is T0's (true +0.60 reads -0.45, and -0.45 + 1.05 = 0.60)
+  var A = { sigma: 0.025, ok: 0.05, fix: 0.10, fineRepeat: 1.05, fineRange: 0.5, coarseStep: 0.2, eps: 1e-9 };
   function solve(M0, b) {
     var n = b.length, M = M0.map(function (r, i) { return r.slice().concat([b[i]]); }), r, k;
     for (var c = 0; c < n; c++) {
@@ -696,7 +697,7 @@ var IDEX_FIT = (function () {
     if (f == null) { return { v: co, shift: 0, warn: false }; }
     if (co == null) { return { v: f, shift: 0, warn: false }; }
     var best = f;
-    [-1, 0, 1].map(function (k) { return f + k * A.finePitch; }).forEach(function (v, i) {
+    [-1, 0, 1].map(function (k) { return f + k * A.fineRepeat; }).forEach(function (v, i) {
       if (i === 0 || Math.abs(v - co) < Math.abs(best - co)) { best = v; }
     });
     return { v: r4(best), shift: best - f, warn: Math.abs(best - co) > A.coarseStep + 1e-9 };
