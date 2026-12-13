@@ -100,8 +100,8 @@ steps:
   - id: steps
     title: "Step down at every number"
     points:
-      - "**While the skirt prints**, raise Z by **+0.075** from your starting value. On Mainsail click +0.05, then +0.025. The outline and hexagon 1 are printed at that height."
-      - "**Every time the nozzle reaches the next number**, lower Z by **0.025**, one click on Mainsail. The table shows the value for each hexagon, so you write nothing while it prints."
+      - "**As soon as the print starts**, while the skirt or the outline prints, raise Z by **+0.075** from your starting value. On Mainsail click +0.05, then +0.025. Hexagon 1 must be printed at that height, so do not lower Z when the nozzle gets there."
+      - "**From hexagon 2 on**, lower Z by **0.025** each time the nozzle reaches a new number: one click on Mainsail, seven in all. The table shows the value for each hexagon, so you write nothing while it prints."
       - "If the surface already turns **wavy, ridged or scraped**, stop going down: the nozzle is too low from there on."
     ladder:
       count: 8

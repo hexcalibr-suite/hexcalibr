@@ -17,7 +17,7 @@ intro: |
   Each print takes about 8 g of filament and **about 30 minutes**, with **no changes to your profiles**.
 more:
   intro: |
-    PrusaSlicer has no flow setting per object, so the file sends a flow factor (`M221`) at the layer where each pad's top begins. The four top layers of pad 1 print at 91 %, those of pad 2 at 94 %, and so on. The pads below and above share those layers, but only with their hidden insides. The file also fixes the speed of the pads at 60 mm/s, so every top is printed the same way. At the end it puts everything back to 100 %.
+    PrusaSlicer has no flow setting per object, so the file sends a flow factor (`M221`) at the layer where each pad's top begins. The four top layers of pad 1 print at 91 %, those of pad 2 at 94 %, and so on. The taller pads are printing at the same height too, but there the changed flow only touches their hidden insides. The file also fixes the speed of the pads at 60 mm/s, so every top is printed the same way. At the end it puts everything back to 100 %.
 callouts:
   - kind: warn
     text: "Open the file with **File › Open project**, never with **Import** and never as a ZIP. An import keeps the shape but drops the flow factors, so every pad would print the same."
