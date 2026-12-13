@@ -356,7 +356,7 @@ NOT_FOUND = """<!doctype html>
 <meta name="robots" content="noindex">
 <title>Page not found — {suite}</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/{css}">
 </head>
 <body>
 <main id="contenuto" style="max-width: 40rem; margin: 4rem auto; padding: 0 1rem;">
@@ -375,7 +375,7 @@ def write_extras(out, src, langs, base):
     root-relative), robots.txt, and sitemap.xml with hreflang alternates."""
     suite = src["site"]["suite_name"]
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
-        f.write(NOT_FOUND.replace("{suite}", suite))
+        f.write(NOT_FOUND.replace("{suite}", suite).replace("{css}", render.versioned("guide.css")))
     robots = "User-agent: *\nAllow: /\nDisallow: /tmp/\n"
     if base:
         robots += "Sitemap: %s/sitemap.xml\n" % base

@@ -16,12 +16,14 @@ comfort (contents following the step, the filter, the scorecard's clicks,
 "Expand all" for the "More" parts); without it every page still reads and
 prints, and every "More" still opens.
 """
+import hashlib
 import html
 import json
 import os
 import re
 
 from . import markup
+from .style import STYLE
 
 _e = lambda t: html.escape(t, quote=True)
 
@@ -983,6 +985,18 @@ SCORE_IDEX = """
 """
 
 
+def versioned(name):
+    """A stylesheet or script address that changes with its content
+    (guide.css?v=1a2b3c4d): browsers keep these files for a while, and a new
+    page with the old stylesheet is unreadable (the lettered drawing, 2026-12-14)."""
+    if name == "guide.css":
+        data = STYLE.encode("utf-8")
+    else:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), name), "rb") as f:
+            data = f.read()
+    return "%s?v=%s" % (name, hashlib.sha1(data).hexdigest()[:8])
+
+
 def page_file(pid):
     return "index.html" if pid == "home" else pid + ".html"
 
@@ -1087,7 +1101,7 @@ class Site:
               "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
               "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?"
               "family=Fredoka:wght@500;600&family=Sora:wght@400;700&display=swap\">",
-              "<link rel=\"stylesheet\" href=\"%sguide.css\">" % self.root,
+              "<link rel=\"stylesheet\" href=\"%s%s\">" % (self.root, versioned("guide.css")),
               "</head>", "<body>",
               "<a class=\"salta\" href=\"#contenuto\">%s</a>" % _e(self.T("skip_to_content")),
               "<div class=\"pagina\">"]
@@ -1651,7 +1665,7 @@ class Site:
             score += FLOWPICK
         if p.get("kind") == "tool":
             # the tool's own files (site/js/, copied by build) and the page glue
-            r.append("".join("<script src=\"%sjs/%s\"></script>" % (self.root, f) for f in TOOLS[p["tool"]][0]))
+            r.append("".join("<script src=\"%s%s\"></script>" % (self.root, versioned("js/" + f)) for f in TOOLS[p["tool"]][0]))
             score += TOOLS[p["tool"]][1]
         r.append("</main></div>\n<script>%s%s%s%s</script>\n</body>\n</html>\n"
                  % (FOLLOW, FILTER, MORE if has_more else "", score))
