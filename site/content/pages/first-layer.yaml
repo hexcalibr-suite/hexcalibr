@@ -8,18 +8,18 @@
 id: first-layer
 title: "First layer and Z offset"
 nav_title: "First layer and Z offset"
-description: "Find the nozzle height that squishes the first layer just right: a chain of hexagons you step down live, side by side, then a whole-bed check."
+description: "Find the nozzle height for a flat, joined first layer: a chain of hexagons printed at eight heights that you compare side by side, then a check over the whole bed."
 numbered: true
 intro: |
-  A single layer: a chain of eight hexagons in the middle of the bed. While it prints, you lower the nozzle a little at each hexagon with your printer's own Z buttons, so every hexagon is printed at a different height. Then you compare them side by side and keep the best one. A second file checks that value over the whole bed.
+  A chain of eight hexagons, one layer thick, in the middle of the bed. While it prints, you lower the nozzle a little at each hexagon with your printer's own Z buttons, so each hexagon is printed at a different height. Then you compare them side by side and keep the best one. A second file checks that value over the whole bed.
 
-  A few minutes and about 1 g of filament, with **no changes to your profiles**. The file never moves the nozzle by itself: every change is yours.
+  It takes a few minutes and about 1 g of filament, with **no changes to your profiles**.
 more:
   intro: |
-    The first layer carries everything printed on top of it. Too high, and the lines stay round and separate: the part lets go, and every test that follows is read on a weak base. Too low, and the plastic has nowhere to go: ridges, waves, a scraped bed. Judging one patch on its own is hard; judging eight neighbours that differ by 0.025 mm each is easy.
+    Everything else is printed on the first layer. If the nozzle is too high, the lines stay round and separate. The part can come loose, and every test that follows stands on a weak base. If the nozzle is too low, the plastic has nowhere to go: you get ridges, waves and a scraped bed. One patch on its own is hard to judge. Eight hexagons next to each other, 0.025 mm apart, are easy to compare.
 callouts:
   - kind: warn
-    text: "**You make every change.** The file contains no G-code at all. Never start much lower than your current value, and stop going down as soon as the surface turns wavy or ridged."
+    text: "**You make every change.** The file contains no G-code at all and never moves the nozzle by itself. Never start much lower than your current value, and stop going down as soon as the surface turns wavy or ridged."
 need:
   title: "What you need"
   columns:
@@ -29,7 +29,7 @@ need:
         - "PrusaSlicer 2.9 (2.7 is the minimum that opens the project)"
         - "Your own printer, print and filament profiles, already working; a clean bed"
         - "A way to change Z **while printing**: the Z offset buttons in Mainsail or Fluidd, **Live Adjust Z** on a Prusa, babystepping on Marlin"
-        - "About 1 g of filament (the map 1 to 2.5 g)"
+        - "About 1 g of filament for the ladder, and 1 to 2.5 g for the map"
     - title: "To read it"
       items:
         - "The [table on this page](page:first-layer#steps), on screen or on paper"
@@ -42,7 +42,7 @@ steps:
   - id: what-for
     title: "What it is for, and when to run it"
     points:
-      - "It finds the **Z offset**: how far the nozzle sits from the bed on the first layer, so that the lines are pressed flat and joined, without being scraped."
+      - "It finds the **Z offset**, which sets how far the nozzle sits from the bed on the first layer. At the right value the lines are pressed flat and joined, without being scraped."
       - "Run it **first**, before any other test, and again after changing the nozzle, the bed sheet or the probe."
     photos:
       - id: FL_ladder-overview_PETG_VC4
@@ -52,8 +52,8 @@ steps:
         shot: "DONE: _A645981 (2026-10-09), PETG on the owner's VC4, T0, start Z offset 0.000, crop of the whole ladder."
     more:
       points:
-        - "The Z offset belongs to the **printer** (probe, nozzle, bed sheet), not to the filament. PETG usually likes a little less squish than PLA: if you print both, check it with PETG too."
-        - "A **bed mesh** corrects a bed that is not flat; it does not set the height. If the first layer is good in the middle and bad in a corner, the problem is the mesh, not the Z offset: that is what the map file shows."
+        - "The Z offset belongs to the **printer** (probe, nozzle, bed sheet) and not to the filament. PETG usually likes a little less squish than PLA, so if you print both, check it with PETG too."
+        - "A **bed mesh** corrects a bed that is not flat, but it does not set the height. If the first layer is good in the middle and bad in a corner, the problem is the mesh. The [map file](page:first-layer#map) shows this."
         - beginner: "The paper test under the nozzle gets you close, within about 0.1 mm. This test finishes the job."
 
   - id: which-file
@@ -71,12 +71,12 @@ steps:
   - id: before-print
     title: "Before you start"
     points:
-      - "**Write down the Z offset your printer shows now.** It is the starting point. Type it into the table below."
-      - "Find the Z buttons you will use while printing. Mainsail has a **±0.025** button: one click per hexagon. A Prusa's **Live Adjust Z** moves in small steps: turn it until the value has changed by 0.025."
+      - "**Write down the Z offset your printer shows now**, and type it into the [table](page:first-layer#steps). It is your starting value."
+      - "Find the Z buttons you will use while printing. Mainsail has a **±0.025** button, so one click is one step. **Live Adjust Z** on a Prusa moves in small steps: turn it until the value has changed by 0.025."
       - "Clean the bed. A greasy spot looks like a wrong Z offset."
     more:
       points:
-        - "The model is 0.2 mm high on a 0.4 nozzle: it slices to **one layer** for any first-layer height from 0.1 to 0.39 mm. Keep your usual first-layer height and speed."
+        - "The model is 0.2 mm high on a 0.4 nozzle, and it slices to **one layer** for any first-layer height from 0.1 to 0.39 mm. Keep your usual first-layer height and speed."
         - "**Elephant foot compensation is forced to 0** on the object: the whole test is the first layer, and the compensation would shrink it."
         - expert: "On Klipper the Z buttons send `SET_GCODE_OFFSET Z_ADJUST=… MOVE=1`. The adjustment lasts until a restart: save it afterwards (see [Save the value](page:first-layer#save))."
 
@@ -85,8 +85,8 @@ steps:
   - id: open
     title: "Open, slice and check the order"
     points:
-      - "**File › Open project**, then **Slice now**."
-      - "In the preview, play the first layer with the horizontal slider: after the outline, the nozzle fills **hexagon 1 first, then 2, and so on up to 8**. That is what makes the steps work."
+      - "Choose **File › Open project**, then click **Slice now**."
+      - "In the preview, drag the horizontal slider through the first layer. After the outline, the nozzle must fill **hexagon 1 first, then 2, and so on up to 8**. The steps rely on this order."
     photos:
       - id: FL_ui-ladder-order_PS29
         alt: "PrusaSlicer 2.9 preview of the ladder, first layer, horizontal slider part way: hexagons 1 to 7 already filled, the nozzle in hexagon 8"
@@ -95,22 +95,22 @@ steps:
         shot: "DONE: owner's screenshot 2026-10-09 (PrusaSlicer 2.9.6, Preview, layer 1, horizontal slider at move 2217), cropped to the 3D view: no profile names, no G-code column."
     callouts:
       - kind: warn
-        text: "Open it with **File › Open project**, never with Import: an import drops the settings that make the nozzle sweep the chain in order."
+        text: "Open it with **File › Open project**, never with **Import**. An import drops the settings that make the nozzle fill the hexagons in order."
 
   - id: steps
     title: "Step down at every number"
     points:
-      - "**While the skirt prints**, raise Z by **+0.075** from your starting value (on Mainsail: +0.05, then +0.025). The outline and hexagon 1 are printed at that height."
-      - "**Every time the nozzle reaches a number**, lower Z by **0.025**, one click on Mainsail. Nothing to write while it prints."
-      - "Stop going down early if the surface already turns **wavy, ridged or scraped**: you have found the bottom."
+      - "**As soon as the print starts**, while the skirt or the outline prints, raise Z by **+0.075** from your starting value. On Mainsail click +0.05, then +0.025. Hexagon 1 must be printed at that height, so do not lower Z when the nozzle gets there."
+      - "**From hexagon 2 on**, lower Z by **0.025** each time the nozzle reaches a new number: one click on Mainsail, seven in all. The table shows the value for each hexagon, so you write nothing while it prints."
+      - "If the surface already turns **wavy, ridged or scraped**, stop going down: the nozzle is too low from there on."
     ladder:
       count: 8
       step: 0.025
       start: 0.075
     more:
       points:
-        - "Each hexagon takes about 10 to 35 seconds, depending on your first-layer speed: enough to press a button and look."
-        - "At the end, check the value the printer shows against the one under the table. If they differ, a click was missed or doubled: look at the hexagons to see where the step is missing, and shift the values after it."
+        - "Each hexagon takes about 10 to 35 seconds, depending on your first-layer speed. That is enough time to press a button and look."
+        - "At the end, compare the value the printer shows with the one under the table. If they differ, a click was missed or doubled. Look at the hexagons to find where the step is missing, and shift the values after it."
         - expert: "The numbers sit in small flags in the notches below the chain, so the whole hexagon is free for reading. The flag of each hexagon is on its left, where the nozzle arrives."
 
   - part: "Read the result"
@@ -118,9 +118,9 @@ steps:
   - id: read
     title: "Compare the hexagons"
     points:
-      - "Look at the hexagons side by side, with the light low and raking along the lines."
+      - "Look at the hexagons side by side under raking light: hold the lamp low, shining along the lines."
       - "**Too high:** round, separate lines, gaps you can see the bed through, edges that lift."
-      - "**Right:** flat lines, joined with no gaps, still visible; smooth under a fingernail."
+      - "**Right:** flat lines, joined with no gaps but still visible. They feel smooth under a fingernail."
       - "**Too low:** lines that vanish into a shiny, wavy or ridged surface, plastic pushed up at the edges, marks on the bed."
       - "**Tick the best hexagon in the table.** If two look equally good, take the higher one."
     photos:
@@ -131,9 +131,9 @@ steps:
         shot: "DONE: three crops of _A645981, hexagons 2, 5 and 8 at the same scale. A macro with raking light would show the lines even better."
     more:
       points:
-        - "**Peel and fold** the hexagon you chose (and its neighbours if in doubt): a good one comes off as **one sheet** and folds without splitting; one that splits into lines was too high; a sheet with waves or drag marks was too low."
-        - misread: "**A glassy, perfectly smooth surface** is often too low, not perfect: the lines should still be visible."
-        - misread: "**Gaps only at the edges**: a flow (extrusion multiplier) or speed effect, not Z. Judge the middle of each hexagon."
+        - "**Peel and fold** the hexagon you chose, and its neighbours if in doubt. A good one comes off as **one sheet** and folds without splitting. One that splits into lines was too high. A sheet with waves or drag marks was too low."
+        - misread: "**A glassy, perfectly smooth surface** is often too low. The lines should still be visible."
+        - misread: "**Gaps only at the edges** come from flow (extrusion multiplier) or speed, not from Z. Judge the middle of each hexagon."
 
   - id: save
     title: "Save the value"
@@ -153,8 +153,8 @@ steps:
     title: "Print the map"
     points:
       - "Print the map for your bed **without touching Z**."
-      - "Every cell should look like the hexagon you chose. The web between them shows the zones in between."
-      - "**One corner different from the rest** points to the bed mesh, not to the Z offset: re-run the mesh and check that it is applied."
+      - "Every cell should look like the hexagon you chose. The web shows the bed between the cells."
+      - "If **one corner differs from the rest**, the cause is the bed mesh and not the Z offset. Run the mesh again and check that it is applied."
     photos:
       - id: FL_map-overview_PETG_VC4
         alt: "The map printed in PETG on a 400 mm bed, seen from above: nine numbered hexagonal cells at the corners, edges and centre, joined by a thin web of lines"

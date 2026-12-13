@@ -15,9 +15,9 @@ steps:
       - note: "As an Amazon Associate I earn from qualifying purchases. The price is the same for you; it helps keep {suite} free."
     more:
       points:
-        - "You start from what you see on the print (stringing, warping, layer shifts, gaps, elephant foot) and it points you to the chapters with causes and fixes, including hardware faults such as heaters, thermistors, stepper motors and clogs. It also covers maintenance, electrical safety and materials."
-        - beginner: "Read it when something is clearly broken, before calibrating: a test cannot be read on a printer with a partial clog or a loose belt."
-        - expert: "It was written for 2021–2022 printers and its slicer examples use Cura. Use it for diagnosis; for the settings, follow the PrusaSlicer names in these guides."
+        - "You start from what you see on the print: stringing, warping, layer shifts, gaps, elephant foot. The book points you to the chapters with causes and fixes, including hardware faults such as heaters, thermistors, stepper motors and clogs. It also covers maintenance, electrical safety and materials."
+        - beginner: "Read it before calibrating when something is clearly broken. A test printed with a partial clog or a loose belt cannot be read."
+        - expert: "It was written for 2021–2022 printers and its slicer examples use Cura. Use it for diagnosis. For the settings, follow the PrusaSlicer names in these guides."
         - "In this suite, its chapters on **stringy or blobby prints** and **poor layer adhesion** go with the [temperature tower](temperature-tower.html); **over and under extrusion**, **gaps** and **elephant foot** go with the first-layer and flow tests."
 
   - id: online
