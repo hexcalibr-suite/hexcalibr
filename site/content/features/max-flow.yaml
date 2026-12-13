@@ -18,7 +18,7 @@
 # suggested max volumetric speed (80 / 85 / 90 % of the last good band).
 # The scorecard has no per-feature columns: the features below say how to
 # decide the wall state.
-status: "max-flow v1.2.0 (hex column + wedge)"
+status: "max-flow v1.3.0 (hex column + wedge)"
 scoring: flow
 
 title: "Maximum volumetric flow scorecard"
@@ -139,7 +139,7 @@ features:
     name: "Heater sag (watch the temperature)"
     weight: primary
     what: "Watch the hotend temperature graph (Mainsail, Fluidd, OctoPrint or the printer's screen) during the upper bands."
-    pass: "The temperature stays within about **2–3 °C** of the target through the band."
+    pass: "The temperature stays within about **3 °C** of the target through the band."
     fail: "It drops further and recovers only after the band, or Klipper stops with \"Heater extruder not heating at expected rate\": the heater cannot melt that flow. That band is at or above the limit."
     points:
       - "Tick **Heater sag** on the card for the first band where it sags."

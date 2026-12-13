@@ -17,7 +17,7 @@ numbered: true
 intro: |
   A hexagonal tower printed in blocks of 7 mm, each one step colder than the block below. You score each block, a few fixed rules pick the best one, and you type its temperature into your filament profile.
 
-  It takes about 40 minutes and 7 to 10 g of filament, with **no changes to your profiles**.
+  It takes about 40 minutes and 7 to 10 g of filament. In your filament profile you set only the **starting temperature**.
 more:
   intro: |
     The step is **10 °C** on the **coarse** file and **5 °C** on the **fine** one. Every block carries the same features, one group per face. Four of them decide: the snap flag, the string ladder, a steep overhang ramp and a 22 mm bridge. Two only confirm: the engraved temperature and a smooth face. A round hole that you look through is not counted. Each feature fails in a recognisable way when the plastic is too hot or too cold.
@@ -82,7 +82,7 @@ steps:
     table:
       head: ["Material", "Coarse: bottom → top", "Fine: bottom → top", "Filament (coarse / fine)", "Notes"]
       rows:
-        - ["PLA", "`temp-tower_PLA_coarse_240-180_10C.3mf`\n240 → 180 °C, 7 blocks", "`temp-tower_PLA_fine_230-190_5C.3mf`\n230 → 190 °C, 9 blocks", "8.0 / 10.2 g", "The reference material; start with the fine file if unsure."]
+        - ["PLA", "`temp-tower_PLA_coarse_240-180_10C.3mf`\n240 → 180 °C, 7 blocks", "`temp-tower_PLA_fine_230-190_5C.3mf`\n230 → 190 °C, 9 blocks", "8.0 / 10.2 g", "The reference material."]
         - ["PETG", "`temp-tower_PETG_coarse_270-200_10C.3mf`\n270 → 200 °C, 8 blocks", "`temp-tower_PETG_fine_260-220_5C.3mf`\n260 → 220 °C, 9 blocks", "9.3 / 10.4 g", "Both files go above 250 °C: all-metal hotend only."]
         - ["ABS / ASA", "`temp-tower_ABS-ASA_coarse_280-220_10C.3mf`\n280 → 220 °C, 7 blocks", "`temp-tower_ABS-ASA_fine_270-230_5C.3mf`\n270 → 230 °C, 9 blocks", "6.9 / 8.7 g", "All-metal hotend. Enclosure closed and warm before you start. The files add a 4 mm brim (included in the grams)."]
         - ["TPU", "`temp-tower_TPU_coarse_250-200_10C.3mf`\n250 → 200 °C, 6 blocks", "`temp-tower_TPU_fine_240-210_5C.3mf`\n240 → 210 °C, 7 blocks", "6.8 / 7.8 g", "Prints at 3 mm³/s; direct drive recommended. The snap flag is not scored."]
@@ -336,7 +336,7 @@ steps:
     more:
       points:
         - "With **Import** instead of **Open project**, PrusaSlicer loads the shape and drops every temperature command, and nothing warns you."
-        - "**Why each temperature code is repeated:** in the file, every block's `M104` is repeated on a 0.01 mm grid over the first few tenths of a millimetre of the block. On multi-extruder printer profiles (IDEX, XL, MMU), PrusaSlicer keeps a custom G-code only if it lands exactly on the top of a layer, and the file cannot know your layer height. The grid makes sure that one copy always lands on a layer top, for any layer height in steps of 0.01 mm. On a single-tool profile the copies merge into one marker per block; on a multi-extruder profile you may see two, with the same temperature."
+        - "**Why each temperature code is repeated:** in the file, every block's `M104` is repeated on a 0.01 mm grid over the first few tenths of a millimetre of the block. On multi-extruder printer profiles (IDEX, XL, MMU), PrusaSlicer keeps a custom G-code only if it lands exactly on the top of a layer, and the file cannot know at which heights your layers end, because your first layer height shifts them. The grid makes sure that one copy always lands on a layer top, for any layer height in steps of 0.01 mm. On a single-tool profile the copies merge into one marker per block; on a multi-extruder profile you may see two, with the same temperature."
         - "**Markers are there but the printer never changed temperature:** look at the printer's screen while it prints. Some start or tool-change macros reset the temperature; with a single tool and no tool changes this should not happen."
         - "**The bottom block was printed at the wrong temperature:** the filament profile's First layer and Other layers temperatures were different ([see why](page:temperature-tower#settings))."
         - "**Changes at the wrong heights:** the tower was scaled, cut, sunk or rotated. Open the file again and leave it as it is."

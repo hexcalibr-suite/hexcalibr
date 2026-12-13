@@ -173,7 +173,7 @@ steps:
       points:
         - "The file asks PrusaSlicer for one slow speed (13.5 mm/s on standard-0.4). At the start of each band, `M220 S<percent>` tells the printer to run everything that many times faster: `M220 S1010` is 10.1 ×."
         - "**Flow = speed × line area.** On standard-0.4, band 26 is 13.5 mm/s × 10.10 × 0.1907 mm² = 26.0 mm³/s."
-        - "PrusaSlicer's cooling logic (**Slow down if layer print time is below**, **Enable fan if below**) and the filament's max volumetric speed only see the slow speed. So they never slow the bands down, and the fan stays at your filament's normal setting."
+        - "PrusaSlicer's cooling logic (**Slow down if layer print time is below**, **Enable fan if below**) and the filament's max volumetric speed only see the slow base speed, so the fan stays at your filament's normal setting. They slow the bands down only if your profile limits even that base speed ([how to check and fix it](page:max-flow#open-project))."
         - "`M220` works on Marlin, Prusa firmware (MK4/MK4S, MK3.9/3.5, Core One, XL, MINI, MK3), Klipper and RepRapFirmware, so one file serves every printer."
         - "`M220` also speeds up travel and retraction moves. Your firmware limits cap them."
         - expert: "The factors go up to about 2900 %. One unconfirmed report says factors of 1000 % or more misbehave on an unnamed printer; no firmware source we read clamps them. If yours does, the bands above that factor stop getting faster and look better than their label says. In that case generate a file with `--max-factor 999`."
@@ -214,7 +214,7 @@ steps:
         - "The table shows how long the top band holds full speed on the shorter straight, after speeding up and before braking. Every file reaches its label on the straights from 1000 mm/s² up, and the lower bands hold it much longer."
         - "**Klipper's `minimum_cruise_ratio`** (default 0.5, `[printer]`; formerly `max_accel_to_decel`) limits the peak speed of a short move. The straights are long enough that it changes nothing at 4000 mm/s². At 1000 mm/s² the fast 0.4 files peak a little below their top label, as the table shows."
         - "**The round end:** the nozzle keeps the band's speed through it up to about 140–170 mm/s, and slows down to that on faster bands (with Klipper's default `square_corner_velocity` of 5). That is why the round end is not read."
-        - "`[extruder] max_extrude_cross_section` needs no change: the tower's line is 0.30 × nozzle², the default limit 4 × nozzle². Klipper has no extruder speed limit on printing moves; `max_extrude_only_velocity` only matters for the [extrude-in-air check](page:max-flow#air)."
+        - "`[extruder] max_extrude_cross_section` needs no change: the tower's line is 1.2 × nozzle², the default limit 4 × nozzle². Klipper has no extruder speed limit on printing moves; `max_extrude_only_velocity` only matters for the [extrude-in-air check](page:max-flow#air)."
         - "**Marlin:** `M203 E` caps the whole move, printing moves included (filament speed = flow ÷ 2.405). `M201 E` caps the extruder acceleration. **Prusa:** with **Emit to G-code**, the machine limits in the printer profile are what the printer uses; standard-0.4 fits every Prusa profile, hf-0.4 needs 262 mm/s (MK4/Core One normal mode, not stealth)."
         - "**Bed slingers at 1000–3000 mm/s²:** the straights reach the label, but hold it for less time on the fast 0.4 files. Prefer the larger-nozzle file of your tier if you have that nozzle: the same flow at a lower speed."
         - expert: "`python3 -I calib.py max-flow --preset hf-0.4 --effective --accel 4000 --max-velocity 300 --min-cruise-ratio 0.5` prints the flow each band really reaches with your own limits."
@@ -229,8 +229,8 @@ steps:
     more:
       points:
         - "Max flow rises steeply with temperature (CNC Kitchen: a V6 that skipped at 15 mm³/s at 215 °C ran 15 mm³/s cleanly at 275 °C). **If you change the temperature later, the result is no longer valid: test again.**"
-        - "At 50–180 mm³/s the heater melts several grams per minute; a 40–60 W cartridge can fall behind. A sag of more than a few °C is itself a failure of that band ([heater sag](page:max-flow#heater))."
-        - "The uhf and extreme files move at up to 336 mm/s: check that the toolhead, the belts and the part's grip on the bed are fine at that speed before leaving it alone."
+        - "At 50–180 mm³/s the heater melts several grams per minute; a 40–60 W cartridge can fall behind. A sag of more than about 3 °C is itself a failure of that band ([heater sag](page:max-flow#heater))."
+        - "The uhf and extreme files move at up to 336 mm/s: check that the toolhead, the belts and the part's grip on the bed are fine at that speed before you start."
 
   - id: print
     title: "Slice and print"
@@ -367,7 +367,7 @@ steps:
         - "**The legend shows lower flows than the engraved numbers on the straights:** your filament's cooling slowdown or max volumetric speed capped the base speed. See [the fix for this slice only](page:max-flow#open-project)."
         - "**The time shown is several times too long and the legend shows the slow base speed (5–17 mm/s):** you are using a RepRapFirmware printer profile. The printer still prints the real bands."
         - "**The top bands stop getting faster, on a printer that handles speed factors above 999 % badly:** generate the file with `--max-factor 999`."
-        - "**Klipper stops with \"Move exceeds maximum extrusion\":** `max_extrude_cross_section` was lowered below its default. The tower needs 0.30 × nozzle²."
+        - "**Klipper stops with \"Move exceeds maximum extrusion\":** `max_extrude_cross_section` was lowered below its default. The tower needs 1.2 × nozzle²."
 
   - id: troubleshooting-more
     title: "Other problems"

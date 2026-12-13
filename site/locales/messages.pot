@@ -7100,8 +7100,9 @@ msgctxt "max-flow/how-it-works"
 msgid ""
 "PrusaSlicer's cooling logic (**Slow down if layer print time is below**, "
 "**Enable fan if below**) and the filament's max volumetric speed only see "
-"the slow speed. So they never slow the bands down, and the fan stays at "
-"your filament's normal setting."
+"the slow base speed, so the fan stays at your filament's normal setting. "
+"They slow the bands down only if your profile limits even that base speed "
+"([how to check and fix it](page:max-flow#open-project))."
 msgstr ""
 
 #. More: point
@@ -7392,9 +7393,9 @@ msgstr ""
 msgctxt "max-flow/firmware-limits"
 msgid ""
 "`[extruder] max_extrude_cross_section` needs no change: the tower's line is "
-"0.30 × nozzle², the default limit 4 × nozzle². Klipper has no extruder "
-"speed limit on printing moves; `max_extrude_only_velocity` only matters for "
-"the [extrude-in-air check](page:max-flow#air)."
+"1.2 × nozzle², the default limit 4 × nozzle². Klipper has no extruder speed "
+"limit on printing moves; `max_extrude_only_velocity` only matters for the "
+"[extrude-in-air check](page:max-flow#air)."
 msgstr ""
 
 #. More: point
@@ -7639,16 +7640,16 @@ msgstr ""
 msgctxt "max-flow/safety"
 msgid ""
 "At 50–180 mm³/s the heater melts several grams per minute; a 40–60 W "
-"cartridge can fall behind. A sag of more than a few °C is itself a failure "
-"of that band ([heater sag](page:max-flow#heater))."
+"cartridge can fall behind. A sag of more than about 3 °C is itself a "
+"failure of that band ([heater sag](page:max-flow#heater))."
 msgstr ""
 
 #. More: point
 msgctxt "max-flow/safety"
 msgid ""
 "The uhf and extreme files move at up to 336 mm/s: check that the toolhead, "
-"the belts and the part's grip on the bed are fine at that speed before "
-"leaving it alone."
+"the belts and the part's grip on the bed are fine at that speed before you "
+"start."
 msgstr ""
 
 #. step title
@@ -8205,7 +8206,7 @@ msgctxt "max-flow/troubleshooting"
 msgid ""
 "**Klipper stops with \"Move exceeds maximum extrusion\":** "
 "`max_extrude_cross_section` was lowered below its default. The tower needs "
-"0.30 × nozzle²."
+"1.2 × nozzle²."
 msgstr ""
 
 #. step title
@@ -10499,8 +10500,8 @@ msgid ""
 "block below. You score each block, a few fixed rules pick the best one, and "
 "you type its temperature into your filament profile.\n"
 "\n"
-"It takes about 40 minutes and 7 to 10 g of filament, with **no changes to "
-"your profiles**.\n"
+"It takes about 40 minutes and 7 to 10 g of filament. In your filament "
+"profile you set only the **starting temperature**.\n"
 msgstr ""
 
 #. More: intro
@@ -10787,7 +10788,7 @@ msgstr ""
 
 #. table cell
 msgctxt "temperature-tower/download"
-msgid "The reference material; start with the fine file if unsure."
+msgid "The reference material."
 msgstr ""
 
 #. table cell
@@ -11861,11 +11862,11 @@ msgid ""
 "`M104` is repeated on a 0.01 mm grid over the first few tenths of a "
 "millimetre of the block. On multi-extruder printer profiles (IDEX, XL, "
 "MMU), PrusaSlicer keeps a custom G-code only if it lands exactly on the top "
-"of a layer, and the file cannot know your layer height. The grid makes sure "
-"that one copy always lands on a layer top, for any layer height in steps of "
-"0.01 mm. On a single-tool profile the copies merge into one marker per "
-"block; on a multi-extruder profile you may see two, with the same "
-"temperature."
+"of a layer, and the file cannot know at which heights your layers end, "
+"because your first layer height shifts them. The grid makes sure that one "
+"copy always lands on a layer top, for any layer height in steps of 0.01 mm. "
+"On a single-tool profile the copies merge into one marker per block; on a "
+"multi-extruder profile you may see two, with the same temperature."
 msgstr ""
 
 #. More: point
@@ -12590,8 +12591,7 @@ msgstr ""
 #. feature pass
 msgctxt "features/max-flow/heater"
 msgid ""
-"The temperature stays within about **2–3 °C** of the target through the "
-"band."
+"The temperature stays within about **3 °C** of the target through the band."
 msgstr ""
 
 #. feature fail
