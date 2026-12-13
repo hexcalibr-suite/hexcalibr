@@ -14,7 +14,7 @@ description: "Type the X and Y readings of each station: the card fits offset, s
 intro: |
   Type the readings of each station, in mm, as explained in the [IDEX alignment guide](page:idex-alignment#read-vernier). The card works out the tool offset at the bed centre, a verdict for each mechanism, and the lines to type into RatOS, PrusaSlicer, a Prusa XL or Marlin. Nothing is sent anywhere: the calculation runs in your browser.
 
-  Write down too: **printer**, **nozzles**, **filament**, **date**, and the **offsets before the change**. The next run is compared with this one.
+  Also write down the **printer**, the **nozzles**, the **filament**, the **date** and the **offsets before the change**. You will compare the next run with this one.
 callouts:
   - kind: info
-    text: "Follows the IDEX alignment test v1.0.0 (Lite and Vernier), 0.4 mm nozzle, bed presets as in the guide. Printed on A4: the rules on page 1, the grid on page 2."
+    text: "The card follows the IDEX alignment test v1.0.0 (Lite and Vernier), with a 0.4 mm nozzle and the bed presets of the guide. On A4 the rules print on page 1 and the grid on page 2."

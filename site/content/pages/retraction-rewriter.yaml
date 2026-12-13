@@ -19,4 +19,4 @@ intro: |
   Nothing is uploaded: the file is read and rewritten in your browser.
 callouts:
   - kind: info
-    text: "Takes plain .gcode and binary .bgcode, and always gives back plain .gcode, which every printer prints. Only the retractions on the travels between neighbouring pillars change; every other line stays as PrusaSlicer wrote it."
+    text: "The page takes plain .gcode and binary .bgcode, and always gives back plain .gcode, which every printer prints. Only the retractions on the travels between neighbouring pillars change. Everything else prints as PrusaSlicer sliced it."
