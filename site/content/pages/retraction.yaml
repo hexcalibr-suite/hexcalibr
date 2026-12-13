@@ -19,7 +19,7 @@ intro: |
   About 4 g of filament and **about 16 minutes**, with **no changes to your profiles**. One extra step: the G-code goes through a [page of this site](page:retraction-rewriter) before you print it.
 more:
   intro: |
-    PrusaSlicer has one retraction length for the whole print, so the 3MF can't set a different one per gap. It only adds a comment to the G-code; the [retraction rewriter](page:retraction-rewriter) reads it, finds the pillars and changes the retractions between them. That works on every firmware, Prusa, Klipper, Marlin and RepRapFirmware, with no firmware retraction and no printer settings to change.
+    PrusaSlicer has one retraction length for the whole print, so the 3MF can't set a different one per gap. It only adds a comment to the G-code. The [retraction rewriter](page:retraction-rewriter) reads it, finds the pillars and changes the retractions between them. That works on every firmware (Prusa, Klipper, Marlin, RepRapFirmware), with no firmware retraction and no printer settings to change.
 need:
   title: "What you need"
   columns:
@@ -42,8 +42,8 @@ steps:
   - id: what-for
     title: "What it is for, and when to run it"
     points:
-      - "**Retraction** pulls the filament back a little before each travel, so the nozzle doesn't ooze while it moves. Too little leaves **strings** and **blobs**; too much costs time and, on a direct-drive extruder, can pull molten plastic up where it jams."
-      - "This test finds the **shortest length that stops the strings** for one filament. Run it **after the temperature and pressure advance**: a nozzle that is too hot strings at any length, and pressure advance changes how much plastic is left in the nozzle when it stops."
+      - "**Retraction** pulls the filament back a little before each travel, so the nozzle doesn't ooze while it moves. Too little leaves **strings** and **blobs**. Too much costs time and, on a direct-drive extruder, can pull molten plastic up to where it jams."
+      - "This test finds the **shortest length that stops the strings** for one filament. Run it **after the temperature and pressure advance**."
     photos:
       - id: RT_overview_PETG_VC4
         alt: "The retraction ring printed in yellow PETG: eleven small hexagonal pillars on a thin ring, with a label tab under each gap from 0.0 to 2.0"
@@ -52,7 +52,8 @@ steps:
         shot: "DONE: _A646280 (2026-11-11), the whole ring from the front, gap 0.0 facing the camera, diffuse front light (no back light), wide foam background; cropped 3:2, sRGB."
     more:
       points:
-        - "Wet filament strings at any retraction length, and so does a nozzle that is too hot. If every gap has strings, dry the filament and check the temperature before you change the retraction."
+        - "Why after: a nozzle that is too hot strings at any length, and pressure advance changes how much plastic is left in the nozzle when it stops."
+        - "Wet filament strings at any retraction length too. If every gap has strings, dry the filament and check the temperature before you change the retraction."
         - beginner: "If your prints have no strings today, there is no need to run it: the test is for filaments that string, or for a new extruder or hotend."
 
   - id: which-file
@@ -64,7 +65,7 @@ steps:
         - ["`retraction_dd_0-2.3mf`", "direct drive", "11 gaps, 0 to 2.0 mm in steps of 0.2"]
         - ["`retraction_bowden_0-6.3mf`", "bowden", "13 gaps, 0 to 6.0 mm in steps of 0.5"]
     points:
-      - "Pick the file for your extruder. The gaps go **counter-clockwise** from the front, and the last gap closes the ring: 2.0 (or 6.0) sits next to 0."
+      - "Pick the file for your extruder. The gaps go **counter-clockwise** from the front, and the last gap closes the ring, so 2.0 (or 6.0) sits next to 0."
     more:
       points:
         - "The direct-drive ring is 95 mm across, the bowden ring 107 mm, both 12.6 mm tall. Each gap is about 15 mm wide."
@@ -74,13 +75,13 @@ steps:
   - id: before-print
     title: "Before you start"
     points:
-      - "Nothing to change in your profiles. Only check that your retraction length is **above 0** (Printer Settings › Extruder 1 › Retraction › Length, or the Filament Overrides one): the page changes the retractions PrusaSlicer writes, and can't add them if there are none."
+      - "Change nothing in your profiles. Only check that your retraction length is **above 0**: Printer Settings › Extruder 1 › Retraction › Length, or the one in Filament Overrides. The rewriter changes the retractions PrusaSlicer writes, and it can't add them if there are none."
       - "**Clean the nozzle** before printing. Plastic stuck on the nozzle drops on the pillars as blobs that have nothing to do with retraction."
     more:
       points:
-        - "**Firmware retraction** must be off (Printer Settings › General › Firmware › Use firmware retraction): with it on, the G-code has no lengths to change. The page tells you if it is on."
+        - "**Firmware retraction** must be off (Printer Settings › General › Firmware › Use firmware retraction). With it on, the G-code has no lengths to change. The rewriter tells you if it is on."
         - "**Arc fitting** must be off (Print Settings › Advanced). It is off by default."
-        - "The layer height is forced to **0.2 mm**. Wipe, z-hop, the retraction speed and the extra length on restart stay as your profile has them; the page keeps them and changes only the length."
+        - "The layer height is forced to **0.2 mm**. Wipe, z-hop, the retraction speed and the extra length on restart stay as your profile has them: the rewriter changes only the length."
 
   - part: "Print and read"
 
@@ -93,7 +94,7 @@ steps:
     more:
       points:
         - "Nothing is uploaded: the page reads and rewrites the file in your browser."
-        - "The PrusaSlicer preview of the original file shows your own retraction everywhere: the change is only in the downloaded file. Its first ring layer has a line `;HEXCALIBR rewritten` that says how many retractions it changed."
+        - "The PrusaSlicer preview of the original file shows your own retraction everywhere, because the change is only in the downloaded file. In that file, the first ring layer has a line `;HEXCALIBR rewritten` that says how many retractions were changed."
         - "If you print the original file by mistake, nothing bad happens: every gap gets your own retraction, and the test shows nothing."
         - "On the author's printer the ring took **16 minutes**, plus the start routine."
 
@@ -125,4 +126,4 @@ steps:
     more:
       points:
         - "If you change the nozzle, the hotend or the extruder, run it again."
-        - "The length you found is valid with your retraction speed and wipe settings: change those, and check it again."
+        - "The length you found is valid with your retraction speed and wipe settings. If you change those, check it again."
