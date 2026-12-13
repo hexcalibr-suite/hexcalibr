@@ -264,14 +264,14 @@ steps:
     title: "Choose the value"
     intro: "Apply the rule in this order; the on-screen card does it for you."
     points:
-      - "Go up from band 1 to the **lowest band where both 90° tips stop bulging**."
+      - "Go up from band 1 to the **lowest band where both 90° tips stop bulging** and the long straights no longer show too-low signs."
       - "Take it unless it shows too-high signs (rounded tips, gaps). **Tie** with the band above: take the **higher**."
       - "Best band is band 1 or the top band? The value may lie outside the range: print the other file (coarse after fine, fine after coarse)."
     more:
       points:
-        - "Go up the tower from band 1. Find the **lowest band where both 90° tips have stopped bulging** (the row of blobs on the edge is gone). Ignore the inside corners: they are rounded in every band."
-        - "In that band and the one above, look for **too-high signs**: tips rounded, dull or \"eaten\", a gap on the 45° tip, a thin end before a tip, a gap at the seam."
-        - "**Your value is the lowest band with no bulge at the 90° tips and no gap anywhere.** The 45° tip may still swell very slightly there: that is normal."
+        - "Go up the tower from band 1. Find the **lowest band where both 90° tips have stopped bulging** (the row of blobs on the edge is gone) and the **long straights** are no longer thin at the start or swollen before the tip. Ignore the inside corners: they are rounded in every band."
+        - "In that band and the one above, look for **too-high signs**: tips rounded, dull or \"eaten\", a gap on the 45° tip, a thin end before a tip. A gap at the seam only confirms them."
+        - "**Your value is the lowest band with no bulge at the 90° tips, no too-low signs on the straights and no too-high signs on the tips or straights.** The 45° tip may still swell very slightly there: that is normal."
         - "**Tie:** if two neighbouring bands look equally good, take the **higher** one. When in doubt, lean higher."
         - "If the best band is **band 1 or the top band**, the right value may lie outside the range: print the **coarse** file, which reaches much higher."
         - "Example: Klipper direct drive, PETG, fine file. Bands 1 to 4 (PA 0 to 0.030) show a row of small blobs on the right 90° tip. Band 5 (0.040) has a straight, sharp edge; the 45° tip swells a little. Band 6 (0.050) looks just as good. Band 7 shows a thin end before the 45° tip. Tie between 5 and 6: take the higher, **0.050**."

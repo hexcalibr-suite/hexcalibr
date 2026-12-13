@@ -16,4 +16,4 @@ intro: |
   Write down too: **firmware**, **nozzle**, filament **brand, type, colour**, **temperature**, **test speed (98 mm/s) and acceleration**, **date**. A value without them is useless next month.
 callouts:
   - kind: info
-    text: "The columns follow the hex pinwheel model v1.3.0 (coarse and fine files are both in the firmware menu). **90° tips**, **45° tip** and **Straights** decide; **Seam** and **120°** only confirm; **Inside** is shown but **not counted** (a concave corner is rounded by the bead width at any PA). Printed on A4: the rules on page 1, the whole grid on page 2."
+    text: "The columns follow the hex pinwheel model v1.3.0 (coarse and fine files are both in the firmware menu). An **L** rules a band out only on the **90° tips** and the **Straights**; an **H** rules it out in every column except **Seam** and **Inside**. Seam passes still count in a tie; **Inside** is not counted at all, because a concave corner is rounded by the bead width at any PA. Printed on A4: the rules on page 1, the whole grid on page 2."

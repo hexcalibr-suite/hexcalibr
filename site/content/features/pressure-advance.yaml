@@ -25,7 +25,7 @@ intro: "One row per band, one column per probe."
 rule_title: "How the best band is chosen"
 rules:
   - "Hold the tower with the engraved band numbers facing you. Score each band on its own, **in its middle**, away from the divider groove: **✓** pass, **L** fails because PA is too low (bulge, blob, filled corner), **H** fails because PA is too high (rounded, gap, slit), **–** cannot judge."
-  - "Go up from band 1. A band **qualifies** when both **90° tips** are ✓ and **no counted probe** is H. The **Inside** column is not counted: a concave corner is rounded by the bead width in every band, so do not judge PA there."
+  - "Go up from band 1. A band **qualifies** when both **90° tips** are ✓, the **Straights** are not L, and there is no H on the tips, the Straights or the 120° corners. **Seam** and **Inside** never rule a band out."
   - "Your value is the **lowest band that qualifies**. The 45° tip may still be L there: that is normal."
   - "**Tie:** if the band just above also qualifies and has at least as many ✓, take that **higher** band (when in doubt, lean higher)."
   - "If the result is **band 1 or the top band**, the value may lie outside the range: print the other file of your firmware (coarse after fine, fine after coarse)."
@@ -203,7 +203,7 @@ features:
       intro: "**Front-right face** (15 mm, into the right tip) and **front-left face** (18 mm, into the 45° tip). The nozzle speeds up after the previous corner and slows down into the tip: PA shows as a change in line width at both ends of the face."
       points:
         - "Hold the face almost edge-on to a lamp, so the light skims along it. Look at the two ends, not the middle. The **last millimetre before the tip** is the most telling: it swells with PA too low and thins with PA too high."
-        - expert: "On fast profiles with high acceleration the acceleration phase is short: the effect at the start of the face can be faint. Score what you see; the tips decide."
+        - expert: "On fast profiles with high acceleration the acceleration phase is short: the effect at the start of the face can be faint. If you cannot tell, mark **–**: only a clear L rules the band out."
         - misread: "**Ringing or ghosting is not PA.** Ripples that repeat after each corner and fade along the face are vibrations of the printer: they are fixed with input shaping, not with PA. PA changes the **width** of the line, it does not make waves."
         - misread: "**Wet filament** gives a rough, uneven, sometimes bubbly surface in every band. It mimics the thin starts of PA too low. Dry the spool and print again."
 

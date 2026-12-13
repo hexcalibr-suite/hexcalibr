@@ -291,8 +291,10 @@ SCORE = """
 # The pressure-advance card (features `scoring: bands`): a click cycles a cell
 # blank -> pass -> L too low -> H too high -> not scored. The suggested band
 # follows the rule written on the page (docs/dev/pressure-advance-features.md):
-# a band qualifies when the 90 degree tips pass and no counted probe is too
-# high; the lowest qualifying band wins, unless the band just above also
+# a band qualifies when the 90 degree tips pass, the straights are not too low
+# and no counted probe but the seam is too high (retraction and wipe act on the
+# seam too: it never rules a band out); an L on the 45 degree tip or the 120
+# degree corners does not rule a band out either; the lowest qualifying band wins, unless the band just above also
 # qualifies with at least as many passes (tie: lean higher). Columns of weight
 # "confirms" (data-count="0", v1.2.1: the inside corners, always rounded by the
 # bead width whatever the PA) cycle like the others but are never counted:
@@ -311,8 +313,8 @@ SCORE_BANDS = """
   function value(r) { return r.querySelector('.temp input').value.trim().replace(',', '.'); }
   function fmt(x) { return String(parseFloat(x.toFixed(5))); }
   function qualifies(s) {
-    if (s.tip90 !== 'P') { return false; }
-    for (var k in s) { if (s[k] === 'H') { return false; } }
+    if (s.tip90 !== 'P' || s.straight === 'L') { return false; }
+    for (var k in s) { if (s[k] === 'H' && k !== 'seam') { return false; } }
     return true;
   }
   function score() {
