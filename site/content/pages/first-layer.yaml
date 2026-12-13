@@ -122,7 +122,7 @@ steps:
       - "**Too high:** round, separate lines, gaps you can see the bed through, edges that lift."
       - "**Right:** flat lines, joined with no gaps but still visible. They feel smooth under a fingernail."
       - "**Too low:** lines that vanish into a shiny, wavy or ridged surface, plastic pushed up at the edges, marks on the bed."
-      - "**Tick the best hexagon in the table.** If two look equally good, take the higher one."
+      - "**Tick the best hexagon in the table.** If two look equally good, take the one with the lower number: the nozzle was a little higher there."
     photos:
       - id: FL_hex-compare_PETG_VC4
         alt: "Hexagons 2, 5 and 8 of the same ladder side by side, close up: round lines with dark gaps, flat joined lines, a wavy lumpy surface"
@@ -132,7 +132,7 @@ steps:
     more:
       points:
         - "**Peel and fold** the hexagon you chose, and its neighbours if in doubt. A good one comes off as **one sheet** and folds without splitting. One that splits into lines was too high. A sheet with waves or drag marks was too low."
-        - misread: "**A glassy, perfectly smooth surface** is often too low. The lines should still be visible."
+        - misread: "**A glassy, perfectly smooth surface** often means that the nozzle is too low. The lines should still be visible."
         - misread: "**Gaps only at the edges** come from flow (extrusion multiplier) or speed, not from Z. Judge the middle of each hexagon."
 
   - id: save
