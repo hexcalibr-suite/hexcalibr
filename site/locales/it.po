@@ -809,6 +809,461 @@ msgstr ""
 "+ (fessura a sinistra per X, davanti per Y), − nell'altro senso, 0 se "
 "allineata. La prova precedente resta solo in questo browser."
 
+#. interface: dims_paper
+msgctxt "ui/dims_paper"
+msgid ""
+"Printer: __________   Filament: __________   Nozzle: ______   Layer height: "
+"______   Date: __________"
+msgstr ""
+"Stampante: __________   Filamento: __________   Ugello: ______   Altezza "
+"layer: ______   Data: __________"
+
+#. interface: dims_t_title
+msgctxt "ui/dims_t_title"
+msgid "1. Triangle, with the caliper"
+msgstr "1. Triangolo, con il calibro"
+
+#. interface: dims_side
+msgctxt "ui/dims_side"
+msgid "Side"
+msgstr "Lato"
+
+#. interface: dims_out
+msgctxt "ui/dims_out"
+msgid "Outside (model: 104.00 mm)"
+msgstr "Esterno (modello: 104,00 mm)"
+
+#. interface: dims_in
+msgctxt "ui/dims_in"
+msgid "Inside (model: 96.00 mm)"
+msgstr "Interno (modello: 96,00 mm)"
+
+#. interface: dims_size
+msgctxt "ui/dims_size"
+msgid "Size = (outside + inside) ÷ 2"
+msgstr "Misura = (esterno + interno) ÷ 2"
+
+#. interface: dims_wall
+msgctxt "ui/dims_wall"
+msgid "Wall error = (outside − inside − 8) ÷ 4"
+msgstr "Errore delle pareti = (esterno − interno − 8) ÷ 4"
+
+#. interface: dims_mean
+msgctxt "ui/dims_mean"
+msgid "Mean of the three sides"
+msgstr "Media dei tre lati"
+
+#. interface: dims_cur
+msgctxt "ui/dims_cur"
+msgid "Shrinkage compensation XY in your filament profile now, in %:"
+msgstr ""
+"Compensazione del restringimento XY che ha adesso il tuo profilo filamento, "
+"in %:"
+
+#. interface: dims_r_shrink
+msgctxt "ui/dims_r_shrink"
+msgid "New Shrinkage compensation XY"
+msgstr "Nuova Compensazione del restringimento XY"
+
+#. interface: dims_w_shrink
+msgctxt "ui/dims_w_shrink"
+msgid ""
+"**Filament Settings › Advanced › Shrinkage compensation**. On paper: 100 − "
+"mean ÷ 100 × (100 − value now)."
+msgstr ""
+"**Impostazioni filamento › Avanzate › Compensazione del restringimento**. "
+"Su carta: 100 − media ÷ 100 × (100 − valore attuale)."
+
+#. interface: dims_r_wall
+msgctxt "ui/dims_r_wall"
+msgid "Wall error"
+msgstr "Errore delle pareti"
+
+#. interface: dims_w_wall
+msgctxt "ui/dims_w_wall"
+msgid ""
+"Plus: every wall sits further out than in the model, so pegs come out fat "
+"and holes tight. Minus: the reverse."
+msgstr ""
+"Più: ogni parete sta più in fuori che nel modello, quindi i perni vengono "
+"grossi e i fori stretti. Meno: il contrario."
+
+#. interface: dims_r_xy
+msgctxt "ui/dims_r_xy"
+msgid "XY Size Compensation"
+msgstr "Compensazione dimensione XY"
+
+#. interface: dims_w_xy
+msgctxt "ui/dims_w_xy"
+msgid ""
+"**Print Settings › Advanced › Slicing** (Expert mode). Minus the wall "
+"error, from 0.05 mm up. Check the flow first."
+msgstr ""
+"**Impostazioni stampa › Avanzate › Slicing** (modalità Esperto). È l'errore "
+"delle pareti con il segno cambiato, da 0,05 mm in su. Prima controlla il "
+"flusso."
+
+#. interface: dims_r_axis
+msgctxt "ui/dims_r_axis"
+msgid "X against Y"
+msgstr "X rispetto a Y"
+
+#. interface: dims_w_axis
+msgctxt "ui/dims_w_axis"
+msgid ""
+"For the printer, not for PrusaSlicer: belt tension first, then the steps of "
+"each axis. Shown from 0.10 %."
+msgstr ""
+"Riguarda la stampante, non PrusaSlicer: prima la tensione delle cinghie, "
+"poi i passi di ciascun asse. Compare da 0,10 %."
+
+#. interface: dims_r_skew
+msgctxt "ui/dims_r_skew"
+msgid "Skew"
+msgstr "Fuori squadra"
+
+#. interface: dims_w_skew
+msgctxt "ui/dims_w_skew"
+msgid ""
+"For the printer: square the frame, or use the skew correction of the "
+"firmware. Shown from 0.10 mm per 100 mm."
+msgstr ""
+"Riguarda la stampante: metti in squadra il telaio, oppure usa la correzione "
+"del fuori squadra del firmware. Compare da 0,10 mm ogni 100 mm."
+
+#. interface: dims_v_mm
+msgctxt "ui/dims_v_mm"
+msgid "%s mm"
+msgstr "%s mm"
+
+#. interface: dims_v_pct
+msgctxt "ui/dims_v_pct"
+msgid "%s %"
+msgstr "%s %"
+
+#. interface: dims_v_keep
+msgctxt "ui/dims_v_keep"
+msgid "keep %s %: the change would be below 0.03 %"
+msgstr "tieni %s %: cambierebbe di meno di 0,03 %"
+
+#. interface: dims_v_xy_none
+msgctxt "ui/dims_v_xy_none"
+msgid "none: the wall error is below 0.05 mm"
+msgstr "nessuna: l'errore delle pareti è sotto 0,05 mm"
+
+#. interface: dims_v_axis_long
+msgctxt "ui/dims_v_axis_long"
+msgid "X prints %s % longer than Y"
+msgstr "X stampa il %s % più lungo di Y"
+
+#. interface: dims_v_axis_short
+msgctxt "ui/dims_v_axis_short"
+msgid "X prints %s % shorter than Y"
+msgstr "X stampa il %s % più corto di Y"
+
+#. interface: dims_v_axis_none
+msgctxt "ui/dims_v_axis_none"
+msgid "within the noise of a caliper"
+msgstr "entro il rumore di un calibro"
+
+#. interface: dims_v_skew
+msgctxt "ui/dims_v_skew"
+msgid "%s mm per 100 mm"
+msgstr "%s mm ogni 100 mm"
+
+#. interface: dims_v_skew_none
+msgctxt "ui/dims_v_skew_none"
+msgid "within the noise of a caliper"
+msgstr "entro il rumore di un calibro"
+
+#. interface: dims_klipper
+msgctxt "ui/dims_klipper"
+msgid "Klipper, with `[skew_correction]` in printer.cfg:"
+msgstr "Klipper, con `[skew_correction]` nel printer.cfg:"
+
+#. interface: dims_n_missing
+msgctxt "ui/dims_n_missing"
+msgid "Type all six readings to see the result."
+msgstr "Scrivi tutte e sei le letture per vedere il risultato."
+
+#. interface: dims_n_bad
+msgctxt "ui/dims_n_bad"
+msgid "Side %s: one reading is not a number."
+msgstr "Lato %s: una lettura non è un numero."
+
+#. interface: dims_n_swapped
+msgctxt "ui/dims_n_swapped"
+msgid ""
+"Side %s: outside and inside look swapped. The outside reading is near 104, "
+"the inside one near 96."
+msgstr ""
+"Lato %s: esterno e interno sembrano scambiati. La lettura esterna è vicina "
+"a 104, quella interna a 96."
+
+#. interface: dims_n_range_out
+msgctxt "ui/dims_n_range_out"
+msgid "Side %s: the outside reading should be near 104 mm. Measure it again."
+msgstr ""
+"Lato %s: la lettura esterna dovrebbe essere vicina a 104 mm. Rifai la "
+"misura."
+
+#. interface: dims_n_range_in
+msgctxt "ui/dims_n_range_in"
+msgid "Side %s: the inside reading should be near 96 mm. Measure it again."
+msgstr ""
+"Lato %s: la lettura interna dovrebbe essere vicina a 96 mm. Rifai la misura."
+
+#. interface: dims_n_current
+msgctxt "ui/dims_n_current"
+msgid "The value in the profile must be a number between −10 and 10 %."
+msgstr "Il valore del profilo deve essere un numero tra −10 e 10 %."
+
+#. interface: dims_n_current0
+msgctxt "ui/dims_n_current0"
+msgid "No profile value typed: the card takes it as 0."
+msgstr "Non hai scritto il valore del profilo: la scheda lo considera 0."
+
+#. interface: dims_n_negative
+msgctxt "ui/dims_n_negative"
+msgid ""
+"The new value is negative: the part came out larger than the model. Plastic "
+"does not grow, so the printer moves too far. Check the belts and the steps "
+"per mm before you type it."
+msgstr ""
+"Il nuovo valore è negativo: il pezzo è venuto più grande del modello. La "
+"plastica non cresce, quindi è la stampante che si sposta troppo. Controlla "
+"le cinghie e i passi per mm prima di scriverlo."
+
+#. interface: dims_n_xyfit
+msgctxt "ui/dims_n_xyfit"
+msgid ""
+"XY Size Compensation moves every gap of the ladder and of the thread file "
+"by twice its value. Print them again with it before you read the fits."
+msgstr ""
+"La Compensazione dimensione XY sposta ogni gioco della scala e del file dei "
+"filetti del doppio del suo valore. Ristampali con il nuovo valore prima di "
+"leggere gli accoppiamenti."
+
+#. interface: dims_n_order
+msgctxt "ui/dims_n_order"
+msgid "%s: press has a larger number than free. Try the two again."
+msgstr ""
+"%s: la pressione ha un numero più grande del libero. Riprova tutti e due."
+
+#. interface: dims_n_same
+msgctxt "ui/dims_n_same"
+msgid ""
+"%s: the first place the key enters is already free. A press fit lies "
+"between this label and the one before it."
+msgstr ""
+"%s: il primo posto in cui la chiave entra è già libero. L'accoppiamento a "
+"pressione sta tra questa etichetta e quella prima."
+
+#. interface: dims_n_screw
+msgctxt "ui/dims_n_screw"
+msgid ""
+"The hole where the screw bites must be smaller than the hole it slides "
+"through. Try the two again."
+msgstr ""
+"Il foro in cui la vite fa presa deve essere più piccolo di quello in cui "
+"passa. Riprova tutti e due."
+
+#. interface: dims_f_title
+msgctxt "ui/dims_f_title"
+msgid "2. Ladder and key, by hand"
+msgstr "2. Scala e chiave, a mano"
+
+#. interface: dims_press
+msgctxt "ui/dims_press"
+msgid "Press: smallest number that goes in with the thumb"
+msgstr ""
+"Pressione: il numero più piccolo in cui entra spingendo con il pollice"
+
+#. interface: dims_free
+msgctxt "ui/dims_free"
+msgid "Free: smallest number that drops out when you turn the ladder over"
+msgstr "Libero: il numero più piccolo da cui cade quando capovolgi la scala"
+
+#. interface: dims_round
+msgctxt "ui/dims_round"
+msgid "Round holes, with the peg"
+msgstr "Fori tondi, con il perno"
+
+#. interface: dims_flat
+msgctxt "ui/dims_flat"
+msgid "Dovetails, with the socket"
+msgstr "Code di rondine, con la sede"
+
+#. interface: dims_metal
+msgctxt "ui/dims_metal"
+msgid "Round holes, with a 6 mm metal part (magnet, drill shank)"
+msgstr ""
+"Fori tondi, con un pezzo di metallo da 6 mm (magnete, gambo di una punta)"
+
+#. interface: dims_none
+msgctxt "ui/dims_none"
+msgid "none"
+msgstr "nessuno"
+
+#. interface: dims_th_title
+msgctxt "ui/dims_th_title"
+msgid "3. Thread file"
+msgstr "3. File dei filetti"
+
+#. interface: dims_file
+msgctxt "ui/dims_file"
+msgid "File you printed:"
+msgstr "File che hai stampato:"
+
+#. interface: dims_thread
+msgctxt "ui/dims_thread"
+msgid ""
+"Hexagonal nuts (%s): smallest number the printed bolt turns into, down to "
+"its head"
+msgstr ""
+"Dadi esagonali (%s): il numero più piccolo in cui il bullone stampato si "
+"avvita fino alla testa"
+
+#. interface: dims_bite
+msgctxt "ui/dims_bite"
+msgid "Round holes (%s): largest diameter where the metal screw still bites"
+msgstr ""
+"Fori tondi (%s): il diametro più grande in cui la vite di metallo fa ancora "
+"presa"
+
+#. interface: dims_pass
+msgctxt "ui/dims_pass"
+msgid ""
+"Round holes (%s): smallest diameter where the metal screw slides in without "
+"turning"
+msgstr ""
+"Fori tondi (%s): il diametro più piccolo in cui la vite di metallo entra "
+"senza girarla"
+
+#. interface: dims_c_title
+msgctxt "ui/dims_c_title"
+msgid "4. Gaps to use in your models"
+msgstr "4. I giochi da usare nei tuoi modelli"
+
+#. interface: dims_c_fit
+msgctxt "ui/dims_c_fit"
+msgid "Fit"
+msgstr "Accoppiamento"
+
+#. interface: dims_c_label
+msgctxt "ui/dims_c_label"
+msgid "Label"
+msgstr "Etichetta"
+
+#. interface: dims_c_side
+msgctxt "ui/dims_c_side"
+msgid "Gap per side"
+msgstr "Gioco per lato"
+
+#. interface: dims_c_dia
+msgctxt "ui/dims_c_dia"
+msgid "On the diameter or the width"
+msgstr "Sul diametro o sulla larghezza"
+
+#. interface: dims_c_round_press
+msgctxt "ui/dims_c_round_press"
+msgid "Round, press fit"
+msgstr "Tondo, a pressione"
+
+#. interface: dims_c_round_slide
+msgctxt "ui/dims_c_round_slide"
+msgid "Round, sliding fit"
+msgstr "Tondo, scorrevole"
+
+#. interface: dims_c_round_free
+msgctxt "ui/dims_c_round_free"
+msgid "Round, free fit"
+msgstr "Tondo, libero"
+
+#. interface: dims_c_flat_press
+msgctxt "ui/dims_c_flat_press"
+msgid "Flat faces and dovetails, press fit"
+msgstr "Facce piane e code di rondine, a pressione"
+
+#. interface: dims_c_flat_slide
+msgctxt "ui/dims_c_flat_slide"
+msgid "Flat faces and dovetails, sliding fit"
+msgstr "Facce piane e code di rondine, scorrevole"
+
+#. interface: dims_c_flat_free
+msgctxt "ui/dims_c_flat_free"
+msgid "Flat faces and dovetails, free fit"
+msgstr "Facce piane e code di rondine, libero"
+
+#. interface: dims_c_metal
+msgctxt "ui/dims_c_metal"
+msgid "6 mm metal part in a printed hole"
+msgstr "Pezzo di metallo da 6 mm in un foro stampato"
+
+#. interface: dims_c_thread
+msgctxt "ui/dims_c_thread"
+msgid "Printed %s nut on a printed bolt"
+msgstr "Dado %s stampato su bullone stampato"
+
+#. interface: dims_c_bite
+msgctxt "ui/dims_c_bite"
+msgid "%s screw into plastic"
+msgstr "Vite %s che si avvita nella plastica"
+
+#. interface: dims_c_pass
+msgctxt "ui/dims_c_pass"
+msgid "%s screw passing through"
+msgstr "Vite %s che passa"
+
+#. interface: dims_cv_hole
+msgctxt "ui/dims_cv_hole"
+msgid "hole = pin + %s mm"
+msgstr "foro = perno + %s mm"
+
+#. interface: dims_cv_slot
+msgctxt "ui/dims_cv_slot"
+msgid "slot = tab + %s mm"
+msgstr "sede = pezzo + %s mm"
+
+#. interface: dims_cv_metal
+msgctxt "ui/dims_cv_metal"
+msgid "hole of %s mm"
+msgstr "foro da %s mm"
+
+#. interface: dims_cv_thread
+msgctxt "ui/dims_cv_thread"
+msgid "move every face of the nut's thread by the gap"
+msgstr "sposta del gioco ogni faccia del filetto del dado"
+
+#. interface: dims_cv_dia
+msgctxt "ui/dims_cv_dia"
+msgid "hole of %s mm"
+msgstr "foro da %s mm"
+
+#. interface: dims_cv_between
+msgctxt "ui/dims_cv_between"
+msgid ""
+"no label between press and free: for a part that must move, use the free fit"
+msgstr ""
+"nessuna etichetta tra pressione e libero: per un pezzo che deve muoversi "
+"usa il libero"
+
+#. interface: dims_cv_none
+msgctxt "ui/dims_cv_none"
+msgid "not on this file"
+msgstr "non c'è in questo file"
+
+#. interface: dims_footer
+msgctxt "ui/dims_footer"
+msgid ""
+"Readings in mm, with a point or a comma. Gap labels are hundredths of a "
+"millimetre per side: 15 is 0.15 mm. Nothing is sent anywhere: the "
+"calculation runs in your browser."
+msgstr ""
+"Letture in mm, con il punto o con la virgola. Le etichette dei giochi sono "
+"centesimi di millimetro per lato: 15 vuol dire 0,15 mm. Non viene inviato "
+"nulla: il calcolo avviene nel tuo browser."
+
 #. interface: more
 msgctxt "ui/more"
 msgid "More"
@@ -1227,15 +1682,10 @@ msgctxt "site/contents"
 msgid "filament · optional, after flow"
 msgstr "filamento · facoltativo, dopo il flusso"
 
-#. contents: planned
-msgctxt "site/contents"
-msgid "Dimensions, shrinkage and fit"
-msgstr "Dimensioni, ritiro e accoppiamenti"
-
 #. contents: note
 msgctxt "site/contents"
-msgid "printer + filament"
-msgstr "stampante + filamento"
+msgid "filament + printer · after flow"
+msgstr "filamento + stampante · dopo il flusso"
 
 #. contents group heading
 msgctxt "site/contents"
@@ -1689,6 +2139,1680 @@ msgid ""
 msgstr ""
 "Scrivi le stesse informazioni su un pezzo di nastro e attaccalo al test "
 "stampato, così più avanti distingui le tue stampe."
+
+#. page title
+msgctxt "dimensions-fit-scorecard"
+msgid "Dimensions and fit card"
+msgstr "Scheda di dimensioni e accoppiamenti"
+
+#. page description
+msgctxt "dimensions-fit-scorecard"
+msgid ""
+"Type the six caliper readings of the triangle and the places you found by "
+"hand: the card gives the shrinkage value, the wall correction and the gaps "
+"to use in your models."
+msgstr ""
+"Scrivi le sei letture del triangolo fatte con il calibro e i posti che hai "
+"trovato a mano: la scheda ti dà il valore del restringimento, la correzione "
+"delle pareti e i giochi da usare nei tuoi modelli."
+
+#. page intro
+msgctxt "dimensions-fit-scorecard"
+msgid ""
+"Type the six readings of the triangle and choose the places you found on "
+"the ladder, as the [dimensions and fit "
+"guide](page:dimensions-fit#read-triangle) explains. The card gives the "
+"values for PrusaSlicer and a table of gaps for your models. Each part works "
+"by itself: fill in only what you printed.\n"
+"\n"
+"Also write down the **printer**, the filament **brand, type and colour**, "
+"the **nozzle**, the **layer height** and the **date**. The gaps are valid "
+"for that combination.\n"
+msgstr ""
+"Scrivi le sei letture del triangolo e scegli i posti che hai trovato sulla "
+"scala, come spiega la [guida a dimensioni e "
+"accoppiamenti](page:dimensions-fit#read-triangle). La scheda ti dà i valori "
+"per PrusaSlicer e una tabella di giochi per i tuoi modelli. Ogni parte "
+"funziona da sola: compila solo quello che hai stampato.\n"
+"\n"
+"Annota anche la **stampante**, **marca, tipo e colore** del filamento, "
+"l'**ugello**, l'**altezza layer** e la **data**. I giochi valgono per "
+"quella combinazione.\n"
+
+#. page breadcrumb
+msgctxt "dimensions-fit-scorecard"
+msgid "Printable card"
+msgstr "Scheda stampabile"
+
+#. callout
+msgctxt "dimensions-fit-scorecard"
+msgid ""
+"The card follows the dimensions and fit test v0.1.1. On A4 it prints on two "
+"pages: the rules and the triangle on the first, the ladder, the thread file "
+"and the gaps on the second."
+msgstr ""
+"La scheda segue il test di dimensioni e accoppiamenti v0.1.1. Su A4 si "
+"stampa su due pagine: le regole e il triangolo sulla prima, la scala, il "
+"file dei filetti e i giochi sulla seconda."
+
+#. page title
+msgctxt "dimensions-fit"
+msgid "Dimensions, shrinkage and fit"
+msgstr "Dimensioni, ritiro e accoppiamenti"
+
+#. page description
+msgctxt "dimensions-fit"
+msgid ""
+"Make printed parts come out the right size, and find the gap that makes two "
+"parts fit: a triangle to measure with a caliper, a ladder of gaps to try by "
+"hand, and a thread file."
+msgstr ""
+"Fai uscire i pezzi stampati della misura giusta e trova il gioco che fa "
+"combaciare due pezzi: un triangolo da misurare con il calibro, una scala di "
+"giochi da provare a mano e un file per i filetti."
+
+#. page intro
+msgctxt "dimensions-fit"
+msgid ""
+"Three small parts in one file. A flat **triangle** that you measure with a "
+"caliper: it tells you how much the filament shrinks and whether your walls "
+"print too far out. A **ladder** of seven holes and seven dovetails, each a "
+"little looser than the one before, with a **key** that you try in them by "
+"hand: it tells you which gap to draw between two parts so that they press "
+"together, slide or come apart freely. A second file, optional, does the "
+"same for printed threads and for the holes of metal screws.\n"
+"\n"
+"The base file takes about 10 g of filament{{TBD: and NN minutes, measured "
+"on the author's printer; the generator's estimate, not sliced, is 36 min}}, "
+"with **no changes to your profiles**.\n"
+msgstr ""
+"Tre piccoli pezzi in un solo file. Un **triangolo** piatto che misuri con "
+"il calibro: ti dice di quanto si ritira il filamento e se le pareti vengono "
+"troppo in fuori. Una **scala** con sette fori e sette code di rondine, "
+"ognuno un po' più largo del precedente, e una **chiave** che ci provi a "
+"mano: ti dice quale gioco disegnare tra due pezzi perché entrino a "
+"pressione, scorrano o si separino da soli. Un secondo file, facoltativo, fa "
+"lo stesso per i filetti stampati e per i fori delle viti di metallo.\n"
+"\n"
+"Il file base richiede circa 10 g di filamento{{TBD: and NN minutes, "
+"measured on the author's printer; the generator's estimate, not sliced, is "
+"36 min}}, **senza modificare i tuoi profili**.\n"
+
+#. More: intro
+msgctxt "dimensions-fit"
+msgid ""
+"Each side of the triangle is measured twice: once across the outside of its "
+"two corners and once between the insides of their windows. Both readings "
+"touch the same 4 mm walls, one from each side. If the walls print too far "
+"out, the outside reading grows and the inside one shrinks by the same "
+"amount, so their mean stays where it was. The mean gives the size of the "
+"part and the difference gives the error of the walls.\n"
+"\n"
+"The three sides point in three directions, 60° apart. Compared with each "
+"other they show whether X and Y print at the same scale and whether they "
+"are square to each other.\n"
+msgstr ""
+"Ogni lato del triangolo si misura due volte: una all'esterno dei suoi due "
+"angoli e una tra le pareti interne delle loro finestre. Le due letture "
+"toccano le stesse pareti da 4 mm, una da una parte e una dall'altra. Se le "
+"pareti vengono troppo in fuori, la lettura esterna cresce e quella interna "
+"cala della stessa quantità, quindi la loro media resta dov'era. La media dà "
+"la misura del pezzo e la differenza dà l'errore delle pareti.\n"
+"\n"
+"I tre lati puntano in tre direzioni, a 60° l'una dall'altra. Confrontandoli "
+"si vede se X e Y stampano alla stessa scala e se sono in squadra tra loro.\n"
+
+#. callout
+msgctxt "dimensions-fit"
+msgid ""
+"Open the file with **File › Open project**, never with **Import** and never "
+"from a ZIP. The project carries the holes, the labels and a few settings "
+"that the parts need."
+msgstr ""
+"Apri il file con **File › Apri progetto**, mai con **Importa** e mai da uno "
+"ZIP. Il progetto contiene i fori, le etichette e alcune impostazioni di cui "
+"i pezzi hanno bisogno."
+
+#. box title
+msgctxt "dimensions-fit"
+msgid "What you need"
+msgstr "Cosa ti serve"
+
+#. box column title
+msgctxt "dimensions-fit"
+msgid "To print"
+msgstr "Per stampare"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid ""
+"The [base file](page:dimensions-fit#which-file), and a thread file only if "
+"you design threads or screw holes"
+msgstr ""
+"Il [file base](page:dimensions-fit#which-file), e un file dei filetti solo "
+"se disegni filetti o fori per viti"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid ""
+"PrusaSlicer 2.9 (2.7 is the minimum that opens the project; shrinkage "
+"compensation needs 2.8)"
+msgstr ""
+"PrusaSlicer 2.9 (la 2.7 è la minima che apre il progetto; la compensazione "
+"del restringimento c'è dalla 2.8)"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "Your own printer, print and filament profiles, already working"
+msgstr ""
+"La tua stampante e i tuoi profili di stampa e filamento, già funzionanti"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid ""
+"The [temperature](page:temperature-tower), the [pressure "
+"advance](page:pressure-advance) and the [flow](page:flow) already set"
+msgstr ""
+"La [temperatura](page:temperature-tower), il [pressure "
+"advance](page:pressure-advance) e il [flusso](page:flow) già impostati"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "The filament to test: about 10 g for the base file"
+msgstr "Il filamento da provare: circa 10 g per il file base"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "A bed of at least **150 × 130 mm**"
+msgstr "Un piatto di almeno **150 × 130 mm**"
+
+#. box column title
+msgctxt "dimensions-fit"
+msgid "To read it"
+msgstr "Per leggerlo"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "A caliper that shows hundredths of a millimetre, for the triangle"
+msgstr "Un calibro che mostra i centesimi di millimetro, per il triangolo"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "Your hands, for the ladder and the key"
+msgstr "Le mani, per la scala e la chiave"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "Optional: a 6 mm magnet or a 6 mm drill bit"
+msgstr "Facoltativo: un magnete da 6 mm o una punta da trapano da 6 mm"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid ""
+"For the thread file: a metal M3 screw (M4 for the M12 file) and its "
+"screwdriver"
+msgstr ""
+"Per il file dei filetti: una vite M3 di metallo (M4 per il file M12) e il "
+"suo cacciavite"
+
+#. box item
+msgctxt "dimensions-fit"
+msgid "The [scorecard](page:dimensions-fit-scorecard), on screen or printed"
+msgstr "La [scheda](page:dimensions-fit-scorecard), a schermo o stampata"
+
+#. part heading (groups steps)
+msgctxt "dimensions-fit"
+msgid "Before printing"
+msgstr "Prima di stampare"
+
+#. step title
+msgctxt "dimensions-fit/what-for"
+msgid "What it is for, and when to run it"
+msgstr "A cosa serve e quando farlo"
+
+#. point
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"**The triangle** tells you whether your parts come out the right size. It "
+"gives two numbers, and each has its setting in PrusaSlicer: the "
+"**shrinkage** of the filament and the **wall error**."
+msgstr ""
+"**Il triangolo** ti dice se i tuoi pezzi escono della misura giusta. Dà due "
+"numeri, e ognuno ha la sua impostazione in PrusaSlicer: il **ritiro** del "
+"filamento e l'**errore delle pareti**."
+
+#. point
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"**The ladder** tells you how much gap to leave between two parts in your "
+"own models: one number for a press fit, one for a sliding fit, one for a "
+"free fit."
+msgstr ""
+"**La scala** ti dice quanto gioco lasciare tra due pezzi nei tuoi modelli: "
+"un numero per l'accoppiamento a pressione, uno per quello scorrevole, uno "
+"per quello libero."
+
+#. point
+msgctxt "dimensions-fit/what-for"
+msgid "Run it **after flow**, once for each filament type and brand."
+msgstr ""
+"Fallo **dopo il flusso**, una volta per ogni tipo e marca di filamento."
+
+#. photo alt
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"The base file printed: a flat triangle with a hexagon at each corner, a "
+"small key and a bar with seven holes, seven dovetails and the labels 00 to "
+"40"
+msgstr ""
+"Il file base stampato: un triangolo piatto con un esagono a ogni angolo, "
+"una piccola chiave e una barra con sette fori, sette code di rondine e le "
+"etichette da 00 a 40"
+
+#. photo caption
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"The three parts of the base file: the triangle, the key and the "
+"ladder.{{TBD: material and printer of the first real print}}"
+msgstr ""
+"I tre pezzi del file base: il triangolo, la chiave e la scala.{{TBD: "
+"material and printer of the first real print}}"
+
+#. More: point
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"**Shrinkage:** plastic gets smaller as it cools. A part drawn 100 mm long "
+"comes out a few tenths of a millimetre short, and the longer the part, the "
+"more it loses. PrusaSlicer can print the part slightly larger to make up "
+"for it."
+msgstr ""
+"**Ritiro:** la plastica si restringe mentre si raffredda. Un pezzo "
+"disegnato lungo 100 mm esce più corto di qualche decimo di millimetro, e "
+"più il pezzo è lungo, più ne perde. PrusaSlicer può stampare il pezzo un "
+"po' più grande per compensare."
+
+#. More: point
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"**Wall error:** every wall sits a little further out, or further in, than "
+"the model says. The error is the same on a small part and on a large one. "
+"It makes pegs fat and holes tight, or the reverse."
+msgstr ""
+"**Errore delle pareti:** ogni parete sta un po' più in fuori, o più in "
+"dentro, di quanto dice il modello. L'errore è lo stesso su un pezzo piccolo "
+"e su uno grande. Rende i perni grossi e i fori stretti, o il contrario."
+
+#. More: point
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"It comes **after flow** because too much plastic also pushes every wall "
+"outwards. That is a flow error, and the [flow test](page:flow) is where you "
+"correct it."
+msgstr ""
+"Viene **dopo il flusso** perché anche troppa plastica spinge in fuori tutte "
+"le pareti. Quello è un errore di flusso, e si corregge con il [test del "
+"flusso](page:flow)."
+
+#. More: point (beginner)
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"No caliper? Print the base file anyway and use only the ladder and the key. "
+"They need no tools."
+msgstr ""
+"Non hai un calibro? Stampa lo stesso il file base e usa solo la scala e la "
+"chiave. Non servono attrezzi."
+
+#. More: point
+msgctxt "dimensions-fit/what-for"
+msgid ""
+"The test does not measure height (Z). It does not cover holes with a "
+"horizontal axis, parts printed in place, or snap hooks: a hook depends on "
+"how far the plastic bends, not on a gap."
+msgstr ""
+"Il test non misura l'altezza (Z). Non riguarda i fori con l'asse "
+"orizzontale, i pezzi stampati già montati e gli agganci a scatto: un "
+"aggancio dipende da quanto si piega la plastica, non da un gioco."
+
+#. step title
+msgctxt "dimensions-fit/which-file"
+msgid "Which file"
+msgstr "Quale file"
+
+#. point
+msgctxt "dimensions-fit/which-file"
+msgid "Print the **base file** first."
+msgstr "Stampa prima il **file base**."
+
+#. point
+msgctxt "dimensions-fit/which-file"
+msgid ""
+"Print a **thread file** only if you design printed threads, or holes for "
+"metal screws: M8 with a 0.4 mm nozzle, M12 with a 0.6 mm nozzle."
+msgstr ""
+"Stampa un **file dei filetti** solo se disegni filetti stampati o fori per "
+"viti di metallo: M8 con l'ugello da 0,4 mm, M12 con l'ugello da 0,6 mm."
+
+#. table header
+msgctxt "dimensions-fit/which-file"
+msgid "File"
+msgstr "File"
+
+#. table header
+msgctxt "dimensions-fit/which-file"
+msgid "What is in it"
+msgstr "Cosa contiene"
+
+#. table header
+msgctxt "dimensions-fit/which-file"
+msgid "Nozzle"
+msgstr "Ugello"
+
+#. table header
+msgctxt "dimensions-fit/which-file"
+msgid "Filament"
+msgstr "Filamento"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "`dimensions-fit_base.3mf`"
+msgstr "`dimensions-fit_base.3mf`"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "The triangle, the ladder and the key"
+msgstr "Il triangolo, la scala e la chiave"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "any"
+msgstr "qualsiasi"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "about 10 g"
+msgstr "circa 10 g"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "`dimensions-fit_thread-M8.3mf`"
+msgstr "`dimensions-fit_thread-M8.3mf`"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "Five M8 nuts, one M8 bolt, six holes for an M3 screw"
+msgstr "Cinque dadi M8, un bullone M8, sei fori per una vite M3"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "0.4 mm"
+msgstr "0,4 mm"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "about 6 g"
+msgstr "circa 6 g"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "`dimensions-fit_thread-M12.3mf`"
+msgstr "`dimensions-fit_thread-M12.3mf`"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "Five M12 nuts, one M12 bolt, six holes for an M4 screw"
+msgstr "Cinque dadi M12, un bullone M12, sei fori per una vite M4"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "0.6 mm"
+msgstr "0,6 mm"
+
+#. table cell
+msgctxt "dimensions-fit/which-file"
+msgid "about 15 g"
+msgstr "circa 15 g"
+
+#. More: point
+msgctxt "dimensions-fit/which-file"
+msgid ""
+"The base file is 104 × 125 mm on the bed and 6.6 mm tall. The M8 file is "
+"108 × 36 mm and 13 mm tall, the M12 file 141 × 43 mm and 18 mm tall."
+msgstr ""
+"Il file base occupa 104 × 125 mm sul piatto ed è alto 6,6 mm. Il file M8 "
+"occupa 108 × 36 mm ed è alto 13 mm, il file M12 141 × 43 mm ed è alto 18 mm."
+
+#. More: point
+msgctxt "dimensions-fit/which-file"
+msgid ""
+"In the base file the triangle, the ladder and the key are three separate "
+"objects. To print only the ladder and the key, delete the triangle from the "
+"plate."
+msgstr ""
+"Nel file base il triangolo, la scala e la chiave sono tre oggetti separati. "
+"Per stampare solo la scala e la chiave, cancella il triangolo dal piatto."
+
+#. More: point
+msgctxt "dimensions-fit/which-file"
+msgid ""
+"A thread needs enough layers in each turn and enough lines across its "
+"depth. M12 with a 0.6 mm nozzle has about as many as M8 with a 0.4 mm "
+"nozzle. M8 printed with 0.6 mm would be too coarse to tell you anything, so "
+"there is one file per nozzle. There is no thread file for other nozzle "
+"sizes."
+msgstr ""
+"A un filetto servono abbastanza layer in ogni giro e abbastanza linee nella "
+"sua profondità. L'M12 con l'ugello da 0,6 mm ne ha più o meno quanti l'M8 "
+"con l'ugello da 0,4 mm. Un M8 stampato a 0,6 mm sarebbe troppo grossolano "
+"per dirti qualcosa, quindi c'è un file per ugello. Per le altre misure di "
+"ugello non c'è un file dei filetti."
+
+#. More: point
+msgctxt "dimensions-fit/which-file"
+msgid ""
+"The grams are our estimate for PETG. PrusaSlicer shows the figures for your "
+"profiles after slicing."
+msgstr ""
+"I grammi sono una nostra stima per il PETG. PrusaSlicer mostra i valori per "
+"i tuoi profili dopo lo slicing."
+
+#. More: point (expert)
+msgctxt "dimensions-fit/which-file"
+msgid ""
+"On an IDEX or multi-tool printer, assign every object to the tool you "
+"calibrate (right-click › Change extruder). PrusaSlicer ignores shrinkage "
+"compensation when the filaments used in one print have different values."
+msgstr ""
+"Su una stampante IDEX o multi-testa, assegna tutti gli oggetti alla testa "
+"che stai calibrando (clic destro › Cambia estrusore). PrusaSlicer ignora la "
+"compensazione del restringimento se i filamenti usati nella stessa stampa "
+"hanno valori diversi."
+
+#. step title
+msgctxt "dimensions-fit/before-print"
+msgid "Before you start"
+msgstr "Prima di cominciare"
+
+#. point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"**Write down the Shrinkage compensation XY** of your filament profile: "
+"**Filament Settings › Advanced › Shrinkage compensation**. The scorecard "
+"asks for it. Leave the value as it is for this print."
+msgstr ""
+"**Annota la Compensazione del restringimento XY** del tuo profilo "
+"filamento: **Impostazioni filamento › Avanzate › Compensazione del "
+"restringimento**. La scheda te la chiede. Per questa stampa lascia il "
+"valore com'è."
+
+#. point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"Change nothing else. Print with the profiles you use for your real parts, "
+"so that the ladder prints the way they do."
+msgstr ""
+"Non cambiare nient'altro. Stampa con i profili che usi per i tuoi pezzi "
+"veri, così la scala viene come vengono loro."
+
+#. More: point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"What the file sets by itself. On the triangle only: **XY Size "
+"Compensation** at 0, five perimeters and the seam aligned. On the thread "
+"files: a layer height of half the nozzle, 0.2 mm for M8 and 0.3 mm for M12. "
+"On every part: no supports, no raft, no fuzzy skin, no ironing."
+msgstr ""
+"Cosa imposta il file da solo. Solo sul triangolo: **Compensazione "
+"dimensione XY** a 0, cinque perimetri e la giunzione allineata. Sui file "
+"dei filetti: altezza layer pari a metà ugello, 0,2 mm per l'M8 e 0,3 mm per "
+"l'M12. Su tutti i pezzi: niente supporti, niente raft, niente superficie "
+"crespa, niente stiratura."
+
+#. More: point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"The ladder and the key take everything else from your profiles, including "
+"your XY size compensation if you have one."
+msgstr ""
+"La scala e la chiave prendono tutto il resto dai tuoi profili, compresa la "
+"tua compensazione dimensione XY, se ne hai una."
+
+#. More: point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"XY size compensation is 0 on the triangle so that the wall error you read "
+"is the whole error. The value the card gives is then the one to type, not "
+"one to add to what you had."
+msgstr ""
+"Sul triangolo la compensazione dimensione XY è 0, così l'errore delle "
+"pareti che leggi è l'errore intero. Il valore che ti dà la scheda è quindi "
+"quello da scrivere, non uno da sommare a quello che avevi."
+
+#. More: point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"The bottom edges of every part are cut at 45° for 0.4 mm. A first layer "
+"squashed wider than the rest touches neither the caliper nor the key."
+msgstr ""
+"I bordi inferiori di tutti i pezzi sono tagliati a 45° per 0,4 mm. Un primo "
+"layer schiacciato, più largo del resto, non tocca né il calibro né la "
+"chiave."
+
+#. More: point
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"Shrinkage compensation exists since PrusaSlicer 2.8. Older versions open "
+"the files but have no such setting."
+msgstr ""
+"La compensazione del restringimento esiste da PrusaSlicer 2.8. Le versioni "
+"precedenti aprono i file ma non hanno questa impostazione."
+
+#. More: point (expert)
+msgctxt "dimensions-fit/before-print"
+msgid ""
+"**Klipper with skew correction:** turn it off for this print with `SET_SKEW "
+"CLEAR=1`, or the triangle will only show the skew that is left."
+msgstr ""
+"**Klipper con la correzione del fuori squadra:** spegnila per questa stampa "
+"con `SET_SKEW CLEAR=1`, altrimenti il triangolo mostra solo il fuori "
+"squadra che resta."
+
+#. part heading (groups steps)
+msgctxt "dimensions-fit"
+msgid "Print and read"
+msgstr "Stampa e lettura"
+
+#. step title
+msgctxt "dimensions-fit/open"
+msgid "Open, slice and print"
+msgstr "Apri, processa e stampa"
+
+#. point
+msgctxt "dimensions-fit/open"
+msgid ""
+"Choose **File › Open project**, then click **Slice now**. In the preview "
+"the key lies inside the triangle and the ladder in front of it."
+msgstr ""
+"Scegli **File › Apri progetto**, poi fai clic su **Processa ora**. "
+"Nell'anteprima la chiave sta dentro il triangolo e la scala davanti."
+
+#. point
+msgctxt "dimensions-fit/open"
+msgid ""
+"Print it. **Let the bed cool down** before you take the parts off, and "
+"measure them at room temperature."
+msgstr ""
+"Stampa. **Lascia raffreddare il piatto** prima di staccare i pezzi, e "
+"misurali a temperatura ambiente."
+
+#. More: point
+msgctxt "dimensions-fit/open"
+msgid ""
+"A warm part is still shrinking, and a flat part taken off a hot bed can "
+"bend."
+msgstr ""
+"Un pezzo caldo si sta ancora ritirando, e un pezzo piatto staccato da un "
+"piatto caldo può piegarsi."
+
+#. More: point
+msgctxt "dimensions-fit/open"
+msgid ""
+"Do not scale, rotate or mirror the parts. The card needs side 1 of the "
+"triangle along X, as the file places it."
+msgstr ""
+"Non scalare, ruotare o specchiare i pezzi. Alla scheda serve che il lato 1 "
+"del triangolo sia lungo X, come lo mette il file."
+
+#. More: point
+msgctxt "dimensions-fit/open"
+msgid ""
+"If a corner of the triangle lifted from the bed while printing, the "
+"readings of the two sides that meet there are wrong. Print it again.{{TBD: "
+"ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+msgstr ""
+"Se durante la stampa un angolo del triangolo si è staccato dal piatto, le "
+"letture dei due lati che si incontrano lì sono sbagliate. Ristampalo.{{TBD: "
+"ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+
+#. More: point
+msgctxt "dimensions-fit/open"
+msgid ""
+"{{TBD: measured print time of the base file and of the thread files on the "
+"author's printer, without the start routine}}PrusaSlicer shows the time for "
+"your profiles after slicing."
+msgstr ""
+"{{TBD: measured print time of the base file and of the thread files on the "
+"author's printer, without the start routine}}PrusaSlicer mostra il tempo "
+"per i tuoi profili dopo lo slicing."
+
+#. step title
+msgctxt "dimensions-fit/read-triangle"
+msgid "Measure the triangle with the caliper"
+msgstr "Misura il triangolo con il calibro"
+
+#. point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"Each side has its number, **1**, **2** or **3**, on a small tab. For each "
+"side take two readings, between the two corners at its ends."
+msgstr ""
+"Ogni lato ha il suo numero, **1**, **2** o **3**, su una linguetta. Per "
+"ogni lato fai due letture, tra i due angoli alle sue estremità."
+
+#. point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"**Outside:** close the long jaws on the outer faces of the two hexagons, "
+"the faces that look away from each other along that side. The model says "
+"**104.00 mm**."
+msgstr ""
+"**Esterno:** chiudi i becchi lunghi sulle facce esterne dei due esagoni, "
+"quelle che guardano in direzioni opposte lungo quel lato. Il modello dice "
+"**104,00 mm**."
+
+#. point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"**Inside:** put the two small jaws, the ones for holes, into the two "
+"hexagonal windows and open them until each touches the far wall of its "
+"window. The model says **96.00 mm**."
+msgstr ""
+"**Interno:** infila i due becchi piccoli, quelli per i fori, nelle due "
+"finestre esagonali e aprili finché ognuno tocca la parete più lontana della "
+"sua finestra. Il modello dice **96,00 mm**."
+
+#. point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"Keep the jaws flat on the part and **close them gently**. If you squeeze, "
+"the triangle gives way and the reading is short."
+msgstr ""
+"Tieni i becchi piatti sul pezzo e **chiudili con delicatezza**. Se stringi, "
+"il triangolo cede e la lettura viene corta."
+
+#. point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"Type the six readings into the scorecard, with the shrinkage value you "
+"wrote down."
+msgstr ""
+"Scrivi le sei letture nella scheda, insieme al valore del restringimento "
+"che hai annotato."
+
+#. photo alt
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"A caliper with its long jaws closed on the outer faces of two corner "
+"hexagons of the triangle, along side 1"
+msgstr ""
+"Un calibro con i becchi lunghi chiusi sulle facce esterne di due esagoni "
+"d'angolo del triangolo, lungo il lato 1"
+
+#. photo caption
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"The outside reading of side 1: the jaws sit flat on the outer faces of the "
+"two hexagons."
+msgstr ""
+"La lettura esterna del lato 1: i becchi appoggiano piatti sulle facce "
+"esterne dei due esagoni."
+
+#. photo alt
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"The same caliper with its small inside jaws in two hexagonal windows of the "
+"triangle, opened against the far wall of each window"
+msgstr ""
+"Lo stesso calibro con i becchi piccoli per interni in due finestre "
+"esagonali del triangolo, aperti contro la parete più lontana di ciascuna"
+
+#. photo caption
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"The inside reading of the same side: the small jaws open against the far "
+"wall of each window."
+msgstr ""
+"La lettura interna dello stesso lato: i becchi piccoli si aprono contro la "
+"parete più lontana di ogni finestra."
+
+#. More: point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"Close the caliper with clean jaws and set it to zero before you start."
+msgstr "Prima di cominciare chiudi il calibro con i becchi puliti e azzeralo."
+
+#. More: point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"The hexagons are turned so that two of their faces are square to each side. "
+"The faces are 11 mm wide and the jaws rest flat on them. If the jaws rock, "
+"you are on a corner of the hexagon: move to the face."
+msgstr ""
+"Gli esagoni sono orientati in modo che due delle loro facce siano "
+"perpendicolari a ogni lato. Le facce sono larghe 11 mm e i becchi ci "
+"appoggiano piatti. Se i becchi dondolano sei su uno spigolo dell'esagono: "
+"spostati sulla faccia."
+
+#. More: point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"Take each reading twice. If the two differ by more than 0.03 mm, take it "
+"again."
+msgstr ""
+"Fai ogni lettura due volte. Se le due differiscono di più di 0,03 mm, "
+"rifalla."
+
+#. More: point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"By calculation, a hard squeeze shortens a reading by 0.05 mm or more. The "
+"thumb wheel of the caliper, turned until the jaws touch, is enough.{{TBD: "
+"check on the first print how much the readings change with the force}}"
+msgstr ""
+"Secondo i calcoli, stringendo forte la lettura si accorcia di 0,05 mm o "
+"più. Basta girare la rotella del calibro finché i becchi toccano.{{TBD: "
+"check on the first print how much the readings change with the force}}"
+
+#. More: point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"For each side the card works out the **size**, (outside + inside) ÷ 2, "
+"which is 100.00 when the part is right. It also works out the **wall "
+"error**, (outside − inside − 8) ÷ 4. In the model the two readings are 8 mm "
+"apart: two walls of 4 mm, so four wall faces, and each face carries the "
+"error once."
+msgstr ""
+"Per ogni lato la scheda calcola la **misura**, (esterno + interno) ÷ 2, che "
+"vale 100,00 quando il pezzo è giusto. Calcola anche l'**errore delle "
+"pareti**, (esterno − interno − 8) ÷ 4. Nel modello le due letture distano 8 "
+"mm: due pareti da 4 mm, quindi quattro facce, e ogni faccia porta l'errore "
+"una volta."
+
+#. More: point
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"Example: outside 103.78 and inside 95.62 give a size of 99.70 and a wall "
+"error of (103.78 − 95.62 − 8) ÷ 4 = +0.04 mm."
+msgstr ""
+"Esempio: esterno 103,78 e interno 95,62 danno una misura di 99,70 e un "
+"errore delle pareti di (103,78 − 95,62 − 8) ÷ 4 = +0,04 mm."
+
+#. More: point (misread)
+msgctxt "dimensions-fit/read-triangle"
+msgid ""
+"**A reading near 96 in the outside column, or near 104 in the inside one:** "
+"the two were swapped. The card tells you which side."
+msgstr ""
+"**Una lettura vicina a 96 nella colonna dell'esterno, o vicina a 104 in "
+"quella dell'interno:** le due sono state scambiate. La scheda ti dice su "
+"quale lato."
+
+#. step title
+msgctxt "dimensions-fit/read-ladder"
+msgid "Try the key in the ladder"
+msgstr "Prova la chiave nella scala"
+
+#. point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"The numbers on the ladder are **gaps per side, in hundredths of a "
+"millimetre**: `05` is 0.05 mm, `15` is 0.15 mm, `40` is 0.40 mm. At `15` "
+"the hole is 6.30 mm wide for a 6.00 mm peg, with 0.15 mm all round."
+msgstr ""
+"I numeri sulla scala sono **giochi per lato, in centesimi di millimetro**: "
+"`05` vuol dire 0,05 mm, `15` vuol dire 0,15 mm, `40` vuol dire 0,40 mm. Al "
+"`15` il foro è largo 6,30 mm per un perno da 6,00 mm, con 0,15 mm tutto "
+"intorno."
+
+#. point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"**Round holes:** push the peg of the key into each hole. Start at `40` and "
+"go down."
+msgstr ""
+"**Fori tondi:** spingi il perno della chiave in ogni foro. Parti dal `40` e "
+"scendi."
+
+#. point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"**Dovetails:** push the socket at the end of the key down over each "
+"dovetail, from above. Start at `40` and go down."
+msgstr ""
+"**Code di rondine:** cala dall'alto la sede in fondo alla chiave su ogni "
+"coda di rondine. Parti dal `40` e scendi."
+
+#. point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"For each of the two write down two numbers. **Press** is the smallest "
+"number where the key still goes in with the force of a thumb. **Free** is "
+"the smallest number where it drops out by itself when you turn the ladder "
+"over."
+msgstr ""
+"Per ognuna delle due prove annota due numeri. **Pressione** è il numero più "
+"piccolo in cui la chiave entra ancora spingendo con il pollice. **Libero** "
+"è il numero più piccolo da cui cade da sola quando capovolgi la scala."
+
+#. point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"The numbers between press and free are **sliding** fits: the part moves by "
+"hand and stays where you leave it."
+msgstr ""
+"I numeri tra pressione e libero sono accoppiamenti **scorrevoli**: il pezzo "
+"si muove a mano e resta dove lo lasci."
+
+#. point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"**Metal parts:** try a 6 mm magnet, or the smooth end of a 6 mm drill bit, "
+"in the same holes. Write down the smallest hole it enters with the force of "
+"a thumb."
+msgstr ""
+"**Pezzi di metallo:** prova negli stessi fori un magnete da 6 mm, o il "
+"gambo liscio di una punta da trapano da 6 mm. Annota il foro più piccolo in "
+"cui entra spingendo con il pollice."
+
+#. photo alt
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"The key held between two fingers with its round peg pushed into one of the "
+"holes of the ladder"
+msgstr ""
+"La chiave tenuta tra due dita, con il perno tondo infilato in uno dei fori "
+"della scala"
+
+#. photo caption
+msgctxt "dimensions-fit/read-ladder"
+msgid "The peg of the key in a hole of the ladder."
+msgstr "Il perno della chiave in un foro della scala."
+
+#. photo alt
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"The key pushed down over one dovetail of the ladder, its socket around the "
+"dovetail"
+msgstr ""
+"La chiave calata su una coda di rondine della scala, con la sede attorno "
+"alla coda"
+
+#. photo caption
+msgctxt "dimensions-fit/read-ladder"
+msgid "The socket of the key over a dovetail: it goes on from above."
+msgstr "La sede della chiave su una coda di rondine: si infila dall'alto."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"The key has one size. The ladder changes: each hole is wider than the one "
+"before, and each dovetail narrower."
+msgstr ""
+"La chiave ha una sola misura. È la scala che cambia: ogni foro è più largo "
+"del precedente, e ogni coda di rondine più stretta."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"Round holes usually print a little tighter than flat faces, so the two rows "
+"often give different numbers. Use the round result for pins, shafts and "
+"magnets. Use the dovetail result for every fit between flat faces: "
+"dovetails, sliding rails, tabs in slots, lids."
+msgstr ""
+"I fori tondi di solito vengono un po' più stretti delle facce piane, quindi "
+"le due file danno spesso numeri diversi. Usa il risultato dei fori tondi "
+"per spine, alberi e magneti. Usa quello delle code di rondine per tutti gli "
+"accoppiamenti tra facce piane: code di rondine, guide scorrevoli, linguette "
+"nelle asole, coperchi."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"A printed peg in a printed hole adds two errors: the peg comes out a little "
+"fat and the hole a little tight. A metal part has its true size, so only "
+"the error of the hole is left, and it enters a smaller number."
+msgstr ""
+"Un perno stampato in un foro stampato somma due errori: il perno viene un "
+"po' grosso e il foro un po' stretto. Un pezzo di metallo ha la sua misura "
+"vera, quindi resta solo l'errore del foro, e il pezzo entra in un numero "
+"più piccolo."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"At `00` the hole and the peg are drawn the same size, with no gap at all."
+msgstr ""
+"Allo `00` il foro e il perno sono disegnati della stessa misura, senza "
+"nessun gioco."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"Turn the peg a quarter of a turn and try again. If it enters one way and "
+"not the other, a seam is in the way. Your own parts will have a seam too, "
+"so keep the tighter result."
+msgstr ""
+"Gira il perno di un quarto di giro e riprova. Se in un verso entra e "
+"nell'altro no, c'è di mezzo una giunzione. Anche i tuoi pezzi avranno una "
+"giunzione, quindi tieni il risultato più stretto."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"The top edges of the holes and of the dovetails are cut back by 0.3 mm to "
+"help the key start. The key has entered only when it goes all the way down."
+msgstr ""
+"I bordi superiori dei fori e delle code di rondine sono smussati di 0,3 mm "
+"per aiutare la chiave a imboccare. La chiave è entrata solo quando scende "
+"fino in fondo."
+
+#. More: point
+msgctxt "dimensions-fit/read-ladder"
+msgid ""
+"A long sliding rail is never as straight as a 4 mm dovetail: for rails of "
+"40 mm and more, start one label looser.{{TBD: confirm the size of this step "
+"with a long printed rail}}"
+msgstr ""
+"Una guida scorrevole lunga non è mai dritta come una coda di rondine da 4 "
+"mm: per guide da 40 mm in su parti da un'etichetta più larga.{{TBD: confirm "
+"the size of this step with a long printed rail}}"
+
+#. step title
+msgctxt "dimensions-fit/read-threads"
+msgid "Thread file: the printed bolt and the metal screw"
+msgstr "File dei filetti: il bullone stampato e la vite di metallo"
+
+#. point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"This part has **two rows of holes with two kinds of number**. The tab on "
+"the right names them: **M8** beside the hexagonal nuts, **M3** beside the "
+"small round holes."
+msgstr ""
+"Questo pezzo ha **due file di fori con due tipi di numero**. La linguetta a "
+"destra dice quali sono: **M8** accanto ai dadi esagonali, **M3** accanto ai "
+"piccoli fori tondi."
+
+#. point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"**The hexagonal nuts are for the printed bolt.** Their labels are gaps per "
+"side in hundredths of a millimetre, as on the ladder: `05` to `30`. Turn "
+"the bolt into each nut with two fingers, from `30` down. Write down the "
+"smallest number where it turns in as far as its head."
+msgstr ""
+"**I dadi esagonali sono per il bullone stampato.** Le loro etichette sono "
+"giochi per lato in centesimi di millimetro, come sulla scala: da `05` a "
+"`30`. Avvita il bullone in ogni dado con due dita, partendo dal `30` e "
+"scendendo. Annota il numero più piccolo in cui si avvita fino alla testa."
+
+#. point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"**The round holes are for a real metal M3 screw, not for the printed "
+"bolt.** Their labels are **diameters in millimetres**, written with a "
+"point: `2.6` to `3.6`. Try the same screw in each hole."
+msgstr ""
+"**I fori tondi sono per una vera vite M3 di metallo, non per il bullone "
+"stampato.** Le loro etichette sono **diametri in millimetri**, scritti con "
+"il punto: da `2.6` a `3.6`. Prova la stessa vite in ogni foro."
+
+#. point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"**To screw into plastic**, use the largest hole where the screw still bites."
+msgstr ""
+"**Per avvitare nella plastica**, usa il foro più grande in cui la vite fa "
+"ancora presa."
+
+#. point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"**To let the screw pass through**, use the smallest hole where it slides in "
+"without turning."
+msgstr ""
+"**Per far passare la vite**, usa il foro più piccolo in cui entra senza "
+"girarla."
+
+#. point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"Write down the number on the label: it is the diameter to draw in your "
+"model."
+msgstr ""
+"Annota il numero sull'etichetta: è il diametro da disegnare nel tuo modello."
+
+#. photo alt
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The printed bolt being turned into one of the hexagonal nuts of the strip "
+"with two fingers"
+msgstr ""
+"Il bullone stampato avvitato con due dita in uno dei dadi esagonali della "
+"striscia"
+
+#. photo caption
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The printed bolt goes into the hexagonal nuts, turned with two fingers."
+msgstr "Il bullone stampato va nei dadi esagonali, avvitato con due dita."
+
+#. photo alt
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"A metal M3 screw being driven with a screwdriver into one of the small "
+"round holes of the strip"
+msgstr ""
+"Una vite M3 di metallo avvitata con un cacciavite in uno dei piccoli fori "
+"tondi della striscia"
+
+#. photo caption
+msgctxt "dimensions-fit/read-threads"
+msgid "A metal M3 screw driven into a round hole: here it bites."
+msgstr "Una vite M3 di metallo avvitata in un foro tondo: qui fa presa."
+
+#. photo alt
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The same metal M3 screw dropped into a larger round hole of the strip, "
+"sitting in it without having been turned"
+msgstr ""
+"La stessa vite M3 di metallo lasciata cadere in un foro tondo più grande "
+"della striscia, dove sta senza essere stata avvitata"
+
+#. photo caption
+msgctxt "dimensions-fit/read-threads"
+msgid "The same screw in the first hole where it slides in without turning."
+msgstr "La stessa vite nel primo foro in cui entra senza girarla."
+
+#. More: point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The M12 file is read the same way. Its nuts go from `10` to `40`, and its "
+"round holes are for an M4 screw, from `3.6` to `4.6`."
+msgstr ""
+"Il file M12 si legge allo stesso modo. I suoi dadi vanno da `10` a `40`, e "
+"i fori tondi sono per una vite M4, da `3.6` a `4.6`."
+
+#. More: point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The faces of a thread are slopes made of very few layers: an M8 thread has "
+"about six layers in each turn at 0.2 mm. It needs more gap than a peg, and "
+"the ladder cannot tell you how much."
+msgstr ""
+"Le facce di un filetto sono piani inclinati fatti di pochissimi layer: un "
+"filetto M8 ha circa sei layer per giro a 0,2 mm. Gli serve più gioco che a "
+"un perno, e la scala non può dirti quanto."
+
+#. More: point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"In every nut, each face of the thread is moved back by the gap on the "
+"label. The bolt has the standard size."
+msgstr ""
+"In ogni dado, ogni faccia del filetto è arretrata del gioco scritto "
+"sull'etichetta. Il bullone ha la misura standard."
+
+#. More: point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The screw **bites** when it cuts its own thread and you feel it hold as you "
+"tighten. Stop when it is snug: a printed hole strips if you go on."
+msgstr ""
+"La vite **fa presa** quando si taglia da sola il filetto e senti che tiene "
+"mentre stringi. Fermati quando è a battuta: se continui, il foro stampato "
+"si spana."
+
+#. More: point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"The result holds for threads printed **upright**, at the layer height of "
+"the file: 0.2 mm for M8 and 0.3 mm for M12. A thread printed lying down is "
+"a different case, and this test does not cover it."
+msgstr ""
+"Il risultato vale per filetti stampati **in piedi**, all'altezza layer del "
+"file: 0,2 mm per l'M8 e 0,3 mm per l'M12. Un filetto stampato coricato è un "
+"altro caso, e questo test non lo riguarda."
+
+#. More: point
+msgctxt "dimensions-fit/read-threads"
+msgid ""
+"A steel M8 bolt in the printed nuts gives you the gap for a printed nut on "
+"a metal bolt."
+msgstr ""
+"Un bullone M8 d'acciaio nei dadi stampati ti dà il gioco per un dado "
+"stampato su un bullone di metallo."
+
+#. part heading (groups steps)
+msgctxt "dimensions-fit"
+msgid "Apply the result"
+msgstr "Applica il risultato"
+
+#. step title
+msgctxt "dimensions-fit/apply"
+msgid "Type the shrinkage and the wall correction"
+msgstr "Scrivi il restringimento e la correzione delle pareti"
+
+#. point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"The card gives the new **Shrinkage compensation XY**. Type it in **Filament "
+"Settings › Advanced › Shrinkage compensation** and save the filament preset."
+msgstr ""
+"La scheda ti dà la nuova **Compensazione del restringimento XY**. Scrivila "
+"in **Impostazioni filamento › Avanzate › Compensazione del restringimento** "
+"e salva il preset del filamento."
+
+#. point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"If the wall error is 0.05 mm or more, the card also gives an **XY Size "
+"Compensation**. First check the [flow](page:flow): too much plastic gives "
+"the same error. If the flow is right, type the value in **Print Settings › "
+"Advanced › Slicing › XY Size Compensation** (Expert mode) and save the "
+"print preset."
+msgstr ""
+"Se l'errore delle pareti è di 0,05 mm o più, la scheda ti dà anche una "
+"**Compensazione dimensione XY**. Prima controlla il [flusso](page:flow): "
+"troppa plastica dà lo stesso errore. Se il flusso è giusto, scrivi il "
+"valore in **Impostazioni stampa › Avanzate › Slicing › Compensazione "
+"dimensione XY** (modalità Esperto) e salva il preset di stampa."
+
+#. point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"**XY size compensation moves every gap of the ladder by twice its value.** "
+"With −0.05 mm the peg gets 0.05 mm thinner all round and the hole 0.05 mm "
+"wider all round, so every gap grows by 0.10 mm per side. The fits you read "
+"before no longer hold: print the ladder and the key again and read them "
+"again. The same goes for the thread file."
+msgstr ""
+"**La compensazione dimensione XY sposta ogni gioco della scala del doppio "
+"del suo valore.** Con −0,05 mm il perno si assottiglia di 0,05 mm tutto "
+"intorno e il foro si allarga di 0,05 mm tutto intorno, quindi ogni gioco "
+"cresce di 0,10 mm per lato. Gli accoppiamenti che avevi letto non valgono "
+"più: ristampa la scala e la chiave e rileggile. Lo stesso vale per il file "
+"dei filetti."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"New shrinkage value = 100 − mean ÷ 100 × (100 − value now), where the mean "
+"is the mean size of the three sides. With 0 in the profile that is 100 − "
+"mean: a mean of 99.70 gives 0.30 %."
+msgstr ""
+"Nuovo valore del restringimento = 100 − media ÷ 100 × (100 − valore "
+"attuale), dove la media è la misura media dei tre lati. Con 0 nel profilo "
+"diventa 100 − media: una media di 99,70 dà 0,30 %."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"The formula takes the value you printed with into account. Example: the "
+"profile had 0.20 % and the mean is 99.90. The new value is 100 − 99.90 ÷ "
+"100 × 99.80 = 0.30 %, not 0.10 %."
+msgstr ""
+"La formula tiene conto del valore con cui hai stampato. Esempio: il profilo "
+"aveva 0,20 % e la media è 99,90. Il nuovo valore è 100 − 99,90 ÷ 100 × "
+"99,80 = 0,30 %, non 0,10 %."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"XY size compensation = minus the wall error. Walls 0.06 mm too far out give "
+"−0.06 mm."
+msgstr ""
+"Compensazione dimensione XY = errore delle pareti con il segno cambiato. "
+"Pareti troppo in fuori di 0,06 mm danno −0,06 mm."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"Below 0.05 mm the card gives no correction: the error is too close to what "
+"a caliper can read, and the correction would move every gap by twice as "
+"much."
+msgstr ""
+"Sotto 0,05 mm la scheda non dà nessuna correzione: l'errore è troppo vicino "
+"a quello che un calibro riesce a leggere, e la correzione sposterebbe ogni "
+"gioco del doppio."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"A change of shrinkage compensation leaves the fits as they are: it scales "
+"the peg and the hole together."
+msgstr ""
+"Cambiare la compensazione del restringimento lascia gli accoppiamenti come "
+"sono: scala insieme il perno e il foro."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"The shrinkage value belongs to this filament on this printer. It corrects "
+"the shrinkage of the plastic and any small scale error of the printer "
+"together."
+msgstr ""
+"Il valore del restringimento appartiene a questo filamento su questa "
+"stampante. Corregge insieme il ritiro della plastica e ogni piccolo errore "
+"di scala della stampante."
+
+#. More: point
+msgctxt "dimensions-fit/apply"
+msgid ""
+"Height is not measured here. Leave **Shrinkage compensation Z** as it is."
+msgstr ""
+"Qui l'altezza non si misura. Lascia la **Compensazione del restringimento "
+"Z** com'è."
+
+#. More: point (expert)
+msgctxt "dimensions-fit/apply"
+msgid ""
+"PrusaSlicer scales the model by 100 ÷ (100 − value). If the filaments used "
+"in one print have different values, it applies none and says so in a "
+"notification after slicing."
+msgstr ""
+"PrusaSlicer scala il modello di 100 ÷ (100 − valore). Se i filamenti usati "
+"nella stessa stampa hanno valori diversi non ne applica nessuno, e lo dice "
+"con una notifica dopo lo slicing."
+
+#. step title
+msgctxt "dimensions-fit/apply-printer"
+msgid "X against Y, and skew: only if the card shows them"
+msgstr "X rispetto a Y e fuori squadra: solo se la scheda li mostra"
+
+#. point
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"The card compares the three sides. It shows **X against Y** only from 0.10 "
+"%, and **skew** only from 0.10 mm per 100 mm. Below that it says that the "
+"difference is within the noise of a caliper, and there is nothing to do."
+msgstr ""
+"La scheda confronta i tre lati. Mostra **X rispetto a Y** solo da 0,10 % in "
+"su, e il **fuori squadra** solo da 0,10 mm ogni 100 mm. Sotto questi valori "
+"dice che la differenza è entro il rumore di un calibro, e non c'è niente da "
+"fare."
+
+#. point
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"**X against Y:** the printer makes parts longer along one axis than along "
+"the other. PrusaSlicer has one shrinkage value for both, so it cannot "
+"correct this. Check the belt tension of both axes, then the steps of each "
+"axis in the firmware."
+msgstr ""
+"**X rispetto a Y:** la stampante fa i pezzi più lunghi lungo un asse che "
+"lungo l'altro. PrusaSlicer ha un solo valore di restringimento per tutti e "
+"due, quindi non può correggerlo. Controlla la tensione delle cinghie di "
+"entrambi gli assi, poi i passi di ciascun asse nel firmware."
+
+#. point
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"**Skew:** X and Y are not at a right angle, so a square comes out leaning "
+"to one side. Square the frame of the printer first. Klipper can also "
+"correct skew in the firmware, and the card writes the line for it."
+msgstr ""
+"**Fuori squadra:** X e Y non sono ad angolo retto, quindi un quadrato esce "
+"inclinato da una parte. Per prima cosa metti in squadra il telaio della "
+"stampante. Klipper può anche correggere il fuori squadra nel firmware, e la "
+"scheda scrive la riga da usare."
+
+#. More: point (beginner)
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"On a printer with skew, one diagonal of a printed square is longer than the "
+"other. Parts still look right, but they do not sit square against each "
+"other."
+msgstr ""
+"Su una stampante fuori squadra, una diagonale di un quadrato stampato è più "
+"lunga dell'altra. I pezzi sembrano giusti lo stesso, ma non appoggiano in "
+"squadra l'uno contro l'altro."
+
+#. More: point
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"Side 1 lies along X. Sides 2 and 3 lean 60° to its left and to its right, "
+"so each holds a quarter of X and three quarters of Y. X scale = side 1. Y "
+"scale = (2 × side 2 + 2 × side 3 − side 1) ÷ 3. Skew = 1.155 × (side 2 − "
+"side 3), in mm per 100 mm."
+msgstr ""
+"Il lato 1 è lungo X. I lati 2 e 3 sono inclinati di 60° alla sua sinistra e "
+"alla sua destra, quindi ognuno contiene un quarto di X e tre quarti di Y. "
+"Scala X = lato 1. Scala Y = (2 × lato 2 + 2 × lato 3 − lato 1) ÷ 3. Fuori "
+"squadra = 1,155 × (lato 2 − lato 3), in mm ogni 100 mm."
+
+#. More: point
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"The limits come from the caliper. With readings good to 0.03 mm, "
+"differences up to 0.07 % and 0.07 mm per 100 mm appear by chance."
+msgstr ""
+"I limiti dipendono dal calibro. Con letture precise a 0,03 mm, differenze "
+"fino a 0,07 % e a 0,07 mm ogni 100 mm compaiono per caso."
+
+#. More: point
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"The steps of an axis are `rotation_distance` in Klipper and `M92` in "
+"Marlin. Change them only after the belts, and only if a second print shows "
+"the same difference."
+msgstr ""
+"I passi di un asse sono `rotation_distance` in Klipper e `M92` in Marlin. "
+"Cambiali solo dopo aver controllato le cinghie, e solo se una seconda "
+"stampa mostra la stessa differenza."
+
+#. More: point (expert)
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"**Klipper:** you need `[skew_correction]` in printer.cfg. Type the "
+"`SET_SKEW XY=…` line of the card, then `SKEW_PROFILE SAVE=my_skew` and "
+"`SAVE_CONFIG`. Load the profile in your start G-code, after homing, with "
+"`SKEW_PROFILE LOAD=my_skew`. The three numbers of the line are the two "
+"diagonals and one side of a 100 mm square with the skew that the triangle "
+"measured."
+msgstr ""
+"**Klipper:** ti serve `[skew_correction]` nel printer.cfg. Scrivi la riga "
+"`SET_SKEW XY=…` della scheda, poi `SKEW_PROFILE SAVE=my_skew` e "
+"`SAVE_CONFIG`. Carica il profilo nel tuo G-code iniziale, dopo l'homing, "
+"con `SKEW_PROFILE LOAD=my_skew`. I tre numeri della riga sono le due "
+"diagonali e un lato di un quadrato da 100 mm con il fuori squadra misurato "
+"dal triangolo."
+
+#. More: point (expert)
+msgctxt "dimensions-fit/apply-printer"
+msgid ""
+"The line is right only if the triangle was printed with skew correction "
+"off. It replaces any skew you had set before."
+msgstr ""
+"La riga è giusta solo se il triangolo è stato stampato con la correzione "
+"spenta. Sostituisce qualunque fuori squadra avessi impostato prima."
+
+#. step title
+msgctxt "dimensions-fit/use"
+msgid "Use the gaps in your models"
+msgstr "Usa i giochi nei tuoi modelli"
+
+#. point
+msgctxt "dimensions-fit/use"
+msgid ""
+"The card ends with a small table: one line for each fit, with the gap **per "
+"side** and **on the diameter**. Keep it with the filament."
+msgstr ""
+"La scheda finisce con una piccola tabella: una riga per ogni accoppiamento, "
+"con il gioco **per lato** e **sul diametro**. Conservala insieme al "
+"filamento."
+
+#. point
+msgctxt "dimensions-fit/use"
+msgid ""
+"**Per side** is the distance you move one face in CAD. **On the diameter** "
+"is twice that, and it is what you add to a hole. A hole for a 6 mm pin with "
+"0.15 mm per side is drawn 6.30 mm."
+msgstr ""
+"**Per lato** è la distanza di cui sposti una faccia nel CAD. **Sul "
+"diametro** è il doppio, ed è quello che aggiungi a un foro. Un foro per una "
+"spina da 6 mm con 0,15 mm per lato si disegna da 6,30 mm."
+
+#. point
+msgctxt "dimensions-fit/use"
+msgid ""
+"For a **thread**, move every face of the nut's thread by the gap. For a "
+"**metal screw**, draw the hole with the diameter on the label."
+msgstr ""
+"Per un **filetto**, sposta del gioco ogni faccia del filetto del dado. Per "
+"una **vite di metallo**, disegna il foro con il diametro dell'etichetta."
+
+#. More: point
+msgctxt "dimensions-fit/use"
+msgid ""
+"The gaps hold for this filament with this nozzle, this layer height and "
+"this print profile. Change one of them, and the ladder is a short print to "
+"repeat."
+msgstr ""
+"I giochi valgono per questo filamento con questo ugello, questa altezza "
+"layer e questo profilo di stampa. Se ne cambi uno, la scala è una stampa "
+"breve da rifare."
+
+#. More: point
+msgctxt "dimensions-fit/use"
+msgid ""
+"They hold for holes and pegs printed upright, as on the ladder. A hole with "
+"a horizontal axis prints differently."
+msgstr ""
+"Valgono per fori e perni stampati in piedi, come sulla scala. Un foro con "
+"l'asse orizzontale viene diverso."
+
+#. More: point
+msgctxt "dimensions-fit/use"
+msgid ""
+"If press and free are next to each other on the ladder, there is no label "
+"between them. For a part that must move, use the free fit."
+msgstr ""
+"Se pressione e libero sono vicini sulla scala, tra i due non c'è nessuna "
+"etichetta. Per un pezzo che deve muoversi usa il libero."
+
+#. step title
+msgctxt "dimensions-fit/check"
+msgid "Check the new values"
+msgstr "Controlla i nuovi valori"
+
+#. point
+msgctxt "dimensions-fit/check"
+msgid ""
+"With the new values saved, print the base file again and measure the "
+"triangle. The mean size should be within 0.03 mm of 100.00, and the wall "
+"error below 0.05 mm."
+msgstr ""
+"Dopo aver salvato i nuovi valori, ristampa il file base e misura il "
+"triangolo. La misura media dovrebbe stare entro 0,03 mm da 100,00, e "
+"l'errore delle pareti sotto 0,05 mm."
+
+#. point
+msgctxt "dimensions-fit/check"
+msgid ""
+"Type the readings into the card with the value the profile has **now**. The "
+"card should tell you to keep it."
+msgstr ""
+"Scrivi le letture nella scheda con il valore che il profilo ha **adesso**. "
+"La scheda dovrebbe dirti di tenerlo."
+
+#. step title
+msgctxt "dimensions-fit/when-again"
+msgid "When to run it again"
+msgstr "Quando rifarlo"
+
+#. point
+msgctxt "dimensions-fit/when-again"
+msgid ""
+"The triangle: for a new filament type or brand, and after work on belts, "
+"pulleys or frame."
+msgstr ""
+"Il triangolo: per un nuovo tipo o una nuova marca di filamento, e dopo un "
+"lavoro su cinghie, pulegge o telaio."
+
+#. point
+msgctxt "dimensions-fit/when-again"
+msgid ""
+"The ladder and the key: also after a change of nozzle size, layer height or "
+"XY size compensation, and when a new filament fits differently from what "
+"you expect."
+msgstr ""
+"La scala e la chiave: anche dopo un cambio di ugello, di altezza layer o di "
+"compensazione dimensione XY, e quando un filamento nuovo si accoppia in "
+"modo diverso da come ti aspetti."
+
+#. step title
+msgctxt "dimensions-fit/share"
+msgid "Share your result"
+msgstr "Condividi il risultato"
+
+#. point
+msgctxt "dimensions-fit/share"
+msgid ""
+"Printed the test? **Post your Make** on the [Printables "
+"page](link:printables-dimensions-fit) with a photo of the parts, and say "
+"which filament you used and which gaps you found."
+msgstr ""
+"Hai stampato il test? **Pubblica il tuo Make** sulla [pagina "
+"Printables](link:printables-dimensions-fit) con una foto dei pezzi, e "
+"scrivi quale filamento hai usato e quali giochi hai trovato."
+
+#. More: point
+msgctxt "dimensions-fit/share"
+msgid ""
+"Makes help other users judge their own print, and they help the project "
+"grow."
+msgstr ""
+"I Make aiutano gli altri a valutare la propria stampa e fanno crescere il "
+"progetto."
+
+#. part heading (groups steps)
+msgctxt "dimensions-fit"
+msgid "Troubleshooting"
+msgstr "Risoluzione dei problemi"
+
+#. step title
+msgctxt "dimensions-fit/troubleshooting"
+msgid "The key fits nowhere, or everywhere"
+msgstr "La chiave non entra da nessuna parte, o entra dappertutto"
+
+#. point
+msgctxt "dimensions-fit/troubleshooting"
+msgid ""
+"**The peg enters no hole**, not even `40`: the parts print too fat. Check "
+"the [flow](page:flow) first, then the wall error of the triangle."
+msgstr ""
+"**Il perno non entra in nessun foro**, nemmeno nel `40`: i pezzi vengono "
+"troppo grossi. Controlla prima il [flusso](page:flow), poi l'errore delle "
+"pareti del triangolo."
+
+#. point
+msgctxt "dimensions-fit/troubleshooting"
+msgid ""
+"**The peg drops out of every hole**, even `00` or `05`: the parts print too "
+"thin. Check the flow, and whether your print profile already has a negative "
+"XY size compensation."
+msgstr ""
+"**Il perno cade da tutti i fori**, anche dallo `00` o dal `05`: i pezzi "
+"vengono troppo sottili. Controlla il flusso, e guarda se il tuo profilo di "
+"stampa ha già una compensazione dimensione XY negativa."
+
+#. point
+msgctxt "dimensions-fit/troubleshooting"
+msgid ""
+"**Nothing drops out**, not even at `40`: choose \"none\" for the free fit "
+"in the card. The press and sliding results are still valid."
+msgstr ""
+"**Non cade niente**, nemmeno dal `40`: nella scheda scegli \"nessuno\" per "
+"il libero. I risultati a pressione e scorrevole valgono lo stesso."
+
+#. point
+msgctxt "dimensions-fit/troubleshooting"
+msgid ""
+"**The printed bolt turns into no nut**, not even `30` (`40` on the M12 "
+"file): check in the preview that the layer height is 0.2 mm (0.3 mm for "
+"M12). If it is not, the file was imported: open it again with **File › Open "
+"project**. If it is, the cause is the same as for the peg: flow, then wall "
+"error."
+msgstr ""
+"**Il bullone stampato non si avvita in nessun dado**, nemmeno nel `30` "
+"(`40` nel file M12): controlla nell'anteprima che l'altezza layer sia 0,2 "
+"mm (0,3 mm per l'M12). Se non lo è, il file è stato importato: riaprilo con "
+"**File › Apri progetto**. Se lo è, la causa è la stessa del perno: il "
+"flusso, poi l'errore delle pareti."
+
+#. More: point
+msgctxt "dimensions-fit/troubleshooting"
+msgid ""
+"**A blob or a hair inside a hole or a thread** stops the key or the bolt. "
+"Remove it with a fingernail and try again. If every hole has them, look at "
+"[retraction](page:retraction) and temperature first."
+msgstr ""
+"**Un grumo o un filo dentro un foro o un filetto** ferma la chiave o il "
+"bullone. Toglilo con un'unghia e riprova. Se ce ne sono in tutti i fori, "
+"guarda prima la [retrazione](page:retraction) e la temperatura."
+
+#. step title
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid "The numbers of the triangle look wrong"
+msgstr "I numeri del triangolo sembrano sbagliati"
+
+#. point
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**Two readings of the same side differ by more than 0.03 mm:** you are "
+"squeezing, or a jaw is on a corner of the hexagon. Rest the jaws flat on "
+"the faces and close them gently."
+msgstr ""
+"**Due letture dello stesso lato differiscono di più di 0,03 mm:** stai "
+"stringendo, oppure un becco è su uno spigolo dell'esagono. Appoggia i "
+"becchi piatti sulle facce e chiudili con delicatezza."
+
+#. point
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**The new shrinkage value changes nothing in the next print:** PrusaSlicer "
+"older than 2.8 has no shrinkage compensation, and newer versions ignore it "
+"when two filaments in the same print have different values."
+msgstr ""
+"**Il nuovo valore del restringimento non cambia niente nella stampa dopo:** "
+"le versioni di PrusaSlicer precedenti alla 2.8 non hanno la compensazione "
+"del restringimento, e le più recenti la ignorano se due filamenti della "
+"stessa stampa hanno valori diversi."
+
+#. point
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**The card gives a negative shrinkage value:** the part is larger than the "
+"model. Plastic does not grow, so the printer moves too far: check the belts "
+"and the steps per mm of both axes."
+msgstr ""
+"**La scheda dà un restringimento negativo:** il pezzo è più grande del "
+"modello. La plastica non cresce, quindi è la stampante che si sposta "
+"troppo: controlla le cinghie e i passi per mm di entrambi gli assi."
+
+#. More: point (misread)
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**The wall error is taken for shrinkage.** A 20 mm cube that measures 20.10 "
+"mm may not have grown by 0.5 %: walls 0.05 mm too far out give the same "
+"reading, and on a 100 mm part they would still add 0.10 mm, not 0.50. The "
+"triangle tells the two apart because it is read from outside and from "
+"inside."
+msgstr ""
+"**L'errore delle pareti viene scambiato per ritiro.** Un cubo da 20 mm che "
+"misura 20,10 mm può non essere cresciuto dello 0,5 %: pareti troppo in "
+"fuori di 0,05 mm danno la stessa lettura, e su un pezzo da 100 mm "
+"aggiungerebbero sempre 0,10 mm, non 0,50. Il triangolo distingue le due "
+"cose perché si legge da fuori e da dentro."
+
+#. More: point (misread)
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**The gap labels are read as diameters.** `15` means 0.15 mm on each side, "
+"so the hole is 0.30 mm wider than the peg."
+msgstr ""
+"**Le etichette dei giochi vengono lette come diametri.** `15` vuol dire "
+"0,15 mm per lato, quindi il foro è 0,30 mm più largo del perno."
+
+#. More: point (misread)
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**The round holes of the thread file are tried with the printed bolt.** "
+"They are for a metal screw, and their labels are diameters in mm."
+msgstr ""
+"**Nei fori tondi del file dei filetti si prova il bullone stampato.** Sono "
+"per una vite di metallo, e le loro etichette sono diametri in mm."
+
+#. More: point (misread)
+msgctxt "dimensions-fit/troubleshooting-more"
+msgid ""
+"**One side is measured and the result typed into all three rows.** The card "
+"then shows no X against Y and no skew, even if the printer has them."
+msgstr ""
+"**Si misura un solo lato e si scrive il risultato in tutte e tre le "
+"righe.** La scheda allora non mostra né X rispetto a Y né fuori squadra, "
+"anche se la stampante li ha."
 
 #. page title
 msgctxt "first-layer"
@@ -3382,17 +5506,17 @@ msgstr "Cosa c'è nella release 1"
 #. step intro
 msgctxt "home/release-1"
 msgid ""
-"The first public release has eight tests. Each has a guide on this site and "
-"its files on Printables. Four guides also have a scorecard. The first-layer "
+"The first public release has nine tests. Each has a guide on this site and "
+"its files on Printables. Five guides also have a scorecard. The first-layer "
 "guide has a table of the steps, the flow guide has a selector that works "
 "out the new value, and the retraction guide has a page that rewrites the "
 "G-code."
 msgstr ""
-"La prima versione pubblica ha otto test. Ognuno ha una guida su questo sito "
-"e i suoi file su Printables. Quattro guide hanno anche una scheda "
-"punteggio. La guida del primo strato ha una tabella dei passi, quella del "
-"flusso un selettore che calcola il nuovo valore, e quella della retrazione "
-"una pagina che riscrive il G-code."
+"La prima versione pubblica ha nove test. Ognuno ha una guida su questo sito "
+"e i suoi file su Printables. Cinque guide hanno anche una scheda. La guida "
+"del primo strato ha una tabella dei passi, quella del flusso un selettore "
+"che calcola il nuovo valore, e quella della retrazione una pagina che "
+"riscrive il G-code."
 
 #. point
 msgctxt "home/release-1"
@@ -3480,9 +5604,13 @@ msgstr ""
 #. point
 msgctxt "home/release-1"
 msgid ""
-"**Coming next:** dimensions and fit. It is listed in grey in the contents."
+"[Dimensions, shrinkage and fit](page:dimensions-fit): parts that come out "
+"the right size, and the gap that makes two parts fit. [Files on "
+"Printables](link:printables-dimensions-fit)"
 msgstr ""
-"**In arrivo:** dimensioni e accoppiamenti. È elencato in grigio nell'indice."
+"[Dimensioni, ritiro e accoppiamenti](page:dimensions-fit): pezzi che escono "
+"della misura giusta, e il gioco che fa combaciare due pezzi. [File su "
+"Printables](link:printables-dimensions-fit)"
 
 #. point
 msgctxt "home/release-1"
@@ -3553,7 +5681,7 @@ msgid ""
 "6. [Flow](page:flow)\n"
 "7. [Ironing](page:ironing), if you use it\n"
 "8. [Retraction](page:retraction)\n"
-"9. Dimensions\n"
+"9. [Dimensions and fit](page:dimensions-fit)\n"
 "10. Then the [IDEX tests](page:idex-alignment)"
 msgstr ""
 "1. [Controlli firmware](page:before-you-start)\n"
@@ -3564,7 +5692,7 @@ msgstr ""
 "6. [Flusso](page:flow)\n"
 "7. [Stiratura](page:ironing), se la usi\n"
 "8. [Retrazione](page:retraction)\n"
-"9. Dimensioni\n"
+"9. [Dimensioni e accoppiamenti](page:dimensions-fit)\n"
 "10. Poi i [test IDEX](page:idex-alignment)"
 
 #. table cell
@@ -3684,18 +5812,20 @@ msgstr ""
 #. More: point
 msgctxt "home/order"
 msgid ""
-"**Retraction last:** good pressure advance often removes most stringing by "
-"itself."
+"**Retraction after pressure advance:** good pressure advance often removes "
+"most stringing by itself."
 msgstr ""
-"**Retrazione per ultima:** un buon pressure advance spesso elimina da solo "
-"gran parte dei fili."
+"**Retrazione dopo il pressure advance:** un buon pressure advance spesso "
+"elimina da solo gran parte dei fili."
 
 #. More: point
 msgctxt "home/order"
 msgid ""
-"The tests not written yet are listed in grey: they arrive one at a time."
+"**Dimensions and fit last:** the size of a part and the gaps between two "
+"parts depend on the flow and on everything set before it."
 msgstr ""
-"I test non ancora scritti sono elencati in grigio: arrivano uno alla volta."
+"**Dimensioni e accoppiamenti per ultimi:** la misura di un pezzo e i giochi "
+"tra due pezzi dipendono dal flusso e da tutto quello che si regola prima."
 
 #. page title
 msgctxt "idex-alignment-scorecard"
@@ -15082,6 +17212,194 @@ msgstr ""
 "**PrusaSlicer 3.x alpha:** questi file non sono ancora stati provati con "
 "questa versione. PrusaSlicer 3.0 ha anche una sua torre di temperatura "
 "integrata nel menu Calibrazione."
+
+#. scorecard title
+msgctxt "features/dimensions-fit"
+msgid "Dimensions and fit card"
+msgstr "Scheda di dimensioni e accoppiamenti"
+
+#. scorecard intro
+msgctxt "features/dimensions-fit"
+msgid "Six caliper readings and the places found by hand."
+msgstr "Sei letture con il calibro e i posti trovati a mano."
+
+#. scorecard rule_title
+msgctxt "features/dimensions-fit"
+msgid "How the card works"
+msgstr "Come funziona la scheda"
+
+#. drawing alt
+msgctxt "features/dimensions-fit/map-base"
+msgid ""
+"The base file seen from above. A: the triangle, with a hexagon and a "
+"hexagonal window at each corner. B: the tab with the number of a side. C: "
+"the round peg on the key, which lies inside the triangle. D: the dovetail "
+"socket at the end of the key. E: the seven round holes of the ladder. F: "
+"the seven dovetails on its back edge. G: the strip with the labels 00, 05, "
+"10, 15, 20, 30, 40."
+msgstr ""
+"Il file base visto dall'alto. A: il triangolo, con un esagono e una "
+"finestra esagonale a ogni angolo. B: la linguetta con il numero di un lato. "
+"C: il perno tondo sulla chiave, che sta dentro il triangolo. D: la sede a "
+"coda di rondine in fondo alla chiave. E: i sette fori tondi della scala. F: "
+"le sette code di rondine sul suo bordo posteriore. G: la striscia con le "
+"etichette 00, 05, 10, 15, 20, 30, 40."
+
+#. drawing caption
+msgctxt "features/dimensions-fit/map-base"
+msgid ""
+"The base file as it lies on the bed. **A** the triangle to measure, **B** "
+"the number of each side. **C** the peg and **D** the socket of the key. "
+"**E** the holes and **F** the dovetails of the ladder, **G** their gap "
+"labels."
+msgstr ""
+"Il file base come sta sul piatto. **A** il triangolo da misurare, **B** il "
+"numero di ogni lato. **C** il perno e **D** la sede della chiave. **E** i "
+"fori e **F** le code di rondine della scala, **G** le etichette dei loro "
+"giochi."
+
+#. drawing alt
+msgctxt "features/dimensions-fit/map-jaws"
+msgid ""
+"The triangle twice, with a caliper on side 1. A: the outside jaws closed on "
+"the outer faces of the two corner hexagons, 104 mm apart. B: the inside "
+"jaws in the two hexagonal windows, opened against the far wall of each, 96 "
+"mm apart."
+msgstr ""
+"Il triangolo due volte, con un calibro sul lato 1. A: i becchi per esterni "
+"chiusi sulle facce esterne dei due esagoni d'angolo, a 104 mm l'una "
+"dall'altra. B: i becchi per interni nelle due finestre esagonali, aperti "
+"contro la parete più lontana di ciascuna, a 96 mm l'una dall'altra."
+
+#. drawing caption
+msgctxt "features/dimensions-fit/map-jaws"
+msgid ""
+"The two readings of side 1. **A** outside: the jaws close on the outer "
+"faces of the two hexagons, 104 mm in the model. **B** inside: the small "
+"jaws open against the far wall of each window, 96 mm in the model. Sides 2 "
+"and 3 are read the same way."
+msgstr ""
+"Le due letture del lato 1. **A** esterno: i becchi si chiudono sulle facce "
+"esterne dei due esagoni, 104 mm nel modello. **B** interno: i becchi "
+"piccoli si aprono contro la parete più lontana di ogni finestra, 96 mm nel "
+"modello. I lati 2 e 3 si leggono allo stesso modo."
+
+#. drawing alt
+msgctxt "features/dimensions-fit/map-threads"
+msgid ""
+"The M8 thread file seen from above. A: five hexagonal nuts in a row. B: "
+"their labels 05, 10, 15, 20, 30. C: six small round holes behind the nuts. "
+"D: their labels 2.6, 2.8, 3.0, 3.2, 3.4, 3.6. E: a tab on the right with M3 "
+"beside the round holes and M8 beside the nuts. F: the printed bolt, "
+"standing on its head."
+msgstr ""
+"Il file dei filetti M8 visto dall'alto. A: cinque dadi esagonali in fila. "
+"B: le loro etichette 05, 10, 15, 20, 30. C: sei piccoli fori tondi dietro i "
+"dadi. D: le loro etichette 2.6, 2.8, 3.0, 3.2, 3.4, 3.6. E: una linguetta a "
+"destra con M3 accanto ai fori tondi e M8 accanto ai dadi. F: il bullone "
+"stampato, in piedi sulla testa."
+
+#. drawing caption
+msgctxt "features/dimensions-fit/map-threads"
+msgid ""
+"The M8 file. **A** the hexagonal nuts for the printed bolt, **B** their "
+"gaps in hundredths of a millimetre. **C** the round holes for a metal M3 "
+"screw, **D** their diameters in mm. **E** the two names, each beside its "
+"own row. **F** the printed bolt."
+msgstr ""
+"Il file M8. **A** i dadi esagonali per il bullone stampato, **B** i loro "
+"giochi in centesimi di millimetro. **C** i fori tondi per una vite M3 di "
+"metallo, **D** i loro diametri in mm. **E** i due nomi, ognuno accanto alla "
+"sua fila. **F** il bullone stampato."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"**Triangle.** Measure it cold, with a light touch on the caliper. Each side "
+"has its number (1, 2, 3) on a tab. For each side type the **outside** "
+"reading, near 104 mm, and the **inside** reading, near 96 mm. Then type the "
+"**Shrinkage compensation XY** your filament profile has now (0 if you never "
+"set it)."
+msgstr ""
+"**Triangolo.** Misuralo freddo, chiudendo il calibro con delicatezza. Ogni "
+"lato ha il suo numero (1, 2, 3) su una linguetta. Per ogni lato scrivi la "
+"lettura **esterna**, vicina a 104 mm, e quella **interna**, vicina a 96 mm. "
+"Poi scrivi la **Compensazione del restringimento XY** che il tuo profilo "
+"filamento ha adesso (0 se non l'hai mai impostata)."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"The **size** of a side is (outside + inside) ÷ 2, and it is 100.00 when the "
+"part is right. The new **Shrinkage compensation XY** is 100 − mean ÷ 100 × "
+"(100 − value now)."
+msgstr ""
+"La **misura** di un lato è (esterno + interno) ÷ 2, e vale 100,00 quando il "
+"pezzo è giusto. La nuova **Compensazione del restringimento XY** è 100 − "
+"media ÷ 100 × (100 − valore attuale)."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"The **wall error** is (outside − inside − 8) ÷ 4. From 0.05 mm up, the card "
+"gives an **XY Size Compensation** equal to minus the wall error. Check the "
+"flow before you type it."
+msgstr ""
+"L'**errore delle pareti** è (esterno − interno − 8) ÷ 4. Da 0,05 mm in su "
+"la scheda dà una **Compensazione dimensione XY** pari all'errore delle "
+"pareti con il segno cambiato. Controlla il flusso prima di scriverla."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"**X against Y** and **skew** come from comparing the three sides. The card "
+"shows them only from 0.10 % and from 0.10 mm per 100 mm. Below that, a "
+"caliper cannot tell them from its own noise."
+msgstr ""
+"**X rispetto a Y** e **fuori squadra** vengono dal confronto dei tre lati. "
+"La scheda li mostra solo da 0,10 % e da 0,10 mm ogni 100 mm. Sotto questi "
+"valori un calibro non li distingue dal proprio rumore."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"**Ladder.** The labels are gaps **per side in hundredths of a millimetre**: "
+"15 is 0.15 mm. **Press** is the smallest number where the key goes in with "
+"the force of a thumb. **Free** is the smallest number where it drops out by "
+"itself when you turn the ladder over. The labels between the two are "
+"**sliding** fits."
+msgstr ""
+"**Scala.** Le etichette sono giochi **per lato in centesimi di "
+"millimetro**: 15 vuol dire 0,15 mm. **Pressione** è il numero più piccolo "
+"in cui la chiave entra spingendo con il pollice. **Libero** è il numero più "
+"piccolo da cui cade da sola quando capovolgi la scala. Le etichette tra i "
+"due sono accoppiamenti **scorrevoli**."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"**Thread file.** The hexagonal nuts are for the printed bolt, and their "
+"labels are gaps like those of the ladder. The round holes are for a metal "
+"screw, and their labels are **diameters in mm** (2.6). Choose the largest "
+"hole where the screw still bites and the smallest where it slides in "
+"without turning."
+msgstr ""
+"**File dei filetti.** I dadi esagonali sono per il bullone stampato, e le "
+"loro etichette sono giochi come quelli della scala. I fori tondi sono per "
+"una vite di metallo, e le loro etichette sono **diametri in mm** (2.6). "
+"Scegli il foro più grande in cui la vite fa ancora presa e il più piccolo "
+"in cui entra senza girarla."
+
+#. scoring rule
+msgctxt "features/dimensions-fit/rules"
+msgid ""
+"The last table gives every gap twice. **Per side** is the distance you move "
+"one face in CAD. **On the diameter** is twice that: it is what you add to a "
+"hole, or to the width of a slot."
+msgstr ""
+"L'ultima tabella dà ogni gioco due volte. **Per lato** è la distanza di cui "
+"sposti una faccia nel CAD. **Sul diametro** è il doppio: è quello che "
+"aggiungi a un foro, o alla larghezza di una sede."
 
 #. scorecard title
 msgctxt "features/idex-alignment"

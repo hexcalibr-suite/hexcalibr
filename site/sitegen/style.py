@@ -556,9 +556,12 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
   main:has(.scorecard-dims) .briciole { margin: 0; }
   main:has(.scorecard-dims) .occhiello p { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
   main:has(.scorecard-dims) .avviso { display: none; }   /* it only says how the card prints */
+  main:has(.scorecard-dims) .occhiello { margin: 0; padding: 0; }
+  .scorecard-dims > h2:first-child, .scorecard-dims .regole-titolo { margin-top: 2mm; }
+  .scheda-dims thead th { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
   .scorecard-dims h2 { margin: 3mm 0 1.5mm; font-size: 11.5pt; }
-  .scorecard-dims .regole { font-size: 8.3pt; line-height: 1.3; max-width: none; margin: 0; }
-  .scorecard-dims .regole li { margin-bottom: .8mm; }
+  .scorecard-dims .regole { font-size: 8pt; line-height: 1.28; max-width: none; margin: 0; }
+  .scorecard-dims .regole li { margin-bottom: .5mm; }
   .dims-due { display: flex; gap: 4mm; align-items: center; }
   .dims-due > div { flex: 1; }
   .scorecard-dims .disegno { width: 66mm; max-width: none; margin: 0; flex: none; }

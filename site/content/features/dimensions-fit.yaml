@@ -32,12 +32,12 @@ rules:
 ladder: [0, 5, 10, 15, 20, 30, 40]
 threads:
   M8:
-    name: "dimensions-fit_thread-M8.3mf (M8 nuts, M3 screw)"
+    name: "dimensions-fit_thread-M8.3mf"
     screw: "M3"
     gaps: [5, 10, 15, 20, 30]
     holes: [2.6, 2.8, 3.0, 3.2, 3.4, 3.6]
   M12:
-    name: "dimensions-fit_thread-M12.3mf (M12 nuts, M4 screw)"
+    name: "dimensions-fit_thread-M12.3mf"
     screw: "M4"
     gaps: [10, 15, 20, 30, 40]
     holes: [3.6, 3.8, 4.0, 4.2, 4.4, 4.6]
