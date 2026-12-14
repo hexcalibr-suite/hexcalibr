@@ -455,6 +455,34 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .idex-cmd { font: .88rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--fondo2);
             border: 1px solid var(--filo); border-radius: 8px; padding: .7rem .9rem; overflow-x: auto; }
 .idex-th1 { color: var(--muto); font-size: .9rem; }
+/* Lettered drawings (render.drawing): colours and sizes are attributes of the SVG; only the box is set here */
+.disegno { margin: 1.2rem 0; max-width: 520px; }
+.disegno svg { display: block; width: 100%; height: auto; }
+.disegno-jaws { max-width: 760px; }
+.disegno-threads { max-width: 640px; }
+/* Dimensions-and-fit card: readings and places in, sizes and gaps out */
+.dims-parte { margin: 2rem 0 .8rem; }
+.scorecard-dims .disegno { margin: 0 0 1rem; max-width: 600px; }
+.scheda-dims th[scope="row"] { text-align: left; font-weight: 600; }
+.scheda-dims thead th { text-transform: none; letter-spacing: 0; font-size: .8rem; }
+.scheda-dims td.temp input { width: 5.4rem; border-bottom: 1px dashed var(--muto); }
+.scheda-dims td.size, .scheda-dims td.wall, .scheda-giochi td { font-variant-numeric: tabular-nums; }
+.scheda-dims .dims-media th, .scheda-dims .dims-media td { font-weight: 700; background: var(--fondo2); }
+.scheda-dims select { font: inherit; min-width: 4.6rem; padding: .25rem .4rem; border: 1px solid var(--filo);
+  border-radius: 6px; background: var(--campo); color: var(--testo); }
+.scheda-dims td.vuota { background: var(--fondo2); }
+.scheda-giochi td { text-align: left; }
+.scheda-giochi td.l { text-align: center; font-weight: 700; }
+.dims-ora { margin: .8rem 0; font-size: .92rem; }
+.dims-ora select { font: inherit; padding: .3rem .5rem; border: 1px solid var(--filo); border-radius: 8px;
+  background: var(--campo); color: var(--testo); }
+.dims-esiti { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.dims-esiti th, .dims-esiti td { border: 1px solid var(--filo); padding: .4rem .55rem; text-align: left; vertical-align: top; }
+.dims-esiti th { font-weight: 600; width: 26%; }
+.dims-esiti td.v { font-weight: 700; width: 30%; font-variant-numeric: tabular-nums; }
+.dims-esiti td.w { color: var(--muto); font-size: .86rem; }
+#dims-klipper code { font-weight: 700; }
+.dims-note:empty { display: none; }
 
 @media (max-width: 1040px) {
   .pagina { display: block; }
@@ -522,6 +550,39 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
   .scorecard-idex .regole { font-size: 9.5pt; line-height: 1.4; }
   .scorecard-idex .regole li { margin-bottom: 1.2mm; }
   .scheda-idex th[scope="row"] { white-space: normal; font-size: 7.5pt; }
+  /* dimensions-and-fit card: rules and triangle on page 1, the places and the gaps on page 2 */
+  .disegno svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  main:has(.scorecard-dims) h1 { font-size: 17pt; margin: 0 0 2mm; }
+  main:has(.scorecard-dims) .briciole { margin: 0; }
+  main:has(.scorecard-dims) .occhiello p { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+  main:has(.scorecard-dims) .avviso { display: none; }   /* it only says how the card prints */
+  .scorecard-dims h2 { margin: 3mm 0 1.5mm; font-size: 11.5pt; }
+  .scorecard-dims .regole { font-size: 8.3pt; line-height: 1.3; max-width: none; margin: 0; }
+  .scorecard-dims .regole li { margin-bottom: .8mm; }
+  .dims-due { display: flex; gap: 4mm; align-items: center; }
+  .dims-due > div { flex: 1; }
+  .scorecard-dims .disegno { width: 66mm; max-width: none; margin: 0; flex: none; }
+  .scorecard-dims .disegno figcaption { display: none; }
+  .scheda-dims { font-size: 8.5pt; }
+  .scheda-dims thead th { font-size: 7.5pt; }
+  .scheda-dims tbody tr { height: 7mm; }
+  .scheda-dims td.temp input { border-bottom: 0; width: 100%; font-size: 9pt; }
+  .scheda-dims select { appearance: none; -webkit-appearance: none; border: 0; background: none; width: 100%;
+                        text-align: center; text-align-last: center; font-size: 9pt; color: #000; }
+  .scheda-prove th[scope="row"] { width: 52%; }
+  .dims-esiti { font-size: 8.5pt; }
+  .dims-esiti th, .dims-esiti td { padding: .9mm 1.5mm; border-color: #999; line-height: 1.25; }
+  .dims-esiti td.w { font-size: 7.5pt; color: #333; }
+  .dims-ora { font-size: 8.5pt; margin: 1.5mm 0; }
+  .dims-ora input, .dims-ora select { border: 0; border-bottom: 1px solid #666; border-radius: 0; background: none; color: #000;
+                                      font-size: 9pt; padding: 0 1mm; min-height: 0; }
+  .dims-pagina { break-before: page; }
+  .dims-note { font-size: 8pt; margin: 1mm 0; }
+  .dims-note li { margin: 0; }
+  #dims-klipper { font-size: 8.5pt; margin: 1.5mm 0; }
+  .dims-esiti td.v { font-size: 9pt; }
+  .dims-esiti th { font-size: 7.5pt; }
+  .scorecard-dims .nota { font-size: 8pt; }
 }
 @page { size: A4; margin: 12mm; }
 """

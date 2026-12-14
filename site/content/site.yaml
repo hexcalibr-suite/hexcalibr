@@ -47,8 +47,8 @@ contents:
         note: "filament · optional, after flow"
       - page: retraction
         note: "filament · after pressure advance"
-      - planned: "Dimensions, shrinkage and fit"
-        note: "printer + filament"
+      - page: dimensions-fit
+        note: "filament + printer · after flow"
   - group: "IDEX and multi-tool"
     numbered: true
     entries:
@@ -59,6 +59,7 @@ contents:
       - page: temperature-tower-scorecard
       - page: max-flow-scorecard
       - page: pressure-advance-scorecard
+      - page: dimensions-fit-scorecard
       - page: idex-alignment-scorecard
   - group: "Tools"
     entries:
@@ -91,5 +92,7 @@ links:
   printables-idex-alignment: "https://www.printables.com/model/1871007-idex-tool-offset-test-for-prusaslicer-vernier-005"
   printables-ironing: "https://www.printables.com/model/1909028-ironing-test-for-prusaslicer-flow-and-speed-hexago"
   printables-retraction: "https://www.printables.com/model/1909756-retraction-test-for-prusaslicer-stringing-ring-any"
+  # not uploaded yet: the guide shows "Coming to Printables"
+  printables-dimensions-fit: ""
   repository: "https://github.com/hexcalibr-suite/hexcalibr"
   translate: "https://github.com/hexcalibr-suite/hexcalibr/blob/main/site/CONTRIBUTING-TRANSLATIONS.md"

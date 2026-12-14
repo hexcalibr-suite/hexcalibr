@@ -1,0 +1,306 @@
+# SPDX-FileCopyrightText: 2026 Matteo Beretta
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Test 8, dimensions, shrinkage and fit (hexcalibr-core v0.1.1: a measuring triangle, a fit ladder
+# with its key, and two thread files). Facts come from suite/definitions/dimensions_fit.toml and
+# suite/tests/dimensions_fit.py (hexcalibr-core); the design is docs/phase2/dimensions-fit-proposal.md
+# (workspace repo), where sections 14 and 15 win over the earlier ones.
+# NOTHING HAS BEEN PRINTED YET: no measured time, no result, no photo. Whatever only a print can
+# tell is {{TBD}}. Grams are the generator's estimate for PETG (report(), not sliced).
+# Setting names and menu paths: PrusaSlicer 2.9.6 source (Tab.cpp, PrintConfig.cpp).
+# The drawings and the card's labels come from content/features/dimensions-fit.yaml.
+id: dimensions-fit
+title: "Dimensions, shrinkage and fit"
+nav_title: "Dimensions, shrinkage and fit"
+description: "Make printed parts come out the right size, and find the gap that makes two parts fit: a triangle to measure with a caliper, a ladder of gaps to try by hand, and a thread file."
+numbered: true
+intro: |
+  Three small parts in one file. A flat **triangle** that you measure with a caliper: it tells you how much the filament shrinks and whether your walls print too far out. A **ladder** of seven holes and seven dovetails, each a little looser than the one before, with a **key** that you try in them by hand: it tells you which gap to draw between two parts so that they press together, slide or come apart freely. A second file, optional, does the same for printed threads and for the holes of metal screws.
+
+  The base file takes about 10 g of filament{{TBD: and NN minutes, measured on the author's printer; the generator's estimate, not sliced, is 36 min}}, with **no changes to your profiles**.
+more:
+  intro: |
+    Each side of the triangle is measured twice: once across the outside of its two corners and once between the insides of their windows. Both readings touch the same 4 mm walls, one from each side. If the walls print too far out, the outside reading grows and the inside one shrinks by the same amount, so their mean stays where it was. The mean gives the size of the part and the difference gives the error of the walls.
+
+    The three sides point in three directions, 60° apart. Compared with each other they show whether X and Y print at the same scale and whether they are square to each other.
+callouts:
+  - kind: warn
+    text: "Open the file with **File › Open project**, never with **Import** and never from a ZIP. The project carries the holes, the labels and a few settings that the parts need."
+need:
+  title: "What you need"
+  columns:
+    - title: "To print"
+      items:
+        - "The [base file](page:dimensions-fit#which-file), and a thread file only if you design threads or screw holes"
+        - "PrusaSlicer 2.9 (2.7 is the minimum that opens the project; shrinkage compensation needs 2.8)"
+        - "Your own printer, print and filament profiles, already working"
+        - "The [temperature](page:temperature-tower), the [pressure advance](page:pressure-advance) and the [flow](page:flow) already set"
+        - "The filament to test: about 10 g for the base file"
+        - "A bed of at least **150 × 130 mm**"
+    - title: "To read it"
+      items:
+        - "A caliper that shows hundredths of a millimetre, for the triangle"
+        - "Your hands, for the ladder and the key"
+        - "Optional: a 6 mm magnet or a 6 mm drill bit"
+        - "For the thread file: a metal M3 screw (M4 for the M12 file) and its screwdriver"
+        - "The [scorecard](page:dimensions-fit-scorecard), on screen or printed"
+
+steps:
+  - part: "Before printing"
+
+  - id: what-for
+    title: "What it is for, and when to run it"
+    points:
+      - "**The triangle** tells you whether your parts come out the right size. It gives two numbers, and each has its setting in PrusaSlicer: the **shrinkage** of the filament and the **wall error**."
+      - "**The ladder** tells you how much gap to leave between two parts in your own models: one number for a press fit, one for a sliding fit, one for a free fit."
+      - "Run it **after flow**, once for each filament type and brand."
+    photos:
+      - id: DF_overview
+        alt: "The base file printed: a flat triangle with a hexagon at each corner, a small key and a bar with seven holes, seven dovetails and the labels 00 to 40"
+        caption: "The three parts of the base file: the triangle, the key and the ladder.{{TBD: material and printer of the first real print}}"
+        aspect: "3/2"
+        shot: "TO TAKE with the first print. The three parts of the base file from above, slightly angled, as they lie on the bed: triangle with the key inside it, ladder in front with the labels readable. Raking light from the left so the stencil numbers 1, 2, 3 and 00-40 read clearly, matte dark background, crop 3:2. A second frame with the M8 thread strip and its bolt beside the base parts would serve the Printables cover."
+    more:
+      points:
+        - "**Shrinkage:** plastic gets smaller as it cools. A part drawn 100 mm long comes out a few tenths of a millimetre short, and the longer the part, the more it loses. PrusaSlicer can print the part slightly larger to make up for it."
+        - "**Wall error:** every wall sits a little further out, or further in, than the model says. The error is the same on a small part and on a large one. It makes pegs fat and holes tight, or the reverse."
+        - "It comes **after flow** because too much plastic also pushes every wall outwards. That is a flow error, and the [flow test](page:flow) is where you correct it."
+        - beginner: "No caliper? Print the base file anyway and use only the ladder and the key. They need no tools."
+        - "The test does not measure height (Z). It does not cover holes with a horizontal axis, parts printed in place, or snap hooks: a hook depends on how far the plastic bends, not on a gap."
+
+  - id: which-file
+    title: "Which file"
+    printables: printables-dimensions-fit
+    table:
+      head: ["File", "What is in it", "Nozzle", "Filament"]
+      rows:
+        - ["`dimensions-fit_base.3mf`", "The triangle, the ladder and the key", "any", "about 10 g"]
+        - ["`dimensions-fit_thread-M8.3mf`", "Five M8 nuts, one M8 bolt, six holes for an M3 screw", "0.4 mm", "about 6 g"]
+        - ["`dimensions-fit_thread-M12.3mf`", "Five M12 nuts, one M12 bolt, six holes for an M4 screw", "0.6 mm", "about 15 g"]
+    points:
+      - "Print the **base file** first."
+      - "Print a **thread file** only if you design printed threads, or holes for metal screws: M8 with a 0.4 mm nozzle, M12 with a 0.6 mm nozzle."
+    map: dimensions-fit/base
+    more:
+      points:
+        - "The base file is 104 × 125 mm on the bed and 6.6 mm tall. The M8 file is 108 × 36 mm and 13 mm tall, the M12 file 141 × 43 mm and 18 mm tall."
+        - "In the base file the triangle, the ladder and the key are three separate objects. To print only the ladder and the key, delete the triangle from the plate."
+        - "A thread needs enough layers in each turn and enough lines across its depth. M12 with a 0.6 mm nozzle has about as many as M8 with a 0.4 mm nozzle. M8 printed with 0.6 mm would be too coarse to tell you anything, so there is one file per nozzle. There is no thread file for other nozzle sizes."
+        - "The grams are our estimate for PETG. PrusaSlicer shows the figures for your profiles after slicing."
+        - expert: "On an IDEX or multi-tool printer, assign every object to the tool you calibrate (right-click › Change extruder). PrusaSlicer ignores shrinkage compensation when the filaments used in one print have different values."
+
+  - id: before-print
+    title: "Before you start"
+    points:
+      - "**Write down the Shrinkage compensation XY** of your filament profile: **Filament Settings › Advanced › Shrinkage compensation**. The scorecard asks for it. Leave the value as it is for this print."
+      - "Change nothing else. Print with the profiles you use for your real parts, so that the ladder prints the way they do."
+    more:
+      points:
+        - "What the file sets by itself. On the triangle only: **XY Size Compensation** at 0, five perimeters and the seam aligned. On the thread files: a layer height of half the nozzle, 0.2 mm for M8 and 0.3 mm for M12. On every part: no supports, no raft, no fuzzy skin, no ironing."
+        - "The ladder and the key take everything else from your profiles, including your XY size compensation if you have one."
+        - "XY size compensation is 0 on the triangle so that the wall error you read is the whole error. The value the card gives is then the one to type, not one to add to what you had."
+        - "The bottom edges of every part are cut at 45° for 0.4 mm. A first layer squashed wider than the rest touches neither the caliper nor the key."
+        - "Shrinkage compensation exists since PrusaSlicer 2.8. Older versions open the files but have no such setting."
+        - expert: "**Klipper with skew correction:** turn it off for this print with `SET_SKEW CLEAR=1`, or the triangle will only show the skew that is left."
+
+  - part: "Print and read"
+
+  - id: open
+    title: "Open, slice and print"
+    points:
+      - "Choose **File › Open project**, then click **Slice now**. In the preview the key lies inside the triangle and the ladder in front of it."
+      - "Print it. **Let the bed cool down** before you take the parts off, and measure them at room temperature."
+    more:
+      points:
+        - "A warm part is still shrinking, and a flat part taken off a hot bed can bend."
+        - "Do not scale, rotate or mirror the parts. The card needs side 1 of the triangle along X, as the file places it."
+        - "If a corner of the triangle lifted from the bed while printing, the readings of the two sides that meet there are wrong. Print it again.{{TBD: ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+        - "{{TBD: measured print time of the base file and of the thread files on the author's printer, without the start routine}}PrusaSlicer shows the time for your profiles after slicing."
+
+  - id: read-triangle
+    title: "Measure the triangle with the caliper"
+    points:
+      - "Each side has its number, **1**, **2** or **3**, on a small tab. For each side take two readings, between the two corners at its ends."
+      - "**Outside:** close the long jaws on the outer faces of the two hexagons, the faces that look away from each other along that side. The model says **104.00 mm**."
+      - "**Inside:** put the two small jaws, the ones for holes, into the two hexagonal windows and open them until each touches the far wall of its window. The model says **96.00 mm**."
+      - "Keep the jaws flat on the part and **close them gently**. If you squeeze, the triangle gives way and the reading is short."
+      - "Type the six readings into the scorecard, with the shrinkage value you wrote down."
+    scorecard: dimensions-fit-scorecard
+    map: dimensions-fit/jaws
+    photos:
+      - id: DF_caliper-outside
+        alt: "A caliper with its long jaws closed on the outer faces of two corner hexagons of the triangle, along side 1"
+        caption: "The outside reading of side 1: the jaws sit flat on the outer faces of the two hexagons."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 5a). The triangle flat on a matte dark surface, caliper lying over it along side 1, long jaws closed on the two outer hexagon faces. From above, slightly angled so the display is readable; the tab with the number 1 visible. Soft light, no glare on the display. Crop 3:2."
+      - id: DF_caliper-inside
+        alt: "The same caliper with its small inside jaws in two hexagonal windows of the triangle, opened against the far wall of each window"
+        caption: "The inside reading of the same side: the small jaws open against the far wall of each window."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 5b). Same setting and framing as DF_caliper-outside, so the two photos read as a pair: the small inside jaws in the two windows of side 1, opened outwards. Close enough to see where each jaw touches the window wall. Crop 3:2."
+    more:
+      points:
+        - "Close the caliper with clean jaws and set it to zero before you start."
+        - "The hexagons are turned so that two of their faces are square to each side. The faces are 11 mm wide and the jaws rest flat on them. If the jaws rock, you are on a corner of the hexagon: move to the face."
+        - "Take each reading twice. If the two differ by more than 0.03 mm, take it again."
+        - "By calculation, a hard squeeze shortens a reading by 0.05 mm or more. The thumb wheel of the caliper, turned until the jaws touch, is enough.{{TBD: check on the first print how much the readings change with the force}}"
+        - "For each side the card works out the **size**, (outside + inside) ÷ 2, which is 100.00 when the part is right. It also works out the **wall error**, (outside − inside − 8) ÷ 4. In the model the two readings are 8 mm apart: two walls of 4 mm, so four wall faces, and each face carries the error once."
+        - "Example: outside 103.78 and inside 95.62 give a size of 99.70 and a wall error of (103.78 − 95.62 − 8) ÷ 4 = +0.04 mm."
+        - misread: "**A reading near 96 in the outside column, or near 104 in the inside one:** the two were swapped. The card tells you which side."
+
+  - id: read-ladder
+    title: "Try the key in the ladder"
+    points:
+      - "The numbers on the ladder are **gaps per side, in hundredths of a millimetre**: `05` is 0.05 mm, `15` is 0.15 mm, `40` is 0.40 mm. At `15` the hole is 6.30 mm wide for a 6.00 mm peg, with 0.15 mm all round."
+      - "**Round holes:** push the peg of the key into each hole. Start at `40` and go down."
+      - "**Dovetails:** push the socket at the end of the key down over each dovetail, from above. Start at `40` and go down."
+      - "For each of the two write down two numbers. **Press** is the smallest number where the key still goes in with the force of a thumb. **Free** is the smallest number where it drops out by itself when you turn the ladder over."
+      - "The numbers between press and free are **sliding** fits: the part moves by hand and stays where you leave it."
+      - "**Metal parts:** try a 6 mm magnet, or the smooth end of a 6 mm drill bit, in the same holes. Write down the smallest hole it enters with the force of a thumb."
+    photos:
+      - id: DF_key-peg
+        alt: "The key held between two fingers with its round peg pushed into one of the holes of the ladder"
+        caption: "The peg of the key in a hole of the ladder."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 4a). The ladder flat, labels towards the camera and readable; the key held between thumb and forefinger, its peg half-way into one hole (20 or 15). Side light. Crop 3:2."
+      - id: DF_key-dovetail
+        alt: "The key pushed down over one dovetail of the ladder, its socket around the dovetail"
+        caption: "The socket of the key over a dovetail: it goes on from above."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 4b). Same framing as DF_key-peg: the key coming down over one dovetail from above, socket half engaged, so the direction is clear. The label under that dovetail readable. Crop 3:2."
+    more:
+      points:
+        - "The key has one size. The ladder changes: each hole is wider than the one before, and each dovetail narrower."
+        - "Round holes usually print a little tighter than flat faces, so the two rows often give different numbers. Use the round result for pins, shafts and magnets. Use the dovetail result for every fit between flat faces: dovetails, sliding rails, tabs in slots, lids."
+        - "A printed peg in a printed hole adds two errors: the peg comes out a little fat and the hole a little tight. A metal part has its true size, so only the error of the hole is left, and it enters a smaller number."
+        - "At `00` the hole and the peg are drawn the same size, with no gap at all."
+        - "Turn the peg a quarter of a turn and try again. If it enters one way and not the other, a seam is in the way. Your own parts will have a seam too, so keep the tighter result."
+        - "The top edges of the holes and of the dovetails are cut back by 0.3 mm to help the key start. The key has entered only when it goes all the way down."
+        - "A long sliding rail is never as straight as a 4 mm dovetail: for rails of 40 mm and more, start one label looser.{{TBD: confirm the size of this step with a long printed rail}}"
+
+  - id: read-threads
+    title: "Thread file: the printed bolt and the metal screw"
+    points:
+      - "This part has **two rows of holes with two kinds of number**. The tab on the right names them: **M8** beside the hexagonal nuts, **M3** beside the small round holes."
+      - "**The hexagonal nuts are for the printed bolt.** Their labels are gaps per side in hundredths of a millimetre, as on the ladder: `05` to `30`. Turn the bolt into each nut with two fingers, from `30` down. Write down the smallest number where it turns in as far as its head."
+      - "**The round holes are for a real metal M3 screw, not for the printed bolt.** Their labels are **diameters in millimetres**, written with a point: `2.6` to `3.6`. Try the same screw in each hole."
+      - "**To screw into plastic**, use the largest hole where the screw still bites."
+      - "**To let the screw pass through**, use the smallest hole where it slides in without turning."
+      - "Write down the number on the label: it is the diameter to draw in your model."
+    map: dimensions-fit/threads
+    photos:
+      - id: DF_bolt-nut
+        alt: "The printed bolt being turned into one of the hexagonal nuts of the strip with two fingers"
+        caption: "The printed bolt goes into the hexagonal nuts, turned with two fingers."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 3). The M8 strip flat, gap labels 05-30 towards the camera and readable; two fingers turning the printed bolt into one nut, bolt half-way in. Crop 3:2."
+      - id: DF_screw-bite
+        alt: "A metal M3 screw being driven with a screwdriver into one of the small round holes of the strip"
+        caption: "A metal M3 screw driven into a round hole: here it bites."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 1). The M8 strip with the round holes and their diameter labels (2.6-3.6) towards the camera; a metal M3 screw being driven with the screwdriver into the largest hole where it still bites. The M3 name on the tab visible if possible. Crop 3:2."
+      - id: DF_screw-pass
+        alt: "The same metal M3 screw dropped into a larger round hole of the strip, sitting in it without having been turned"
+        caption: "The same screw in the first hole where it slides in without turning."
+        aspect: "3/2"
+        shot: "TO TAKE with the first print (owner's list, photo 2). Same framing as DF_screw-bite: the same screw dropping freely through the first hole where it passes, no screwdriver, fingers just releasing it. Crop 3:2."
+    more:
+      points:
+        - "The M12 file is read the same way. Its nuts go from `10` to `40`, and its round holes are for an M4 screw, from `3.6` to `4.6`."
+        - "The faces of a thread are slopes made of very few layers: an M8 thread has about six layers in each turn at 0.2 mm. It needs more gap than a peg, and the ladder cannot tell you how much."
+        - "In every nut, each face of the thread is moved back by the gap on the label. The bolt has the standard size."
+        - "The screw **bites** when it cuts its own thread and you feel it hold as you tighten. Stop when it is snug: a printed hole strips if you go on."
+        - "The result holds for threads printed **upright**, at the layer height of the file: 0.2 mm for M8 and 0.3 mm for M12. A thread printed lying down is a different case, and this test does not cover it."
+        - "A steel M8 bolt in the printed nuts gives you the gap for a printed nut on a metal bolt."
+
+  - part: "Apply the result"
+
+  - id: apply
+    title: "Type the shrinkage and the wall correction"
+    points:
+      - "The card gives the new **Shrinkage compensation XY**. Type it in **Filament Settings › Advanced › Shrinkage compensation** and save the filament preset."
+      - "If the wall error is 0.05 mm or more, the card also gives an **XY Size Compensation**. First check the [flow](page:flow): too much plastic gives the same error. If the flow is right, type the value in **Print Settings › Advanced › Slicing › XY Size Compensation** (Expert mode) and save the print preset."
+      - "**XY size compensation moves every gap of the ladder by twice its value.** With −0.05 mm the peg gets 0.05 mm thinner all round and the hole 0.05 mm wider all round, so every gap grows by 0.10 mm per side. The fits you read before no longer hold: print the ladder and the key again and read them again. The same goes for the thread file."
+    more:
+      points:
+        - "New shrinkage value = 100 − mean ÷ 100 × (100 − value now), where the mean is the mean size of the three sides. With 0 in the profile that is 100 − mean: a mean of 99.70 gives 0.30 %."
+        - "The formula takes the value you printed with into account. Example: the profile had 0.20 % and the mean is 99.90. The new value is 100 − 99.90 ÷ 100 × 99.80 = 0.30 %, not 0.10 %."
+        - "XY size compensation = minus the wall error. Walls 0.06 mm too far out give −0.06 mm."
+        - "Below 0.05 mm the card gives no correction: the error is too close to what a caliper can read, and the correction would move every gap by twice as much."
+        - "A change of shrinkage compensation leaves the fits as they are: it scales the peg and the hole together."
+        - "The shrinkage value belongs to this filament on this printer. It corrects the shrinkage of the plastic and any small scale error of the printer together."
+        - "Height is not measured here. Leave **Shrinkage compensation Z** as it is."
+        - expert: "PrusaSlicer scales the model by 100 ÷ (100 − value). If the filaments used in one print have different values, it applies none and says so in a notification after slicing."
+
+  - id: apply-printer
+    title: "X against Y, and skew: only if the card shows them"
+    points:
+      - "The card compares the three sides. It shows **X against Y** only from 0.10 %, and **skew** only from 0.10 mm per 100 mm. Below that it says that the difference is within the noise of a caliper, and there is nothing to do."
+      - "**X against Y:** the printer makes parts longer along one axis than along the other. PrusaSlicer has one shrinkage value for both, so it cannot correct this. Check the belt tension of both axes, then the steps of each axis in the firmware."
+      - "**Skew:** X and Y are not at a right angle, so a square comes out leaning to one side. Square the frame of the printer first. Klipper can also correct skew in the firmware, and the card writes the line for it."
+    more:
+      points:
+        - beginner: "On a printer with skew, one diagonal of a printed square is longer than the other. Parts still look right, but they do not sit square against each other."
+        - "Side 1 lies along X. Sides 2 and 3 lean 60° to its left and to its right, so each holds a quarter of X and three quarters of Y. X scale = side 1. Y scale = (2 × side 2 + 2 × side 3 − side 1) ÷ 3. Skew = 1.155 × (side 2 − side 3), in mm per 100 mm."
+        - "The limits come from the caliper. With readings good to 0.03 mm, differences up to 0.07 % and 0.07 mm per 100 mm appear by chance."
+        - "The steps of an axis are `rotation_distance` in Klipper and `M92` in Marlin. Change them only after the belts, and only if a second print shows the same difference."
+        - expert: "**Klipper:** you need `[skew_correction]` in printer.cfg. Type the `SET_SKEW XY=…` line of the card, then `SKEW_PROFILE SAVE=my_skew` and `SAVE_CONFIG`. Load the profile in your start G-code, after homing, with `SKEW_PROFILE LOAD=my_skew`. The three numbers of the line are the two diagonals and one side of a 100 mm square with the skew that the triangle measured."
+        - expert: "The line is right only if the triangle was printed with skew correction off. It replaces any skew you had set before."
+
+  - id: use
+    title: "Use the gaps in your models"
+    points:
+      - "The card ends with a small table: one line for each fit, with the gap **per side** and **on the diameter**. Keep it with the filament."
+      - "**Per side** is the distance you move one face in CAD. **On the diameter** is twice that, and it is what you add to a hole. A hole for a 6 mm pin with 0.15 mm per side is drawn 6.30 mm."
+      - "For a **thread**, move every face of the nut's thread by the gap. For a **metal screw**, draw the hole with the diameter on the label."
+    more:
+      points:
+        - "The gaps hold for this filament with this nozzle, this layer height and this print profile. Change one of them, and the ladder is a short print to repeat."
+        - "They hold for holes and pegs printed upright, as on the ladder. A hole with a horizontal axis prints differently."
+        - "If press and free are next to each other on the ladder, there is no label between them. For a part that must move, use the free fit."
+
+  - id: check
+    title: "Check the new values"
+    points:
+      - "With the new values saved, print the base file again and measure the triangle. The mean size should be within 0.03 mm of 100.00, and the wall error below 0.05 mm."
+      - "Type the readings into the card with the value the profile has **now**. The card should tell you to keep it."
+
+  - id: when-again
+    title: "When to run it again"
+    points:
+      - "The triangle: for a new filament type or brand, and after work on belts, pulleys or frame."
+      - "The ladder and the key: also after a change of nozzle size, layer height or XY size compensation, and when a new filament fits differently from what you expect."
+
+  - id: share
+    title: "Share your result"
+    points:
+      - "Printed the test? **Post your Make** on the [Printables page](link:printables-dimensions-fit) with a photo of the parts, and say which filament you used and which gaps you found."
+    more:
+      points:
+        - "Makes help other users judge their own print, and they help the project grow."
+
+  - part: "Troubleshooting"
+
+  - id: troubleshooting
+    title: "The key fits nowhere, or everywhere"
+    points:
+      - "**The peg does not enter even `40`:** the parts print too fat. Check the [flow](page:flow) first, then the wall error of the triangle."
+      - "**The peg drops out even at `00` or `05`:** the parts print too thin. Check the flow, and whether your print profile already has a negative XY size compensation."
+      - "**Nothing drops out, even at `40`:** choose \"none\" for the free fit in the card. The press and sliding results are still valid."
+      - "**The printed bolt does not turn into `30`** (or `40` on the M12 file): check in the preview that the layer height is 0.2 mm (0.3 mm for M12). If it is not, the file was imported: open it again with **File › Open project**. If it is, the cause is the same as for the peg: flow, then wall error."
+    more:
+      points:
+        - "**A blob or a hair inside a hole or a thread** stops the key or the bolt. Remove it with a fingernail and try again. If every hole has them, look at [retraction](page:retraction) and temperature first."
+
+  - id: troubleshooting-more
+    title: "The numbers of the triangle look wrong"
+    points:
+      - "**Two readings of the same side differ by more than 0.03 mm:** you are squeezing, or a jaw is on a corner of the hexagon. Rest the jaws flat on the faces and close them gently."
+      - "**The new shrinkage value changes nothing in the next print:** PrusaSlicer older than 2.8 has no shrinkage compensation, and newer versions ignore it when two filaments in the same print have different values."
+      - "**The card gives a negative shrinkage value:** the part is larger than the model. Plastic does not grow, so the printer moves too far: check the belts and the steps per mm of both axes."
+    more:
+      points:
+        - misread: "**The wall error is taken for shrinkage.** A 20 mm cube that measures 20.10 mm may not have grown by 0.5 %: walls 0.05 mm too far out give the same reading, and on a 100 mm part they would still add 0.10 mm, not 0.50. The triangle tells the two apart because it is read from outside and from inside."
+        - misread: "**The gap labels are read as diameters.** `15` means 0.15 mm on each side, so the hole is 0.30 mm wider than the peg."
+        - misread: "**The round holes of the thread file are tried with the printed bolt.** They are for a metal screw, and their labels are diameters in mm."
+        - misread: "**One side is measured and the result typed into all three rows.** The card then shows no X against Y and no skew, even if the printer has them."

@@ -9,7 +9,9 @@ Sources (all YAML, all English):
     content/pages/<id>.yaml         one page each
     content/features/<id>.yaml      the features of a test's scoring sheet: they
                                     feed both the guide's "how to read it" steps
-                                    and the printable scorecard
+                                    and the printable scorecard; `maps:` holds
+                                    named drawings a step shows with
+                                    `map: <id>/<name>` (one, or a list)
     languages.yaml                  which languages are built
 
 Every translatable string is identified in the PO files by a **context**
@@ -209,6 +211,9 @@ def walk(src, fn):
             for k in ("alt", "caption"):
                 m[k] = t(base + "/map", m[k], "drawing " + k)
             m["labels"] = [t(base + "/map", x, "label inside the drawing: keep it short") for x in m["labels"]]
+        for name, m in (f.get("maps") or {}).items():
+            for k in ("alt", "caption"):
+                m[k] = t("%s/map-%s" % (base, name), m[k], "drawing " + k)
         f["rules"] = [t(base + "/rules", x, "scoring rule") for x in f.get("rules", [])]
         for x in f["features"]:
             c = "%s/%s" % (base, x["id"])

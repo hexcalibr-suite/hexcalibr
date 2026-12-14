@@ -986,6 +986,217 @@ SCORE_IDEX = """
 """
 
 
+# The dimensions-and-fit card (features `scoring: dims`). DIMS_FIT holds all of its maths and is kept
+# free of the DOM, so node can test it (js/test/dims-fit.test.js; the markers below delimit it).
+#
+# triangle(): the six caliper readings of the measuring truss (hexcalibr-core dimensions_fit.toml
+# [truss]: 104 outside, 96 inside, two walls of 4 mm between them) and the Shrinkage compensation XY
+# the filament profile has now. PrusaSlicer scales the model by 100 / (100 - value) (Print.cpp,
+# Print::shrinkage_compensation, 2.9.6), so with value c the plastic kept mean / 100 * (100 - c) / 100
+# of its size and the new value is 100 - mean / 100 * (100 - c).
+# The sides lie at 0, 60 and 120 degrees: with strains ex, ey and shear g (x' = x + g * y),
+#   side1 = ex, side2 = ex/4 + 3ey/4 + g*sqrt(3)/4, side3 = ex/4 + 3ey/4 - g*sqrt(3)/4
+# so ey = (2*side2 + 2*side3 - side1) / 3 and g = 2/sqrt(3) * (side2 - side3). g > 0 is what Klipper's
+# skew_correction calls a positive xy factor (it moves x by -y * factor); the SET_SKEW line gives the
+# diagonals AC, BD and the side AD of a 100 mm square sheared by g.
+# Limits: a 0.03 mm caliper gives 2 sigma of 0.025 % on the mean, 0.012 mm on the wall error and
+# 0.07 on X against Y and on skew (docs/phase2/dimensions-fit-proposal.md, section 2), so X against Y
+# and skew are shown from 0.10, the wall correction from 0.05 mm, a new shrinkage from 0.03 % of change.
+#
+# fits(): the places read on the ladder and on the thread file, as gaps per side and on the diameter.
+DIMS_FIT = """
+/*DIMS_FIT*/
+var DIMS_FIT = (function () {
+  var N = { out: 104, inn: 96, walls: 8, span: 3, curMax: 10, shrinkMin: 0.03, wallMin: 0.05,
+            axisMin: 0.10, skewMin: 0.10, eps: 1e-9 };
+  function rnd(v, d) { var p = Math.pow(10, d), x = Math.round(v * p) / p; return x === 0 ? 0 : x; }
+  function given(v) { return v !== null && v !== undefined; }
+  function ok(v) { return given(v) && !isNaN(v); }
+  // one side: {size, wall} or {note: 'missing' | 'bad' | 'swapped' | 'range_out' | 'range_in'}
+  function side(o, i) {
+    if (!given(o) || !given(i)) { return { note: 'missing' }; }
+    if (isNaN(o) || isNaN(i)) { return { note: 'bad' }; }
+    if (Math.abs(o - N.inn) < Math.abs(o - N.out) && Math.abs(i - N.out) < Math.abs(i - N.inn)) { return { note: 'swapped' }; }
+    if (Math.abs(o - N.out) > N.span) { return { note: 'range_out' }; }
+    if (Math.abs(i - N.inn) > N.span) { return { note: 'range_in' }; }
+    return { size: (o + i) / 2, wall: (o - i - N.walls) / 4 };
+  }
+  // q = {out: [3 readings], inn: [3 readings], current: Shrinkage compensation XY now, in % (null = 0)}
+  function triangle(q) {
+    var sides = [0, 1, 2].map(function (k) { return side(q.out[k], q.inn[k]); }), notes = [];
+    sides.forEach(function (s, k) { if (s.note && s.note !== 'missing') { notes.push({ k: s.note, side: k + 1 }); } });
+    var res = { sides: sides, notes: notes, complete: false };
+    if (sides.some(function (s) { return s.note; })) {
+      if (!notes.length && sides.some(function (s) { return !s.note; })) { notes.push({ k: 'missing' }); }
+      return res;
+    }
+    var cur = q.current;
+    if (given(cur) && (isNaN(cur) || Math.abs(cur) > N.curMax)) { notes.push({ k: 'current' }); return res; }
+    if (!given(cur)) { cur = 0; notes.push({ k: 'current0' }); }
+    var s = sides.map(function (x) { return x.size; });
+    res.complete = true;
+    res.current = cur;
+    res.mean = (s[0] + s[1] + s[2]) / 3;
+    res.shrink = rnd(100 - res.mean / 100 * (100 - cur), 2);
+    res.keep = Math.abs(res.shrink - cur) < N.shrinkMin - N.eps;
+    if (!res.keep && res.shrink < 0) { notes.push({ k: 'negative' }); }
+    res.wall = (sides[0].wall + sides[1].wall + sides[2].wall) / 3;
+    res.xy = Math.abs(res.wall) < N.wallMin - N.eps ? null : rnd(-res.wall, 2);
+    if (res.xy !== null) { notes.push({ k: 'xyfit' }); }
+    res.x = s[0];
+    res.y = (2 * s[1] + 2 * s[2] - s[0]) / 3;
+    res.axis = res.x - res.y;                              // % (the sides are 100 mm): + = X prints longer than Y
+    res.axisShown = Math.abs(res.axis) > N.axisMin - N.eps;
+    res.skew = 2 / Math.sqrt(3) * (s[1] - s[2]);           // mm per 100 mm, + = the 60 degree side is the longer one
+    res.skewShown = Math.abs(res.skew) > N.skewMin - N.eps;
+    res.setSkew = setSkew(res.skew / 100);
+    return res;
+  }
+  // AC, BD, AD of a 100 mm square sheared by `factor` (A at the origin, C opposite): Klipper's own input
+  function setSkew(factor) {
+    var ac = 100 * Math.sqrt(1 + (1 + factor) * (1 + factor)), bd = 100 * Math.sqrt(1 + (1 - factor) * (1 - factor));
+    return 'SET_SKEW XY=' + ac.toFixed(3) + ',' + bd.toFixed(3) + ',100.000';
+  }
+  // f = {round: [press, free], flat: [press, free], metal, thread, bite, pass}: gap labels in hundredths of a mm
+  // per side (bite and pass: hole diameters in mm), null = not read, 'none' = no place did it.
+  // ladder = the labels of the ladder, in order. Rows: {id, label, side, dia} with mm values, `none`, or
+  // for a sliding fit `labels` (the places between press and free; empty = there is none).
+  function fits(f, ladder) {
+    var rows = [], notes = [];
+    function gap(id, v, extra) {
+      if (!given(v)) { return; }
+      var r = v === 'none' ? { id: id, none: true } : { id: id, label: v, side: v / 100, dia: v / 50 };
+      if (extra && !r.none) { extra(r); }
+      rows.push(r);
+    }
+    [['round', f.round], ['flat', f.flat]].forEach(function (g) {
+      var p = (g[1] || [])[0], fr = (g[1] || [])[1];
+      gap(g[0] + '_press', p);
+      if (given(p) && given(fr) && p !== 'none' && fr !== 'none') {
+        if (p > fr) { notes.push({ k: 'order', row: g[0] }); }
+        else {
+          var between = ladder.filter(function (l) { return l > p && l < fr; });
+          rows.push({ id: g[0] + '_slide', labels: between,
+                      side: between.map(function (l) { return l / 100; }), dia: between.map(function (l) { return l / 50; }) });
+          if (p === fr) { notes.push({ k: 'same', row: g[0] }); }
+        }
+      }
+      gap(g[0] + '_free', fr);
+    });
+    gap('metal', f.metal, function (r) { r.hole = 6 + r.dia; });
+    gap('thread', f.thread);
+    [['bite', f.bite], ['pass', f.pass]].forEach(function (g) {
+      if (given(g[1])) { rows.push(g[1] === 'none' ? { id: g[0], none: true } : { id: g[0], label: g[1], dia: g[1] }); }
+    });
+    if (given(f.bite) && given(f.pass) && f.bite !== 'none' && f.pass !== 'none' && f.bite >= f.pass) { notes.push({ k: 'screw' }); }
+    return { rows: rows, notes: notes };
+  }
+  return { triangle: triangle, fits: fits, setSkew: setSkew, limits: N };
+})();
+/*END_DIMS_FIT*/
+"""
+
+SCORE_DIMS = """
+(function () {
+  var card = document.getElementById('dims');
+  if (!card) { return; }
+  var W = JSON.parse(card.dataset.words), D = JSON.parse(card.dataset.parts);
+  var dec = (1.5).toLocaleString(document.documentElement.lang || 'en').charAt(1) === ',' ? ',' : '.';
+  var selFile = document.getElementById('dims-file'), cur = document.getElementById('dims-cur');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fill(s) { var a = [].slice.call(arguments, 1); return s.replace(/%s/g, function () { return a.length ? a.shift() : ''; }); }
+  function num(s) {
+    s = (s || '').trim().replace(',', '.').replace(/\\u2212|\\u2013/g, '-');
+    if (s === '') { return null; }
+    return /^[+-]?(\\d+\\.?\\d*|\\.\\d+)$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function f(v, d) { var s = v.toFixed(d); if (parseFloat(s) === 0) { s = (0).toFixed(d); } return s.replace('-', '\\u2212').replace('.', dec); }
+  function sg(v, d) { var s = f(v, d); return (s.charAt(0) === '\\u2212' || parseFloat(v.toFixed(d)) === 0) ? s : '+' + s; }
+  function two(v) { return (v < 10 ? '0' : '') + v; }
+  function q(sel) { return card.querySelector(sel); }
+  function put(row, cls, text) { var c = q('[data-r="' + row + '"] .' + cls); if (c) { c.textContent = text; } }
+  function options(sel, list, fmt) {
+    var keep = sel.value;
+    sel.innerHTML = '<option value=""></option>' + list.map(function (v) { return '<option value="' + v + '">' + esc(fmt(v)) + '</option>'; }).join('') +
+                    '<option value="none">' + esc(W.none) + '</option>';
+    sel.value = keep; if (sel.value !== keep) { sel.value = ''; }
+  }
+  function pick(k) { var v = q('select[data-k="' + k + '"]').value; return v === '' ? null : v === 'none' ? 'none' : parseFloat(v); }
+  function thread() { return D.threads[selFile.value]; }
+  function setFile() {
+    var t = thread();
+    options(q('select[data-k="t"]'), t.gaps, two);
+    ['b', 'p'].forEach(function (k) { options(q('select[data-k="' + k + '"]'), t.holes, function (v) { return v.toFixed(1); }); });
+    [['thread', selFile.value], ['bite', t.screw], ['pass', t.screw]].forEach(function (x) {
+      var th = q('[data-r="' + x[0] + '"] th'); th.textContent = fill(th.dataset.name, x[1]);
+    });
+    card.querySelectorAll('[data-screw]').forEach(function (el) { el.textContent = fill(el.dataset.screw, t.screw); });
+    card.querySelectorAll('[data-nut]').forEach(function (el) { el.textContent = fill(el.dataset.nut, selFile.value); });
+  }
+  function note(n) {
+    if (n.k === 'order') { return fill(W.n_order, W[n.row]); }
+    if (n.k === 'same') { return fill(W.n_same, W[n.row]); }
+    return n.side ? fill(W['n_' + n.k], n.side) : W['n_' + n.k];
+  }
+  function compute() {
+    var out = [], inn = [];
+    [1, 2, 3].forEach(function (n) { out.push(num(q('input[data-k="o' + n + '"]').value)); inn.push(num(q('input[data-k="i' + n + '"]').value)); });
+    var r = DIMS_FIT.triangle({ out: out, inn: inn, current: num(cur.value) });
+    r.sides.forEach(function (s, k) {
+      put('s' + (k + 1), 'size', s.note ? '' : f(s.size, 2));
+      put('s' + (k + 1), 'wall', s.note ? '' : sg(s.wall, 3));
+    });
+    put('mean', 'size', r.complete ? f(r.mean, 2) : '');
+    put('mean', 'wall', r.complete ? sg(r.wall, 3) : '');
+    put('shrink', 'v', !r.complete ? '' : r.keep ? fill(W.v_keep, f(r.current, 2)) : fill(W.v_pct, f(r.shrink, 2)));
+    put('wall', 'v', r.complete ? fill(W.v_mm, sg(r.wall, 2)) : '');
+    put('xy', 'v', !r.complete ? '' : r.xy === null ? W.v_xy_none : fill(W.v_mm, sg(r.xy, 2)));
+    put('axis', 'v', !r.complete ? '' : !r.axisShown ? W.v_axis_none : fill(r.axis > 0 ? W.v_axis_long : W.v_axis_short, f(Math.abs(r.axis), 2)));
+    put('skew', 'v', !r.complete ? '' : !r.skewShown ? W.v_skew_none : fill(W.v_skew, sg(r.skew, 2)));
+    var k = document.getElementById('dims-klipper');
+    k.hidden = !(r.complete && r.skewShown);
+    document.getElementById('dims-skew').textContent = r.complete ? r.setSkew : '';
+    var typed = out.concat(inn).some(function (v) { return v !== null; });
+    document.getElementById('dims-note-t').innerHTML = !typed ? '' :
+      r.notes.map(function (n) { return '<li>' + esc(note(n)) + '</li>'; }).join('');
+    var t = thread();
+    var res = DIMS_FIT.fits({ round: [pick('rp'), pick('rf')], flat: [pick('fp'), pick('ff')], metal: pick('m'),
+                              thread: pick('t'), bite: pick('b'), pass: pick('p') }, D.ladder);
+    card.querySelectorAll('#dims-c tbody tr').forEach(function (tr) {
+      ['l', 's', 'd'].forEach(function (c) { tr.querySelector('.' + c).textContent = ''; });
+    });
+    res.rows.forEach(function (x) {
+      var kind = x.id.split('_')[0], mm = function (v) { return fill(W.v_mm, f(v, 2)); };
+      if (x.none) { put(x.id, 'l', W.none); put(x.id, 's', W.cv_none); return; }
+      if (x.labels) {
+        if (!x.labels.length) { put(x.id, 's', W.cv_between); return; }
+        put(x.id, 'l', x.labels.map(two).join(', '));
+        put(x.id, 's', x.side.map(mm).join(', '));
+        put(x.id, 'd', x.dia.map(function (v) { return fill(kind === 'round' ? W.cv_hole : W.cv_slot, f(v, 2)); }).join(', '));
+        return;
+      }
+      if (x.id === 'bite' || x.id === 'pass') { put(x.id, 'l', x.label.toFixed(1)); put(x.id, 'd', fill(W.cv_dia, f(x.dia, 1))); return; }
+      put(x.id, 'l', two(x.label));
+      put(x.id, 's', mm(x.side));
+      put(x.id, 'd', x.id === 'metal' ? fill(W.cv_metal, f(x.hole, 2)) : x.id === 'thread' ? W.cv_thread :
+          fill(kind === 'round' ? W.cv_hole : W.cv_slot, f(x.dia, 2)));
+    });
+    document.getElementById('dims-note-f').innerHTML = res.notes.map(function (n) { return '<li>' + esc(note(n)) + '</li>'; }).join('');
+  }
+  card.addEventListener('input', compute);
+  card.addEventListener('change', function (e) { if (e.target === selFile) { setFile(); } compute(); });
+  document.getElementById('azzera').addEventListener('click', function () {
+    card.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+    card.querySelectorAll('select[data-k]').forEach(function (s) { s.value = ''; });
+    compute();
+  });
+  document.getElementById('stampa').addEventListener('click', function () { window.print(); });
+  setFile();
+  compute();
+})();
+"""
+
+
 def versioned(name):
     """A stylesheet or script address that changes with its content
     (guide.css?v=1a2b3c4d): browsers keep these files for a while, and a new
@@ -1555,6 +1766,18 @@ class Site:
         svg = svg.replace("<svg ", "<svg focusable=\"false\" role=\"img\" aria-label=\"%s\" " % _e(self.plain(m["alt"])), 1)
         return "<figure class=\"mappa\">%s<figcaption>%s</figcaption></figure>" % (svg, self.md(m["caption"]))
 
+    def drawing(self, ref):
+        """A lettered drawing of a test's parts (`maps: {name: {svg, alt, caption}}` in a features
+        file; a step asks for it with `map: <features id>/<name>`). Inlined like the map, but with
+        every colour and size written in the SVG itself: no rule of the stylesheet touches it."""
+        fid, name = ref.split("/", 1)
+        m = self.features[fid]["maps"][name]
+        with open(os.path.join(self.photos_dir, m["svg"]), encoding="utf-8") as f:
+            svg = f.read().strip()
+        svg = svg.replace("<svg ", "<svg focusable=\"false\" role=\"img\" aria-label=\"%s\" " % _e(self.plain(m["alt"])), 1)
+        return ("<figure class=\"disegno disegno-%s\">%s<figcaption>%s</figcaption></figure>"
+                % (_e(name), svg, self.md(m["caption"])))
+
     @staticmethod
     def column(x):
         """A scorecard column head: its letter on the drawing, then its short name."""
@@ -1630,8 +1853,8 @@ class Site:
             if st.get("scorecard"):
                 body.append("<div class=\"scarica\"><a class=\"bottone\" href=\"%s\">%s</a></div>"
                             % (page_file(st["scorecard"]), _e(self.T("open_scorecard"))))
-            if st.get("map"):
-                body.append(self.map(self.features[st["map"]]))
+            for ref in ([st["map"]] if isinstance(st.get("map"), str) else st.get("map") or []):
+                body.append(self.drawing(ref) if "/" in ref else self.map(self.features[ref]))
             if st.get("ladder"):
                 body.append(self.ladder(st["ladder"]))
             if st.get("flowpick"):
@@ -1659,7 +1882,8 @@ class Site:
         score = ""
         if p.get("kind") == "scorecard":
             mode = self.features[p["features"]].get("scoring")
-            score = {"bands": SCORE_BANDS, "idex": IDEX_FIT + SCORE_IDEX, "flow": SCORE_FLOW}.get(mode, SCORE)
+            score = {"bands": SCORE_BANDS, "idex": IDEX_FIT + SCORE_IDEX, "flow": SCORE_FLOW,
+                     "dims": DIMS_FIT + SCORE_DIMS}.get(mode, SCORE)
         if any(st.get("ladder") for st in p.get("steps", [])):
             score += LADDER
         if any(st.get("flowpick") for st in p.get("steps", [])):
@@ -1735,6 +1959,8 @@ class Site:
             return self.scorecard_idex(fs)
         if fs.get("scoring") == "flow":
             return self.scorecard_flow(fs)
+        if fs.get("scoring") == "dims":
+            return self.scorecard_dims(p, fs)
         feats = fs["features"]
         nblocks = fs.get("blocks_max", 9)
         presets = {m["name"]: m["temps"] for m in fs.get("presets", [])}
@@ -1980,6 +2206,104 @@ class Site:
         r.append("<p class=\"nota\">%s</p>" % self.md(words["footer"]))
         r.append("</section>")
         return "\n".join(r)
+
+    def scorecard_dims(self, p, fs):
+        """The dimensions-and-fit card: six caliper readings of the triangle and the profile's
+        shrinkage value in; the new shrinkage, the wall error and its correction, X against Y and
+        skew out (DIMS_FIT.triangle). Then the places read by hand on the ladder and on the thread
+        file, and the table of gaps to keep (DIMS_FIT.fits). The result cells are in the page from
+        the start, empty: on paper they are filled in by hand."""
+        words = {k[len("dims_"):]: self.T(k) for k in self.ui if k.startswith("dims_")}
+        parts = {"ladder": fs["ladder"], "threads": fs["threads"]}
+        first = next(iter(fs["threads"]))
+        t0 = fs["threads"][first]
+        two = lambda v: "%02d" % v
+
+        def select(k, values, fmt, label):
+            return ("<select data-k=\"%s\" aria-label=\"%s\"><option value=\"\"></option>%s<option value=\"none\">%s</option></select>"
+                    % (k, _e(label), "".join("<option value=\"%s\">%s</option>" % (v, fmt(v)) for v in values),
+                       _e(words["none"])))
+
+        def number(k, label):
+            return ("<td class=\"temp\"><input type=\"text\" inputmode=\"decimal\" data-k=\"%s\" aria-label=\"%s\" "
+                    "placeholder=\"____\"></td>" % (k, _e(label)))
+
+        r = ["<section class=\"scorecard scorecard-dims\">"]
+        if fs.get("rules"):
+            r.append("<h2>%s</h2><ol class=\"regole\">%s</ol>"
+                     % (_e(fs.get("rule_title", "")), "".join("<li>%s</li>" % self.md(x) for x in fs["rules"])))
+        r.append("<div class=\"scheda-strumenti\"><button type=\"button\" id=\"azzera\">%s</button>"
+                 "<button type=\"button\" id=\"stampa\">%s</button></div>"
+                 % (_e(self.T("score_clear")), _e(self.T("score_print"))))
+        r.append("<div id=\"dims\" data-words=\"%s\" data-parts=\"%s\">"
+                 % (_e(json.dumps(words, ensure_ascii=False)), _e(json.dumps(parts, separators=(",", ":")))))
+        r.append("<p class=\"solo-stampa\">%s</p>" % _e(words["paper"]))
+
+        # 1. the triangle
+        r.append("<h2 class=\"dims-parte\">%s</h2>" % _e(words["t_title"]))
+        r.append("<div class=\"dims-due\">%s<div>" % self.drawing(p["features"] + "/jaws"))
+        r.append("<div class=\"scheda-wrap\"><table class=\"scheda scheda-dims\"><thead><tr><th scope=\"col\">%s</th>"
+                 "<th scope=\"col\">%s</th><th scope=\"col\">%s</th><th scope=\"col\">%s</th><th scope=\"col\">%s</th>"
+                 "</tr></thead><tbody>"
+                 % tuple(_e(words[k]) for k in ("side", "out", "in", "size", "wall")))
+        for n in (1, 2, 3):
+            r.append("<tr data-r=\"s%d\"><th scope=\"row\">%d</th>%s%s<td class=\"size\"></td><td class=\"wall\"></td></tr>"
+                     % (n, n, number("o%d" % n, "%s %d, %s" % (words["side"], n, words["out"])),
+                        number("i%d" % n, "%s %d, %s" % (words["side"], n, words["in"]))))
+        r.append("<tr data-r=\"mean\" class=\"dims-media\"><th scope=\"row\" colspan=\"3\">%s</th>"
+                 "<td class=\"size\"></td><td class=\"wall\"></td></tr></tbody></table></div>" % _e(words["mean"]))
+        r.append("<p class=\"dims-ora\"><label>%s <input id=\"dims-cur\" class=\"idex-cur\" inputmode=\"decimal\" "
+                 "placeholder=\"0\"></label></p></div></div>" % _e(words["cur"]))
+        r.append("<div class=\"tabella\"><table class=\"dims-esiti\"><tbody>")
+        for k in ("shrink", "wall", "xy", "axis", "skew"):
+            r.append("<tr data-r=\"%s\"><th scope=\"row\">%s</th><td class=\"v\"></td><td class=\"w\">%s</td></tr>"
+                     % (k, _e(words["r_" + k]), self.md(words["w_" + k])))
+        r.append("</tbody></table></div>")
+        r.append("<p id=\"dims-klipper\" hidden>%s <code id=\"dims-skew\"></code></p>" % self.md(words["klipper"]))
+        r.append("<ul class=\"punti dims-note\" id=\"dims-note-t\" aria-live=\"polite\"></ul>")
+
+        # 2. ladder and key, 3. thread file
+        r.append("<h2 class=\"dims-parte dims-pagina\">%s</h2>" % _e(words["f_title"]))
+        r.append("<div class=\"scheda-wrap\"><table class=\"scheda scheda-dims scheda-prove\"><thead><tr><th scope=\"col\"></th>"
+                 "<th scope=\"col\">%s</th><th scope=\"col\">%s</th></tr></thead><tbody>"
+                 % (_e(words["press"]), _e(words["free"])))
+        for key, a, b in (("round", "rp", "rf"), ("flat", "fp", "ff")):
+            r.append("<tr><th scope=\"row\">%s</th><td>%s</td><td>%s</td></tr>"
+                     % (_e(words[key]), select(a, fs["ladder"], two, "%s, %s" % (words[key], words["press"])),
+                        select(b, fs["ladder"], two, "%s, %s" % (words[key], words["free"]))))
+        r.append("<tr><th scope=\"row\">%s</th><td>%s</td><td class=\"vuota\"></td></tr></tbody></table></div>"
+                 % (_e(words["metal"]), select("m", fs["ladder"], two, words["metal"])))
+        r.append("<h2 class=\"dims-parte\">%s</h2>" % _e(words["th_title"]))
+        r.append("<p class=\"dims-ora\"><label>%s <select id=\"dims-file\">%s</select></label></p>"
+                 % (_e(words["file"]),
+                    "".join("<option value=\"%s\">%s</option>" % (_e(k), _e(v["name"])) for k, v in fs["threads"].items())))
+        r.append("<div class=\"scheda-wrap\"><table class=\"scheda scheda-dims scheda-prove\"><tbody>")
+        for k, word, attr, arg, values, fmt in (("t", "thread", "nut", first, t0["gaps"], two),
+                                                ("b", "bite", "screw", t0["screw"], t0["holes"], lambda v: "%.1f" % v),
+                                                ("p", "pass", "screw", t0["screw"], t0["holes"], lambda v: "%.1f" % v)):
+            r.append("<tr><th scope=\"row\" data-%s=\"%s\">%s</th><td>%s</td></tr>"
+                     % (attr, _e(words[word]), _e(words[word].replace("%s", arg)),
+                        select(k, values, fmt, words[word].replace("%s", arg))))
+        r.append("</tbody></table></div>")
+
+        # 4. the gaps to keep
+        r.append("<h2 class=\"dims-parte\">%s</h2>" % _e(words["c_title"]))
+        r.append("<div class=\"scheda-wrap\"><table class=\"scheda scheda-dims scheda-giochi\" id=\"dims-c\"><thead><tr>"
+                 "<th scope=\"col\">%s</th><th scope=\"col\">%s</th><th scope=\"col\">%s</th><th scope=\"col\">%s</th>"
+                 "</tr></thead><tbody>" % tuple(_e(words[k]) for k in ("c_fit", "c_label", "c_side", "c_dia")))
+        for rid in ("round_press", "round_slide", "round_free", "flat_press", "flat_slide", "flat_free",
+                    "metal", "thread", "bite", "pass"):
+            name = words["c_" + rid]
+            arg = first if rid == "thread" else t0["screw"]
+            r.append("<tr data-r=\"%s\"><th scope=\"row\" data-name=\"%s\">%s</th><td class=\"l\"></td><td class=\"s\"></td>"
+                     "<td class=\"d\"></td></tr>" % (rid, _e(name), _e(name.replace("%s", arg))))
+        r.append("</tbody></table></div>")
+        r.append("<ul class=\"punti dims-note\" id=\"dims-note-f\" aria-live=\"polite\"></ul>")
+        r.append("</div>")
+        r.append("<p class=\"nota\">%s</p>" % self.md(words["footer"]))
+        r.append("</section>")
+        return "\n".join(r)
+
 
 def wordmark(name):
     """'HexCalibr' -> <b>Hex</b>Calibr, as in the logo."""

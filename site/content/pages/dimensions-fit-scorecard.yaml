@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Matteo Beretta
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# The dimensions-and-fit card. Its rules, drawings and labels come from
+# content/features/dimensions-fit.yaml; the maths is DIMS_FIT in sitegen/render.py.
+id: dimensions-fit-scorecard
+kind: scorecard
+features: dimensions-fit
+title: "Dimensions and fit card"
+nav_title: "Dimensions and fit card"
+breadcrumb: "Printable card"
+description: "Type the six caliper readings of the triangle and the places you found by hand: the card gives the shrinkage value, the wall correction and the gaps to use in your models."
+intro: |
+  Type the six readings of the triangle and choose the places you found on the ladder, as the [dimensions and fit guide](page:dimensions-fit#read-triangle) explains. The card gives the values for PrusaSlicer and a table of gaps for your models. Each part works by itself: fill in only what you printed.
+
+  Also write down the **printer**, the filament **brand, type and colour**, the **nozzle**, the **layer height** and the **date**. The gaps are valid for that combination.
+callouts:
+  - kind: info
+    text: "The card follows the dimensions and fit test v0.1.1. On A4 it prints on two pages: the rules and the triangle on the first, the ladder, the thread file and the gaps on the second."
