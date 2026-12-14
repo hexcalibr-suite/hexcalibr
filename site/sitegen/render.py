@@ -1019,7 +1019,9 @@ var DIMS_FIT = (function () {
     if (Math.abs(o - N.inn) < Math.abs(o - N.out) && Math.abs(i - N.out) < Math.abs(i - N.inn)) { return { note: 'swapped' }; }
     if (Math.abs(o - N.out) > N.span) { return { note: 'range_out' }; }
     if (Math.abs(i - N.inn) > N.span) { return { note: 'range_in' }; }
-    return { size: (o + i) / 2, wall: (o - i - N.walls) / 4 };
+    var size = (o + i) / 2;
+    // the two 4 mm walls between the readings shrink with the part: 8 mm x size / 100
+    return { size: size, wall: (o - i - N.walls * size / 100) / 4 };
   }
   // q = {out: [3 readings], inn: [3 readings], current: Shrinkage compensation XY now, in % (null = 0)}
   function triangle(q) {
@@ -1703,12 +1705,13 @@ class Site:
         r.append("<p><button type=\"button\" id=\"flusso-cancella\">%s</button></p></form>" % _e(self.T("ladder_clear")))
         return "".join(r)
 
-    def step(self, sid, title, number, body_html, photos):
+    def step(self, sid, title, number, body_html, photos, top=""):
+        """`top`: html at full width under the title, above the photos and the text."""
         r = ["<section class=\"passo\" id=\"%s\">" % sid,
              "<h2>%s<a class=\"ancora\" href=\"#%s\">%s</a></h2>"
              % ("<span class=\"numero\">%s</span> " % _e(self.T("step_n") % number) if number else "",
                 sid, _e(title)),
-             "<div class=\"corpo%s\">" % ("" if photos else " solo-testo")]
+             top, "<div class=\"corpo%s\">" % ("" if photos else " solo-testo")]
         if photos:
             r.append("<div class=\"foto\">%s</div>" % "".join(self.photo(ph) for ph in photos))
         r.append("<div>%s</div></div></section>" % body_html)
@@ -1853,8 +1856,12 @@ class Site:
             if st.get("scorecard"):
                 body.append("<div class=\"scarica\"><a class=\"bottone\" href=\"%s\">%s</a></div>"
                             % (page_file(st["scorecard"]), _e(self.T("open_scorecard"))))
+            top = []
             for ref in ([st["map"]] if isinstance(st.get("map"), str) else st.get("map") or []):
-                body.append(self.drawing(ref) if "/" in ref else self.map(self.features[ref]))
+                if "/" not in ref:
+                    body.append(self.map(self.features[ref]))
+                else:      # beside photos the column is too narrow to read a drawing
+                    (top if st.get("photos") else body).append(self.drawing(ref))
             if st.get("ladder"):
                 body.append(self.ladder(st["ladder"]))
             if st.get("flowpick"):
@@ -1870,7 +1877,7 @@ class Site:
                 body.append("<div class=\"dopo\">%s</div>" % self.paras(st["after"]))
             body.append(self.more(st.get("more")))
             r.append(self.step(st["id"], st["title"], n if numbered else None, "".join(body),
-                               st.get("photos", [])))
+                               st.get("photos", []), "".join(top)))
         i = self.order.index(pid)
         before = self.order[i - 1] if i else None
         after = self.order[i + 1] if i + 1 < len(self.order) else None

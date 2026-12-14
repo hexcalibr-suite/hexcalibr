@@ -772,7 +772,7 @@ msgstr ""
 
 #. interface: dims_wall
 msgctxt "ui/dims_wall"
-msgid "Wall error = (outside − inside − 8) ÷ 4"
+msgid "Wall error = (outside − inside − 8 × size ÷ 100) ÷ 4"
 msgstr ""
 
 #. interface: dims_mean
@@ -877,7 +877,7 @@ msgstr ""
 
 #. interface: dims_v_axis_none
 msgctxt "ui/dims_v_axis_none"
-msgid "within the noise of a caliper"
+msgid "no difference a caliper can measure"
 msgstr ""
 
 #. interface: dims_v_skew
@@ -887,7 +887,7 @@ msgstr ""
 
 #. interface: dims_v_skew_none
 msgctxt "ui/dims_v_skew_none"
-msgid "within the noise of a caliper"
+msgid "none a caliper can measure"
 msgstr ""
 
 #. interface: dims_klipper
@@ -1989,8 +1989,8 @@ msgstr ""
 msgctxt "dimensions-fit"
 msgid ""
 "Open the file with **File › Open project**, never with **Import** and never "
-"from a ZIP. The project carries the holes, the labels and a few settings "
-"that the parts need."
+"from a ZIP. The project sets the position of the parts and a few settings "
+"they need, such as the layer height of the threads."
 msgstr ""
 
 #. box title
@@ -2517,16 +2517,17 @@ msgctxt "dimensions-fit/read-triangle"
 msgid ""
 "For each side the card works out the **size**, (outside + inside) ÷ 2, "
 "which is 100.00 when the part is right. It also works out the **wall "
-"error**, (outside − inside − 8) ÷ 4. In the model the two readings are 8 mm "
-"apart: two walls of 4 mm, so four wall faces, and each face carries the "
-"error once."
+"error**, (outside − inside − 8 × size ÷ 100) ÷ 4. In the model the two "
+"readings are 8 mm apart: two walls of 4 mm, which shrink with the rest of "
+"the part. What is left is the error of four wall faces, so it is divided by "
+"4."
 msgstr ""
 
 #. More: point
 msgctxt "dimensions-fit/read-triangle"
 msgid ""
-"Example: outside 103.78 and inside 95.62 give a size of 99.70 and a wall "
-"error of (103.78 − 95.62 − 8) ÷ 4 = +0.04 mm."
+"Example: outside 103.80 and inside 95.60 give a size of 99.70. The wall "
+"error is (103.80 − 95.60 − 8 × 99.70 ÷ 100) ÷ 4 = +0.06 mm."
 msgstr ""
 
 #. More: point (misread)
@@ -2632,7 +2633,7 @@ msgctxt "dimensions-fit/read-ladder"
 msgid ""
 "A printed peg in a printed hole adds two errors: the peg comes out a little "
 "fat and the hole a little tight. A metal part has its true size, so only "
-"the error of the hole is left, and it enters a smaller number."
+"the error of the hole is left, and it usually enters a smaller number."
 msgstr ""
 
 #. More: point
@@ -2901,8 +2902,8 @@ msgstr ""
 msgctxt "dimensions-fit/apply-printer"
 msgid ""
 "The card compares the three sides. It shows **X against Y** only from 0.10 "
-"%, and **skew** only from 0.10 mm per 100 mm. Below that it says that the "
-"difference is within the noise of a caliper, and there is nothing to do."
+"%, and **skew** only from 0.10 mm per 100 mm. Below that the difference is "
+"too small for a caliper to measure, and there is nothing to do."
 msgstr ""
 
 #. point
@@ -3120,9 +3121,9 @@ msgctxt "dimensions-fit/troubleshooting"
 msgid ""
 "**The printed bolt turns into no nut**, not even `30` (`40` on the M12 "
 "file): check in the preview that the layer height is 0.2 mm (0.3 mm for "
-"M12). If it is not, the file was imported: open it again with **File › Open "
-"project**. If it is, the cause is the same as for the peg: flow, then wall "
-"error."
+"M12). If it is not, the settings of the file were lost: open it again with "
+"**File › Open project**. If it is, the cause is the same as for the peg: "
+"flow, then wall error."
 msgstr ""
 
 #. More: point
@@ -3141,7 +3142,7 @@ msgstr ""
 #. point
 msgctxt "dimensions-fit/troubleshooting-more"
 msgid ""
-"**Two readings of the same side differ by more than 0.03 mm:** you are "
+"**The same reading, taken twice, differs by more than 0.03 mm:** you are "
 "squeezing, or a jaw is on a corner of the hexagon. Rest the jaws flat on "
 "the faces and close them gently."
 msgstr ""
@@ -13759,17 +13760,17 @@ msgstr ""
 #. scoring rule
 msgctxt "features/dimensions-fit/rules"
 msgid ""
-"The **wall error** is (outside − inside − 8) ÷ 4. From 0.05 mm up, the card "
-"gives an **XY Size Compensation** equal to minus the wall error. Check the "
-"flow before you type it."
+"The **wall error** is (outside − inside − 8 × size ÷ 100) ÷ 4. From 0.05 mm "
+"up, the card gives an **XY Size Compensation** equal to minus the wall "
+"error. Check the flow before you type it."
 msgstr ""
 
 #. scoring rule
 msgctxt "features/dimensions-fit/rules"
 msgid ""
 "**X against Y** and **skew** come from comparing the three sides. The card "
-"shows them only from 0.10 % and from 0.10 mm per 100 mm. Below that, a "
-"caliper cannot tell them from its own noise."
+"shows them only from 0.10 % and from 0.10 mm per 100 mm. Below that, they "
+"are too small for a caliper to measure."
 msgstr ""
 
 #. scoring rule

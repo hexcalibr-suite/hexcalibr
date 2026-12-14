@@ -183,7 +183,7 @@ def jaws(D, out):
     half_in = (t["centres"] + t["window"]) / 2                        # 48: far window walls, 96 apart
     assert abs(2 * half_out - 104) < 1e-9 and abs(2 * half_in - 96) < 1e-9
     W = 132.0
-    s = Svg(-68, -82, 66 + W, 60, 760, "df-jaws")
+    s = Svg(-68, -82, 66 + W, 66, 760, "df-jaws")
     for k, dx in enumerate((0.0, W)):
         draw_truss(s, p, dx)
         if k == 0:

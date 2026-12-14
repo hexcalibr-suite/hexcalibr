@@ -38,12 +38,15 @@ assert.strictEqual(r.shrink, 0); assert.strictEqual(r.keep, true); assert.strict
 assert.strictEqual(r.axisShown, false); assert.strictEqual(r.skewShown, false); count += 5;
 assert.strictEqual(kinds(r), '', 'a perfect part has no notes'); count++;
 
-// the guide's example: 103.78 and 95.62 on every side
-r = tri({ out: [103.78, 103.78, 103.78], inn: [95.62, 95.62, 95.62] }, 0);
+// the guide's example: 103.80 and 95.60 on every side
+r = tri({ out: [103.8, 103.8, 103.8], inn: [95.6, 95.6, 95.6] }, 0);
 near(r.mean, 99.70, 1e-9, 'example: mean');
 assert.strictEqual(r.shrink, 0.3); assert.strictEqual(r.keep, false); count += 2;
-near(r.wall, 0.04, 1e-9, 'example: wall error');
-assert.strictEqual(r.xy, null, 'a wall error of 0.04 mm proposes no correction'); count++;
+near(r.wall, 0.056, 1e-9, 'example: wall error');
+assert.strictEqual(r.xy, -0.06, 'example: correction'); count++;
+// shrinkage does not hide a wall error: 1 % and 0.05 mm still give the correction
+r = tri(print(-0.01, -0.01, 0, 0.05), 0);
+near(r.wall, 0.05, 1e-9, 'wall error with 1 % of shrinkage'); assert.strictEqual(r.xy, -0.05); count++;
 
 // a wall error alone leaves the mean where it is and comes back with its sign reversed
 r = tri(print(0, 0, 0, 0.06), 0);
@@ -60,7 +63,7 @@ assert.strictEqual(tri(print(0, 0, 0, 0.0499), 0).xy, null); count++;
 // uniform shrinkage of 0.45 %, nothing in the profile, no value typed: the card assumes 0 and says so
 r = tri(print(-0.0045, -0.0045, 0, 0), null);
 assert.strictEqual(r.shrink, 0.45); assert.strictEqual(kinds(r), 'current0'); count += 2;
-near(r.wall, -0.009, 1e-9, 'shrinkage alone shows as 8 x 0.45 % / 4 of wall error, below the limit');
+near(r.wall, 0, 1e-9, 'shrinkage alone is no wall error');
 assert.strictEqual(r.xy, null); count++;
 
 // 2. the round trip: the filament keeps 99.55 % of its size, whatever the profile holds while printing.
@@ -84,7 +87,7 @@ r = tri(print(-0.002, -0.005, 0, 0.03), 0);
 near(r.x, 99.8, 1e-3, 'X scale'); near(r.y, 99.5, 1e-3, 'Y scale'); near(r.axis, 0.3, 1e-3, 'X against Y');
 assert.strictEqual(r.axisShown, true); assert.strictEqual(r.skewShown, false); count += 2;
 near(r.skew, 0, 1e-9, 'no skew');
-near(r.wall, 0.03 - 8 * 0.004 / 4, 2e-3, 'wall error with a scale error');
+near(r.wall, 0.03, 1e-9, 'wall error with a scale error');
 r = tri(print(-0.003, -0.003, 0.0009, 0), 0);
 assert.strictEqual(r.skewShown, false, '0.09 mm per 100 mm stays hidden'); count++;
 assert.strictEqual(r.axisShown, false); count++;
