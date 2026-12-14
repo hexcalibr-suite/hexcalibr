@@ -262,7 +262,7 @@ steps:
   - id: check
     title: "Check the new values"
     points:
-      - "With the new values saved, print the base file again and measure the triangle. The mean size should be within 0.03 mm of 100.00, and the wall error below 0.05 mm."
+      - "With the new values saved, print the base file again and measure the triangle. The mean size should be within 0.03 mm of 100.00. The wall error reads the same as before, because the triangle always prints with XY size compensation at 0: its correction shows on the ladder, where the key now enters smaller numbers."
       - "Type the readings into the card with the value the profile has **now**. The card should tell you to keep it."
 
   - id: when-again

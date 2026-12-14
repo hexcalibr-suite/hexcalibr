@@ -3030,8 +3030,10 @@ msgstr ""
 msgctxt "dimensions-fit/check"
 msgid ""
 "With the new values saved, print the base file again and measure the "
-"triangle. The mean size should be within 0.03 mm of 100.00, and the wall "
-"error below 0.05 mm."
+"triangle. The mean size should be within 0.03 mm of 100.00. The wall error "
+"reads the same as before, because the triangle always prints with XY size "
+"compensation at 0: its correction shows on the ladder, where the key now "
+"enters smaller numbers."
 msgstr ""
 
 #. point
