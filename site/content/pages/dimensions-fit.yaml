@@ -17,7 +17,7 @@ numbered: true
 intro: |
   Three small parts in one file. A flat **triangle** that you measure with a caliper: it tells you how much the filament shrinks and whether your walls print too far out. A **ladder** of seven holes and seven dovetails, each a little looser than the one before, with a **key** that you try in them by hand: it tells you which gap to draw between two parts so that they press together, slide or come apart freely. A second file, optional, does the same for printed threads and for the holes of metal screws.
 
-  The base file takes about 10 g of filament{{TBD: and NN minutes, measured on the author's printer; the generator's estimate, not sliced, is 36 min}}, with **no changes to your profiles**.
+  The base file takes about 10 g of filament and 27 minutes on the author's printer, with **no changes to your profiles**.
 more:
   intro: |
     Each side of the triangle is measured twice: once across the outside of its two corners and once between the insides of their windows. Both readings touch the same 4 mm walls, one from each side. If the walls print too far out, the outside reading grows and the inside one shrinks by the same amount, so their mean stays where it was. The mean gives the size of the part and the difference gives the error of the walls.
@@ -115,7 +115,7 @@ steps:
         - "A warm part is still shrinking, and a flat part taken off a hot bed can bend."
         - "Do not scale, rotate or mirror the parts. The card needs side 1 of the triangle along X, as the file places it."
         - "If a corner of the triangle lifted from the bed while printing, the readings of the two sides that meet there are wrong. Print it again.{{TBD: ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
-        - "{{TBD: measured print time of the base file and of the thread files on the author's printer, without the start routine}}PrusaSlicer shows the time for your profiles after slicing."
+        - "The base file took 27 minutes on the author's printer, in PETG with 0.25 mm layers, without the start routine.{{TBD: measured print time of the thread files}} PrusaSlicer shows the time for your profiles after slicing."
 
   - id: read-triangle
     title: "Measure the triangle with the caliper"
