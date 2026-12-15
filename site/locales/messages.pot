@@ -1974,9 +1974,8 @@ msgid ""
 "together, slide or come apart freely. A second file, optional, does the "
 "same for printed threads and for the holes of metal screws.\n"
 "\n"
-"The base file takes about 11 g of filament and 27 minutes on the author's "
-"printer, with **no changes to your profiles**.{{TBD: time of the v0.1.2 "
-"base file, ladder with nine places}}\n"
+"The base file takes about 11 g of filament and 31 minutes on the author's "
+"printer, with **no changes to your profiles**.\n"
 msgstr ""
 
 #. More: intro
@@ -2417,8 +2416,8 @@ msgstr ""
 msgctxt "dimensions-fit/open"
 msgid ""
 "On the author's printer, in PETG with 0.25 mm layers and without the start "
-"routine, the base file took 27 minutes and the M8 thread file 34 minutes. "
-"PrusaSlicer shows the time for your profiles after slicing."
+"routine, the base file takes about 31 minutes and the M8 thread file 34 "
+"minutes. PrusaSlicer shows the time for your profiles after slicing."
 msgstr ""
 
 #. step title
