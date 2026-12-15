@@ -55,11 +55,11 @@ steps:
       - "**The ladder** tells you how much gap to leave between two parts in your own models: one number for a press fit, one for a sliding fit, one for a free fit."
       - "Run it **after flow**, once for each filament type and brand."
     photos:
-      - id: DF_overview
+      - id: DF_overview_PETG_VC4
         alt: "The base file printed: a flat triangle with a hexagon at each corner, a small key and a bar with nine holes, nine dovetails and the labels −10 to 40"
-        caption: "The three parts of the base file: the triangle, the key and the ladder.{{TBD: material and printer of the first real print}}"
+        caption: "The three parts of the base file in PETG: the triangle, the key and the ladder."
         aspect: "3/2"
-        shot: "TO TAKE with the first print. The three parts of the base file from above, slightly angled, as they lie on the bed: triangle with the key inside it, ladder in front with the labels readable. Raking light from the left so the stencil numbers 1, 2, 3 and -10 to 40 read clearly, matte dark background, crop 3:2. A second frame with the M8 thread strip and its bolt beside the base parts would serve the Printables cover."
+        shot: "DONE: _A646624, the v0.1.2 base: triangle with the key inside, the nine-place ladder in front, from above (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
     more:
       points:
         - "**Shrinkage:** plastic gets smaller as it cools. A part drawn 100 mm long comes out a few tenths of a millimetre short, and the longer the part, the more it loses. PrusaSlicer can print the part slightly larger to make up for it."
@@ -128,16 +128,16 @@ steps:
     scorecard: dimensions-fit-scorecard
     map: dimensions-fit/jaws
     photos:
-      - id: DF_caliper-outside
+      - id: DF_caliper-outside_PETG_VC4
         alt: "A caliper with its long jaws closed on the outer faces of two corner hexagons of the triangle, along side 1"
         caption: "The outside reading of side 1: the jaws sit flat on the outer faces of the two hexagons."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 5a). The triangle flat on a matte dark surface, caliper lying over it along side 1, long jaws closed on the two outer hexagon faces. From above, slightly angled so the display is readable; the tab with the number 1 visible. Soft light, no glare on the display. Crop 3:2."
-      - id: DF_caliper-inside
+        shot: "DONE: _A646618, outside jaws on side 1, display readable (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
+      - id: DF_caliper-inside_PETG_VC4
         alt: "The same caliper with its small inside jaws in two hexagonal windows of the triangle, opened against the far wall of each window"
         caption: "The inside reading of the same side: the small jaws open against the far wall of each window."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 5b). Same setting and framing as DF_caliper-outside, so the two photos read as a pair: the small inside jaws in the two windows of side 1, opened outwards. Close enough to see where each jaw touches the window wall. Crop 3:2."
+        shot: "DONE: _A646620, inside jaws in the windows of side 1, display readable (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
     more:
       points:
         - "Close the caliper with clean jaws and set it to zero before you start."
@@ -158,16 +158,16 @@ steps:
       - "The numbers between press and free are **sliding** fits: the part moves by hand and stays where you leave it."
       - "**Metal parts:** try a 6 mm magnet, or the smooth end of a 6 mm drill bit, in the same holes. Write down the smallest hole it enters with the force of a thumb."
     photos:
-      - id: DF_key-peg
+      - id: DF_key-peg_PETG_VC4
         alt: "The key held between two fingers with its round peg pushed into one of the holes of the ladder"
         caption: "The peg of the key in a hole of the ladder."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 4a). The ladder flat, labels towards the camera and readable; the key held between thumb and forefinger, its peg half-way into one hole (20 or 15). Side light. Crop 3:2."
-      - id: DF_key-dovetail
+        shot: "DONE: _A646621, the key held flat over the ladder, peg in a hole, all nine labels readable (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
+      - id: DF_key-dovetail_PETG_VC4
         alt: "The key pushed down over one dovetail of the ladder, its socket around the dovetail"
         caption: "The socket of the key over a dovetail: it goes on from above."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 4b). Same framing as DF_key-peg: the key coming down over one dovetail from above, socket half engaged, so the direction is clear. The label under that dovetail readable. Crop 3:2."
+        shot: "DONE: _A646622, the key coming down over a dovetail, all nine labels readable (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
     more:
       points:
         - "The key has one size. The ladder changes: each hole is wider than the one before, and each dovetail narrower."
@@ -189,21 +189,21 @@ steps:
       - "Write down the number on the label: it is the diameter to draw in your model."
     map: dimensions-fit/threads
     photos:
-      - id: DF_bolt-nut
+      - id: DF_bolt-nut_PETG_VC4
         alt: "The printed bolt being turned into one of the hexagonal nuts of the strip with two fingers"
         caption: "The printed bolt goes into the hexagonal nuts, turned with two fingers."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 3). The M8 strip flat, gap labels 05-30 towards the camera and readable; two fingers turning the printed bolt into one nut, bolt half-way in. Crop 3:2."
-      - id: DF_screw-bite
+        shot: "DONE: _A646625, two fingers turning the printed bolt into a nut (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
+      - id: DF_screw-bite_PETG_VC4
         alt: "A metal M3 screw being driven with a screwdriver into one of the small round holes of the strip"
         caption: "A metal M3 screw driven into a round hole: here it bites."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 1). The M8 strip with the round holes and their diameter labels (2.6-3.6) towards the camera; a metal M3 screw being driven with the screwdriver into the largest hole where it still bites. The M3 name on the tab visible if possible. Crop 3:2."
-      - id: DF_screw-pass
+        shot: "DONE: _A646630, the M3 screw driven with the screwdriver into the 3.0 hole (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
+      - id: DF_screw-pass_PETG_VC4
         alt: "The same metal M3 screw dropped into a larger round hole of the strip, sitting in it without having been turned"
         caption: "The same screw in the first hole where it slides in without turning."
         aspect: "3/2"
-        shot: "TO TAKE with the first print (owner's list, photo 2). Same framing as DF_screw-bite: the same screw dropping freely through the first hole where it passes, no screwdriver, fingers just releasing it. Crop 3:2."
+        shot: "DONE: _A646629, the M3 screw dropped into the 3.2 hole, fingers releasing it (2026-12-15, Sony A6400, S-Log2 raw developed with Core Image and graded to the published photos: warm grey foam, golden yellow); crop 3:2, 2400 x 1600, sRGB."
     more:
       points:
         - "The M12 file is read the same way. Its nuts go from `10` to `40`, and its round holes are for an M4 screw, from `3.6` to `4.6`."

@@ -2425,11 +2425,10 @@ msgstr ""
 #. photo caption
 msgctxt "dimensions-fit/what-for"
 msgid ""
-"The three parts of the base file: the triangle, the key and the "
-"ladder.{{TBD: material and printer of the first real print}}"
+"The three parts of the base file in PETG: the triangle, the key and the "
+"ladder."
 msgstr ""
-"I tre pezzi del file base: il triangolo, la chiave e la scala.{{TBD: "
-"material and printer of the first real print}}"
+"I tre pezzi del file base in PETG: il triangolo, la chiave e la scala."
 
 #. More: point
 msgctxt "dimensions-fit/what-for"
