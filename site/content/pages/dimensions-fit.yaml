@@ -115,7 +115,7 @@ steps:
         - "A warm part is still shrinking, and a flat part taken off a hot bed can bend."
         - "Do not scale, rotate or mirror the parts. The card needs side 1 of the triangle along X, as the file places it."
         - "If a corner of the triangle lifted from the bed while printing, the readings of the two sides that meet there are wrong. Print it again.{{TBD: ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
-        - "The base file took 27 minutes on the author's printer, in PETG with 0.25 mm layers, without the start routine.{{TBD: measured print time of the thread files}} PrusaSlicer shows the time for your profiles after slicing."
+        - "On the author's printer, in PETG with 0.25 mm layers and without the start routine, the base file took 27 minutes and the M8 thread file 34 minutes. PrusaSlicer shows the time for your profiles after slicing."
 
   - id: read-triangle
     title: "Measure the triangle with the caliper"
