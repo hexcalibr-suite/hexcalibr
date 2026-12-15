@@ -1008,7 +1008,7 @@ DIMS_FIT = """
 /*DIMS_FIT*/
 var DIMS_FIT = (function () {
   var N = { out: 104, inn: 96, walls: 8, span: 3, curMax: 10, shrinkMin: 0.03, wallMin: 0.05,
-            axisMin: 0.10, skewMin: 0.10, eps: 1e-9 };
+            axisMin: 0.10, skewMin: 0.10, spreadMax: 0.04, eps: 1e-9 };
   function rnd(v, d) { var p = Math.pow(10, d), x = Math.round(v * p) / p; return x === 0 ? 0 : x; }
   function given(v) { return v !== null && v !== undefined; }
   function ok(v) { return given(v) && !isNaN(v); }
@@ -1043,6 +1043,14 @@ var DIMS_FIT = (function () {
     res.keep = Math.abs(res.shrink - cur) < N.shrinkMin - N.eps;
     if (!res.keep && res.shrink < 0) { notes.push({ k: 'negative' }); }
     res.wall = (sides[0].wall + sides[1].wall + sides[2].wall) / 3;
+    // the walls print alike on all three sides: a side whose wall error stands apart was misread (a jaw on a
+    // seam, or not on the far wall of a window). The odd one is the side farthest from the median.
+    var w = sides.map(function (x) { return x.wall; }), med = w.slice().sort(function (a, b) { return a - b; })[1];
+    res.spread = Math.max.apply(null, w) - Math.min.apply(null, w);
+    if (res.spread > N.spreadMax + N.eps) {
+      var odd = [0, 1, 2].reduce(function (a, k) { return Math.abs(w[k] - med) > Math.abs(w[a] - med) ? k : a; }, 0);
+      notes.push({ k: 'spread', side: odd + 1 });
+    }
     res.xy = Math.abs(res.wall) < N.wallMin - N.eps ? null : rnd(-res.wall, 2);
     if (res.xy !== null) { notes.push({ k: 'xyfit' }); }
     res.x = s[0];

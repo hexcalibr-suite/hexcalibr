@@ -66,6 +66,26 @@ assert.strictEqual(r.shrink, 0.45); assert.strictEqual(kinds(r), 'current0'); co
 near(r.wall, 0, 1e-9, 'shrinkage alone is no wall error');
 assert.strictEqual(r.xy, null); count++;
 
+// a misread side: the owner's first print (PETG, 15 Dec 2026). The first inside reading of side 2 was 0.07 low;
+// its wall error stood 0.04 apart from the others and made a skew of -0.13 out of nothing. Measured again, no note.
+r = tri({ out: [103.72, 103.86, 103.87], inn: [95.73, 95.70, 95.92] }, 0);
+assert.strictEqual(kinds(r), 'spread2', 'the misread side is named'); count++;
+assert(r.complete && r.skewShown); count++;                       // the results still show, with the note above them
+r = tri({ out: [103.72, 103.86, 103.87], inn: [95.75, 95.77, 95.90] }, 0);
+assert.strictEqual(kinds(r), '', 'measured again: no note'); count++;
+near(r.shrink, 0.19, 1e-9, 'measured again: shrinkage');
+assert.strictEqual(r.skewShown, false); count++;
+// skew, X/Y and shrinkage never change the wall error of a side, so they never raise the note
+r = tri(print(-0.006, -0.002, 0.004, 0.03), 0);
+near(r.spread, 0, 1e-9, 'a sheared, anisotropic part with fat walls: same wall error on every side');
+assert.strictEqual(kinds(r).indexOf('spread'), -1); count++;
+// the odd side is found wherever it is
+[0, 1, 2].forEach(function (k) {
+  var p = print(-0.003, -0.003, 0, 0.01);
+  p.inn[k] -= 0.2;
+  assert.strictEqual(kinds(tri(p, 0)), 'spread' + (k + 1), 'odd side ' + (k + 1)); count++;
+});
+
 // 2. the round trip: the filament keeps 99.55 % of its size, whatever the profile holds while printing.
 // PrusaSlicer prints the model 100 / (100 - c) times larger; the new value must always be 0.45.
 [0, 0.2, 0.45, 0.8, -0.3, 2].forEach(function (c) {

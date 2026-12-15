@@ -178,6 +178,7 @@ dims_n_range_in: "Side %s: the inside reading should be near 96 mm. Measure it a
 dims_n_current: "The value in the profile must be a number between −10 and 10 %."
 dims_n_current0: "No profile value typed: the card takes it as 0."
 dims_n_negative: "The new value is negative: the part came out larger than the model. Plastic does not grow, so the printer moves too far. Check the belts and the steps per mm before you type it."
+dims_n_spread: "Side %s: its wall error is not the same as on the other two sides. The walls print alike on all three, so one reading of this side is probably wrong: a jaw on a seam, or not on the far wall of a window. Measure this side again, outside and inside, before you trust the results."
 dims_n_xyfit: "XY Size Compensation moves every gap of the ladder and of the thread file by twice its value. Print them again with it before you read the fits."
 dims_n_order: "%s: press has a larger number than free. Try the two again."
 dims_n_same: "%s: the first place the key enters is already free. A press fit lies between this label and the one before it."
