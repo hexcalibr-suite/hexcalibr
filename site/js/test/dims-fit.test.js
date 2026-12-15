@@ -178,7 +178,7 @@ r = tri(print(0, 0, 0, 0), NaN);
 assert.strictEqual(kinds(r), 'current'); count++;
 
 // 7. the fits table. Ladder and thread labels as in hexcalibr-core dimensions_fit.toml
-var LADDER = [0, 5, 10, 15, 20, 30, 40];
+var LADDER = [-10, -5, 0, 5, 10, 15, 20, 30, 40];
 function row(res, id) { return res.rows.filter(function (x) { return x.id === id; })[0]; }
 var f = FIT.fits({ round: [10, 20], flat: [5, 15], metal: 5, thread: 15, bite: 2.8, pass: 3.4 }, LADDER);
 assert.deepStrictEqual(f.notes, []); count++;
@@ -207,6 +207,11 @@ f = FIT.fits({ round: [20, 'none'], metal: null, thread: null }, LADDER);
 assert.strictEqual(row(f, 'round_free').none, true); assert.strictEqual(row(f, 'round_slide'), undefined);
 assert.strictEqual(f.rows.length, 2); count += 3;
 assert.deepStrictEqual(FIT.fits({}, LADDER), { rows: [], notes: [] }); count++;
+// below zero (v0.1.2): the owner's ladder reprint, PETG, 15 Dec 2026: -10 no, -05 press, 00 slides, 10 free
+f = FIT.fits({ round: [-5, 10] }, LADDER);
+near(row(f, 'round_press').side, -0.05, 1e-12, 'press at -05: per side');
+near(row(f, 'round_press').dia, -0.10, 1e-12, 'press at -05: on the diameter');
+assert.deepStrictEqual(row(f, 'round_slide').labels, [0, 5]); count++;
 // the screw bites in a larger hole than the one it slides through: a note
 assert.deepStrictEqual(FIT.fits({ bite: 3.4, pass: 3.0 }, LADDER).notes, [{ k: 'screw' }]); count++;
 assert.deepStrictEqual(FIT.fits({ bite: 3.0, pass: 3.0 }, LADDER).notes, [{ k: 'screw' }]); count++;

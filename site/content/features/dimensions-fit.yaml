@@ -4,7 +4,7 @@
 # The dimensions-and-fit card (pages/dimensions-fit-scorecard.yaml): its rules, the
 # three drawings of the guide and the labels engraved on the parts.
 #
-# Aligned with the test definition v0.1.1: hexcalibr-core
+# Aligned with the test definition v0.1.2: hexcalibr-core
 # suite/definitions/dimensions_fit.toml ([truss], [ladder] gaps, [threads.M8] and
 # [threads.M12] gaps, holes and screw). If the TOML changes, change `ladder:` and
 # `threads:` here. The card's maths is DIMS_FIT in sitegen/render.py, tested by
@@ -12,7 +12,7 @@
 #
 # `scoring: dims` switches the scorecard to this mode. There are no scored
 # features: `features:` stays empty.
-status: "dimensions and fit v0.1.1"
+status: "dimensions and fit v0.1.2"
 scoring: dims
 
 title: "Dimensions and fit card"
@@ -23,13 +23,13 @@ rules:
   - "The **size** of a side is (outside + inside) ÷ 2, and it is 100.00 when the part is right. The new **Shrinkage compensation XY** is 100 − mean ÷ 100 × (100 − value now)."
   - "The **wall error** is (outside − inside − 8 × size ÷ 100) ÷ 4. From 0.05 mm up, the card gives an **XY Size Compensation** equal to minus the wall error. Check the flow before you type it. The three sides should give the same wall error: if one differs from the others by more than 0.04 mm, the card asks you to measure that side again."
   - "**X against Y** and **skew** come from comparing the three sides. The card shows them only from 0.10 % and from 0.10 mm per 100 mm. Below that, they are too small for a caliper to measure."
-  - "**Ladder.** The labels are gaps **per side in hundredths of a millimetre**: 15 is 0.15 mm. **Press** is the smallest number where the key goes in with the force of a thumb. **Free** is the smallest number where it drops out by itself when you turn the ladder over. The labels between the two are **sliding** fits."
+  - "**Ladder.** The labels are gaps **per side in hundredths of a millimetre**: 15 is 0.15 mm, and −05 is a hole 0.05 mm smaller all round than the peg. **Press** is the smallest number where the key goes in with the force of a thumb. **Free** is the smallest number where it drops out by itself when you turn the ladder over. The labels between the two are **sliding** fits."
   - "**Thread file.** The hexagonal nuts are for the printed bolt, and their labels are gaps like those of the ladder. The round holes are for a metal screw, and their labels are **diameters in mm** (2.6). Choose the largest hole where the screw still bites and the smallest where it slides in without turning."
   - "The last table gives every gap twice. **Per side** is the distance you move one face in CAD. **On the diameter** is twice that: it is what you add to a hole, or to the width of a slot."
 
 # the labels on the parts (dimensions_fit.toml): ladder gaps, and for each thread file its
 # nut gaps (hundredths of a mm per side) and its screw holes (diameters in mm)
-ladder: [0, 5, 10, 15, 20, 30, 40]
+ladder: [-10, -5, 0, 5, 10, 15, 20, 30, 40]
 threads:
   M8:
     name: "dimensions-fit_thread-M8.3mf"
@@ -47,7 +47,7 @@ threads:
 maps:
   base:
     svg: maps/dimensions-fit_base.svg
-    alt: "The base file seen from above. A: the triangle, with a hexagon and a hexagonal window at each corner. B: the tab with the number of a side. C: the round peg on the key, which lies inside the triangle. D: the dovetail socket at the end of the key. E: the seven round holes of the ladder. F: the seven dovetails on its back edge. G: the strip with the labels 00, 05, 10, 15, 20, 30, 40."
+    alt: "The base file seen from above. A: the triangle, with a hexagon and a hexagonal window at each corner. B: the tab with the number of a side. C: the round peg on the key, which lies inside the triangle. D: the dovetail socket at the end of the key. E: the nine round holes of the ladder. F: the nine dovetails on its back edge. G: the strip with the labels −10, −05, 00, 05, 10, 15, 20, 30, 40."
     caption: "The base file as it lies on the bed. **A** the triangle to measure, **B** the number of each side. **C** the peg and **D** the socket of the key. **E** the holes and **F** the dovetails of the ladder, **G** their gap labels."
   jaws:
     svg: maps/dimensions-fit_jaws.svg

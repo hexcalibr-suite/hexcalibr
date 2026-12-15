@@ -15,9 +15,9 @@ nav_title: "Dimensions, shrinkage and fit"
 description: "Make printed parts come out the right size, and find the gap that makes two parts fit: a triangle to measure with a caliper, a ladder of gaps to try by hand, and a thread file."
 numbered: true
 intro: |
-  Three small parts in one file. A flat **triangle** that you measure with a caliper: it tells you how much the filament shrinks and whether your walls print too far out. A **ladder** of seven holes and seven dovetails, each a little looser than the one before, with a **key** that you try in them by hand: it tells you which gap to draw between two parts so that they press together, slide or come apart freely. A second file, optional, does the same for printed threads and for the holes of metal screws.
+  Three small parts in one file. A flat **triangle** that you measure with a caliper: it tells you how much the filament shrinks and whether your walls print too far out. A **ladder** of nine holes and nine dovetails, each a little looser than the one before, with a **key** that you try in them by hand: it tells you which gap to draw between two parts so that they press together, slide or come apart freely. A second file, optional, does the same for printed threads and for the holes of metal screws.
 
-  The base file takes about 10 g of filament and 27 minutes on the author's printer, with **no changes to your profiles**.
+  The base file takes about 11 g of filament and 27 minutes on the author's printer, with **no changes to your profiles**.{{TBD: time of the v0.1.2 base file, ladder with nine places}}
 more:
   intro: |
     Each side of the triangle is measured twice: once across the outside of its two corners and once between the insides of their windows. Both readings touch the same 4 mm walls, one from each side. If the walls print too far out, the outside reading grows and the inside one shrinks by the same amount, so their mean stays where it was. The mean gives the size of the part and the difference gives the error of the walls.
@@ -56,10 +56,10 @@ steps:
       - "Run it **after flow**, once for each filament type and brand."
     photos:
       - id: DF_overview
-        alt: "The base file printed: a flat triangle with a hexagon at each corner, a small key and a bar with seven holes, seven dovetails and the labels 00 to 40"
+        alt: "The base file printed: a flat triangle with a hexagon at each corner, a small key and a bar with nine holes, nine dovetails and the labels −10 to 40"
         caption: "The three parts of the base file: the triangle, the key and the ladder.{{TBD: material and printer of the first real print}}"
         aspect: "3/2"
-        shot: "TO TAKE with the first print. The three parts of the base file from above, slightly angled, as they lie on the bed: triangle with the key inside it, ladder in front with the labels readable. Raking light from the left so the stencil numbers 1, 2, 3 and 00-40 read clearly, matte dark background, crop 3:2. A second frame with the M8 thread strip and its bolt beside the base parts would serve the Printables cover."
+        shot: "TO TAKE with the first print. The three parts of the base file from above, slightly angled, as they lie on the bed: triangle with the key inside it, ladder in front with the labels readable. Raking light from the left so the stencil numbers 1, 2, 3 and -10 to 40 read clearly, matte dark background, crop 3:2. A second frame with the M8 thread strip and its bolt beside the base parts would serve the Printables cover."
     more:
       points:
         - "**Shrinkage:** plastic gets smaller as it cools. A part drawn 100 mm long comes out a few tenths of a millimetre short, and the longer the part, the more it loses. PrusaSlicer can print the part slightly larger to make up for it."
@@ -151,7 +151,7 @@ steps:
   - id: read-ladder
     title: "Try the key in the ladder"
     points:
-      - "The numbers on the ladder are **gaps per side, in hundredths of a millimetre**: `05` is 0.05 mm, `15` is 0.15 mm, `40` is 0.40 mm. At `15` the hole is 6.30 mm wide for a 6.00 mm peg, with 0.15 mm all round."
+      - "The numbers on the ladder are **gaps per side, in hundredths of a millimetre**: `05` is 0.05 mm, `15` is 0.15 mm, `40` is 0.40 mm. At `15` the hole is 6.30 mm wide for a 6.00 mm peg, with 0.15 mm all round. The first two are below zero: at `-05` the hole is 5.90 mm, 0.05 mm smaller all round than the peg."
       - "**Round holes:** push the peg of the key into each hole. Start at `40` and go down."
       - "**Dovetails:** push the socket at the end of the key down over each dovetail, from above. Start at `40` and go down."
       - "For each of the two write down two numbers. **Press** is the smallest number where the key still goes in with the force of a thumb. **Free** is the smallest number where it drops out by itself when you turn the ladder over."
@@ -171,9 +171,9 @@ steps:
     more:
       points:
         - "The key has one size. The ladder changes: each hole is wider than the one before, and each dovetail narrower."
-        - "Round holes usually print a little tighter than flat faces, so the two rows often give different numbers. Use the round result for pins, shafts and magnets. Use the dovetail result for every fit between flat faces: dovetails, sliding rails, tabs in slots, lids."
-        - "A printed peg in a printed hole adds two errors: the peg comes out a little fat and the hole a little tight. A metal part has its true size, so only the error of the hole is left, and it usually enters a smaller number."
-        - "At `00` the hole and the peg are drawn the same size, with no gap at all."
+        - "Round holes and flat faces often give different numbers, and the difference can go either way. Use the round result for pins, shafts and magnets. Use the dovetail result for every fit between flat faces: dovetails, sliding rails, tabs in slots, lids."
+        - "A printed peg in a printed hole adds two errors, the one of the peg and the one of the hole. A metal part has its true size, so only the error of the hole is left, and it can enter a different number."
+        - "At `00` the hole and the peg are drawn the same size, with no gap at all. At `-05` and `-10` the hole is drawn smaller than the peg, and each dovetail wider than the socket. Many printers make small pegs thinner than drawn: on the author's printer the peg came out 5.67 mm, so the press fit was at `-05`."
         - "Turn the peg a quarter of a turn and try again. If it enters one way and not the other, a seam is in the way. Your own parts will have a seam too, so keep the tighter result."
         - "The top edges of the holes and of the dovetails are cut back by 0.3 mm to help the key start. The key has entered only when it goes all the way down."
         - "A long sliding rail is never as straight as a 4 mm dovetail: for rails of 40 mm and more, start one label looser.{{TBD: confirm the size of this step with a long printed rail}}"
@@ -285,7 +285,7 @@ steps:
     title: "The key fits nowhere, or everywhere"
     points:
       - "**The peg enters no hole**, not even `40`: the parts print too fat. Check the [flow](page:flow) first, then the wall error of the triangle."
-      - "**The peg drops out of every hole**, even `00` or `05`: the parts print too thin. Check the flow, and whether your print profile already has a negative XY size compensation."
+      - "**The peg drops out of every hole**, even `-10` or `-05`: the parts print too thin. Check the flow, and whether your print profile already has a negative XY size compensation."
       - "**Nothing drops out**, not even at `40`: choose \"none\" for the free fit in the card. The press and sliding results are still valid."
       - "**The printed bolt turns into no nut**, not even `30` (`40` on the M12 file): check in the preview that the layer height is 0.2 mm (0.3 mm for M12). If it is not, the settings of the file were lost: open it again with **File › Open project**. If it is, the cause is the same as for the peg: flow, then wall error."
     more:

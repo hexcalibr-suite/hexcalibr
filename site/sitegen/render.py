@@ -1122,7 +1122,7 @@ SCORE_DIMS = """
   }
   function f(v, d) { var s = v.toFixed(d); if (parseFloat(s) === 0) { s = (0).toFixed(d); } return s.replace('-', '\\u2212').replace('.', dec); }
   function sg(v, d) { var s = f(v, d); return (s.charAt(0) === '\\u2212' || parseFloat(v.toFixed(d)) === 0) ? s : '+' + s; }
-  function two(v) { return (v < 10 ? '0' : '') + v; }
+  function two(v) { var a = Math.abs(v); return (v < 0 ? '\\u2212' : '') + (a < 10 ? '0' : '') + a; }
   function q(sel) { return card.querySelector(sel); }
   function put(row, cls, text) { var c = q('[data-r="' + row + '"] .' + cls); if (c) { c.textContent = text; } }
   function options(sel, list, fmt) {
@@ -2232,7 +2232,7 @@ class Site:
         parts = {"ladder": fs["ladder"], "threads": fs["threads"]}
         first = next(iter(fs["threads"]))
         t0 = fs["threads"][first]
-        two = lambda v: "%02d" % v
+        two = lambda v: ("\u2212" if v < 0 else "") + "%02d" % abs(v)
 
         def select(k, values, fmt, label):
             return ("<select data-k=\"%s\" aria-label=\"%s\"><option value=\"\"></option>%s<option value=\"none\">%s</option></select>"
