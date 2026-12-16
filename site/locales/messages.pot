@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15\n"
+"POT-Creation-Date: 2026-12-16\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2408,8 +2408,7 @@ msgstr ""
 msgctxt "dimensions-fit/open"
 msgid ""
 "If a corner of the triangle lifted from the bed while printing, the "
-"readings of the two sides that meet there are wrong. Print it again.{{TBD: "
-"ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+"readings of the two sides that meet there are wrong. Print it again."
 msgstr ""
 
 #. More: point
@@ -2451,8 +2450,9 @@ msgstr ""
 #. point
 msgctxt "dimensions-fit/read-triangle"
 msgid ""
-"Keep the jaws flat on the part and **close them gently**. If you squeeze, "
-"the triangle gives way and the reading is short."
+"Keep the jaws flat on the part. Move them with the thumb wheel, outside and "
+"inside alike, and **stop as soon as they touch the faces**. Do not push "
+"them any harder: the triangle gives way and the reading changes."
 msgstr ""
 
 #. point
@@ -2509,14 +2509,6 @@ msgctxt "dimensions-fit/read-triangle"
 msgid ""
 "Take each reading twice. If the two differ by more than 0.03 mm, take it "
 "again."
-msgstr ""
-
-#. More: point
-msgctxt "dimensions-fit/read-triangle"
-msgid ""
-"By calculation, a hard squeeze shortens a reading by 0.05 mm or more. The "
-"thumb wheel of the caliper, turned until the jaws touch, is enough.{{TBD: "
-"check on the first print how much the readings change with the force}}"
 msgstr ""
 
 #. More: point
@@ -2668,14 +2660,6 @@ msgctxt "dimensions-fit/read-ladder"
 msgid ""
 "The top edges of the holes and of the dovetails are cut back by 0.3 mm to "
 "help the key start. The key has entered only when it goes all the way down."
-msgstr ""
-
-#. More: point
-msgctxt "dimensions-fit/read-ladder"
-msgid ""
-"A long sliding rail is never as straight as a 4 mm dovetail: for rails of "
-"40 mm and more, start one label looser.{{TBD: confirm the size of this step "
-"with a long printed rail}}"
 msgstr ""
 
 #. step title

@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Matteo Beretta
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #
-# Test 8, dimensions, shrinkage and fit (hexcalibr-core v0.1.1: a measuring triangle, a fit ladder
+# Test 8, dimensions, shrinkage and fit (hexcalibr-core v0.1.2: a measuring triangle, a fit ladder
 # with its key, and two thread files). Facts come from suite/definitions/dimensions_fit.toml and
 # suite/tests/dimensions_fit.py (hexcalibr-core); the design is docs/phase2/dimensions-fit-proposal.md
 # (workspace repo), where sections 14 and 15 win over the earlier ones.
-# NOTHING HAS BEEN PRINTED YET: no measured time, no result, no photo. Whatever only a print can
-# tell is {{TBD}}. Grams are the generator's estimate for PETG (report(), not sliced).
+# Printed 14-15 Dec 2026 (PETG, V-Core 4): readings, times and photos are the author's. The base
+# time is an estimate until a full v0.1.2 base is printed. Grams are the generator's estimate for PETG.
 # Setting names and menu paths: PrusaSlicer 2.9.6 source (Tab.cpp, PrintConfig.cpp).
 # The drawings and the card's labels come from content/features/dimensions-fit.yaml.
 id: dimensions-fit
@@ -114,7 +114,7 @@ steps:
       points:
         - "A warm part is still shrinking, and a flat part taken off a hot bed can bend."
         - "Do not scale, rotate or mirror the parts. The card needs side 1 of the triangle along X, as the file places it."
-        - "If a corner of the triangle lifted from the bed while printing, the readings of the two sides that meet there are wrong. Print it again.{{TBD: ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+        - "If a corner of the triangle lifted from the bed while printing, the readings of the two sides that meet there are wrong. Print it again."
         - "On the author's printer, in PETG with 0.25 mm layers and without the start routine, the base file takes about 31 minutes and the M8 thread file 34 minutes. PrusaSlicer shows the time for your profiles after slicing."
 
   - id: read-triangle
@@ -123,7 +123,7 @@ steps:
       - "Each side has its number, **1**, **2** or **3**, on a small tab. For each side take two readings, between the two corners at its ends."
       - "**Outside:** close the long jaws on the outer faces of the two hexagons, the faces that look away from each other along that side. The model says **104.00 mm**."
       - "**Inside:** put the two small jaws, the ones for holes, into the two hexagonal windows and open them until each touches the far wall of its window. The model says **96.00 mm**."
-      - "Keep the jaws flat on the part and **close them gently**. If you squeeze, the triangle gives way and the reading is short."
+      - "Keep the jaws flat on the part. Move them with the thumb wheel, outside and inside alike, and **stop as soon as they touch the faces**. Do not push them any harder: the triangle gives way and the reading changes."
       - "Type the six readings into the scorecard, with the shrinkage value you wrote down."
     scorecard: dimensions-fit-scorecard
     map: dimensions-fit/jaws
@@ -143,7 +143,6 @@ steps:
         - "Close the caliper with clean jaws and set it to zero before you start."
         - "The hexagons are turned so that two of their faces are square to each side. The faces are 11 mm wide and the jaws rest flat on them. If the jaws rock, you are on a corner of the hexagon: move to the face."
         - "Take each reading twice. If the two differ by more than 0.03 mm, take it again."
-        - "By calculation, a hard squeeze shortens a reading by 0.05 mm or more. The thumb wheel of the caliper, turned until the jaws touch, is enough.{{TBD: check on the first print how much the readings change with the force}}"
         - "For each side the card works out the **size**, (outside + inside) ÷ 2, which is 100.00 when the part is right. It also works out the **wall error**, (outside − inside − 8 × size ÷ 100) ÷ 4. In the model the two readings are 8 mm apart: two walls of 4 mm, which shrink with the rest of the part. What is left is the error of four wall faces, so it is divided by 4."
         - "Example: outside 103.80 and inside 95.60 give a size of 99.70. The wall error is (103.80 − 95.60 − 8 × 99.70 ÷ 100) ÷ 4 = +0.06 mm."
         - misread: "**A reading near 96 in the outside column, or near 104 in the inside one:** the two were swapped. The card tells you which side."
@@ -176,7 +175,6 @@ steps:
         - "At `00` the hole and the peg are drawn the same size, with no gap at all. At `-05` and `-10` the hole is drawn smaller than the peg, and each dovetail wider than the socket. Many printers make small pegs thinner than drawn: on the author's printer the peg came out 5.67 mm, so the press fit was at `-05`."
         - "Turn the peg a quarter of a turn and try again. If it enters one way and not the other, a seam is in the way. Your own parts will have a seam too, so keep the tighter result."
         - "The top edges of the holes and of the dovetails are cut back by 0.3 mm to help the key start. The key has entered only when it goes all the way down."
-        - "A long sliding rail is never as straight as a 4 mm dovetail: for rails of 40 mm and more, start one label looser.{{TBD: confirm the size of this step with a long printed rail}}"
 
   - id: read-threads
     title: "Thread file: the printed bolt and the metal screw"

@@ -2776,12 +2776,10 @@ msgstr ""
 msgctxt "dimensions-fit/open"
 msgid ""
 "If a corner of the triangle lifted from the bed while printing, the "
-"readings of the two sides that meet there are wrong. Print it again.{{TBD: "
-"ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+"readings of the two sides that meet there are wrong. Print it again."
 msgstr ""
 "Se durante la stampa un angolo del triangolo si è staccato dal piatto, le "
-"letture dei due lati che si incontrano lì sono sbagliate. Ristampalo.{{TBD: "
-"ABS and ASA: does the flat triangle lift? Advice to add after a real print}}"
+"letture dei due lati che si incontrano lì sono sbagliate. Ristampalo."
 
 #. More: point
 msgctxt "dimensions-fit/open"
@@ -2834,11 +2832,13 @@ msgstr ""
 #. point
 msgctxt "dimensions-fit/read-triangle"
 msgid ""
-"Keep the jaws flat on the part and **close them gently**. If you squeeze, "
-"the triangle gives way and the reading is short."
+"Keep the jaws flat on the part. Move them with the thumb wheel, outside and "
+"inside alike, and **stop as soon as they touch the faces**. Do not push "
+"them any harder: the triangle gives way and the reading changes."
 msgstr ""
-"Tieni i becchi piatti sul pezzo e **chiudili con delicatezza**. Se stringi, "
-"il triangolo cede e la lettura viene corta."
+"Tieni i becchi piatti sul pezzo. Muovili con la rotella, sia fuori sia "
+"dentro, e **fermati appena toccano le facce**. Non spingerli di più: il "
+"triangolo cede e la lettura cambia."
 
 #. point
 msgctxt "dimensions-fit/read-triangle"
@@ -2911,17 +2911,6 @@ msgid ""
 msgstr ""
 "Fai ogni lettura due volte. Se le due differiscono di più di 0,03 mm, "
 "rifalla."
-
-#. More: point
-msgctxt "dimensions-fit/read-triangle"
-msgid ""
-"By calculation, a hard squeeze shortens a reading by 0.05 mm or more. The "
-"thumb wheel of the caliper, turned until the jaws touch, is enough.{{TBD: "
-"check on the first print how much the readings change with the force}}"
-msgstr ""
-"Secondo i calcoli, stringendo forte la lettura si accorcia di 0,05 mm o "
-"più. Basta girare la rotella del calibro finché i becchi toccano.{{TBD: "
-"check on the first print how much the readings change with the force}}"
 
 #. More: point
 msgctxt "dimensions-fit/read-triangle"
@@ -3126,17 +3115,6 @@ msgstr ""
 "I bordi superiori dei fori e delle code di rondine sono smussati di 0,3 mm "
 "per aiutare la chiave a imboccare. La chiave è entrata solo quando scende "
 "fino in fondo."
-
-#. More: point
-msgctxt "dimensions-fit/read-ladder"
-msgid ""
-"A long sliding rail is never as straight as a 4 mm dovetail: for rails of "
-"40 mm and more, start one label looser.{{TBD: confirm the size of this step "
-"with a long printed rail}}"
-msgstr ""
-"Una guida scorrevole lunga non è mai dritta come una coda di rondine da 4 "
-"mm: per guide da 40 mm in su parti da un'etichetta più larga.{{TBD: confirm "
-"the size of this step with a long printed rail}}"
 
 #. step title
 msgctxt "dimensions-fit/read-threads"
