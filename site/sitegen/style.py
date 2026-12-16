@@ -483,6 +483,9 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .dims-esiti td.w { color: var(--muto); font-size: .86rem; }
 #dims-klipper code { font-weight: 700; }
 .dims-note:empty { display: none; }
+.dims-def { list-style: none; padding: 0; margin: .8rem 0 0; font-size: .86rem; color: var(--muto); }
+.dims-def li { margin: .25rem 0; }
+.dims-def b, .dims-def strong { color: var(--testo); }
 .dims-pdf { margin: 1.2rem 0 0; padding: .9rem 1rem; border: 1px solid var(--filo); border-radius: 10px; }
 .dims-pdf p { margin: 0; }
 .dims-chi { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: .8rem !important; font-size: .88rem; }
@@ -588,6 +591,7 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
                                       font-size: 9pt; padding: 0 1mm; min-height: 0; }
   .dims-pagina { break-before: page; }
   .dims-note { font-size: 8pt; margin: 1mm 0; }
+  .scorecard-dims .dims-def { display: none; }   /* the rules on page 1 already say it; the A5 sheet keeps it */
   .dims-note li { margin: 0; }
   #dims-klipper { font-size: 8.5pt; margin: 1.5mm 0; }
   .dims-esiti td.v { font-size: 9pt; }
@@ -609,6 +613,8 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
   #foglio-giochi td { font-variant-numeric: tabular-nums; }
   #foglio-giochi td.l { font-weight: 700; white-space: nowrap; }
   #foglio-giochi .dims-note { font-size: 7.5pt; margin: 1.5mm 0 0; }
+  #foglio-giochi .dims-def { font-size: 7.5pt; margin: 2mm 0 0; color: #222; line-height: 1.3; }
+  #foglio-giochi .dims-def li { margin: 0 0 .4mm; }
   #foglio-giochi .fg-piede { margin: 2mm 0 0; font-size: 7pt; color: #444; }
 }
 @page { size: A4; margin: 12mm; }

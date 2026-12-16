@@ -1220,6 +1220,9 @@ SCORE_DIMS = """
       var table = document.getElementById('dims-c').cloneNode(true);
       table.removeAttribute('id');
       sheet.appendChild(table);
+      var defs = document.getElementById('dims-def').cloneNode(true);
+      defs.removeAttribute('id');
+      sheet.appendChild(defs);
       if (notes.children.length) { sheet.appendChild(notes); }
       var foot = document.createElement('p');
       foot.className = 'fg-piede';
@@ -2357,6 +2360,8 @@ class Site:
             r.append("<tr data-r=\"%s\"><th scope=\"row\" data-name=\"%s\">%s</th><td class=\"l\"></td><td class=\"s\"></td>"
                      "<td class=\"d\"></td></tr>" % (rid, _e(name), _e(name.replace("%s", arg))))
         r.append("</tbody></table></div>")
+        r.append("<ul class=\"dims-def\" id=\"dims-def\">%s</ul>"
+                 % "".join("<li>%s</li>" % self.md(words["c_def_" + k]) for k in ("press", "slide", "free", "kind")))
         r.append("<ul class=\"punti dims-note\" id=\"dims-note-f\" aria-live=\"polite\"></ul>")
         # the gaps alone on one A5 page, to keep by the printer (SCORE_DIMS builds #foglio-giochi)
         r.append("<div class=\"dims-pdf non-stampa\"><p class=\"dims-chi\">%s</p>"

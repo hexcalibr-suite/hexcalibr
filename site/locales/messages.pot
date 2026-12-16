@@ -1064,6 +1064,34 @@ msgctxt "ui/dims_c_dia"
 msgid "On the diameter or the width"
 msgstr ""
 
+#. interface: dims_c_def_press
+msgctxt "ui/dims_c_def_press"
+msgid ""
+"**Press fit:** goes in only with a firm thumb push and stays put. For parts "
+"that must not come apart: pins, magnets, snap-in lids."
+msgstr ""
+
+#. interface: dims_c_def_slide
+msgctxt "ui/dims_c_def_slide"
+msgid ""
+"**Sliding fit:** moves by hand without forcing and stays where you leave "
+"it. For lids, drawers, rails and hinges."
+msgstr ""
+
+#. interface: dims_c_def_free
+msgctxt "ui/dims_c_def_free"
+msgid ""
+"**Free fit:** moves on its own, with some play. For axles that turn and "
+"parts that must go together without effort."
+msgstr ""
+
+#. interface: dims_c_def_kind
+msgctxt "ui/dims_c_def_kind"
+msgid ""
+"**Round** is for pins and shafts in holes. **Flat faces and dovetails** is "
+"for every fit between flat faces: dovetails, tabs in slots, rails, lids."
+msgstr ""
+
 #. interface: dims_c_printer
 msgctxt "ui/dims_c_printer"
 msgid "Printer"
