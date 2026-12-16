@@ -393,10 +393,10 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .scala-z.flusso #flusso-fine { margin-top: .8rem; }
 .scala-z button { font: inherit; font-size: .88rem; padding: .3rem .8rem; border: 1px solid var(--filo);
   border-radius: 6px; background: var(--fondo2); color: var(--testo); cursor: pointer; }
-.scheda-strumenti select, .scheda-strumenti button {
+.scheda-strumenti select, .scheda-strumenti button, .dims-pdf button {
   font: inherit; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px;
   border: 1px solid var(--filo); background: var(--fondo2); color: var(--testo); min-height: 2.5rem; }
-.scheda-strumenti button { cursor: pointer; font-weight: 600; }
+.scheda-strumenti button, .dims-pdf button { cursor: pointer; font-weight: 600; }
 .legenda { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .88rem; margin: 0 0 1rem; color: var(--muto); }
 .legenda b { display: inline-block; min-width: 1.6rem; text-align: center; border-radius: 5px; margin-right: .3rem; }
 .scheda { border-collapse: collapse; width: 100%; font-size: .9rem; }
@@ -483,6 +483,13 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .dims-esiti td.w { color: var(--muto); font-size: .86rem; }
 #dims-klipper code { font-weight: 700; }
 .dims-note:empty { display: none; }
+.dims-pdf { margin: 1.2rem 0 0; padding: .9rem 1rem; border: 1px solid var(--filo); border-radius: 10px; }
+.dims-pdf p { margin: 0; }
+.dims-chi { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: .8rem !important; font-size: .88rem; }
+.dims-chi input { font: inherit; width: 9rem; padding: .25rem .4rem; border: 1px solid var(--filo); border-radius: 6px;
+                  background: var(--fondo); color: var(--testo); }
+.dims-pdf-nota { font-size: .82rem; color: var(--muto); margin-left: .4rem; }
+#foglio-giochi { display: none; }
 
 @media (max-width: 1040px) {
   .pagina { display: block; }
@@ -586,6 +593,23 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
   .dims-esiti td.v { font-size: 9pt; }
   .dims-esiti th { font-size: 7.5pt; }
   .scorecard-dims .nota { font-size: 8pt; }
+  /* "Save the gaps as PDF": only the sheet, on one A5 landscape page */
+  html.stampa-giochi body > *:not(#foglio-giochi) { display: none !important; }
+  html.stampa-giochi #foglio-giochi { display: block; font-size: 9pt; color: #000; }
+  #foglio-giochi .fg-testa { margin: 0; font-size: 8pt; color: #333; letter-spacing: .02em; }
+  #foglio-giochi h1 { font-size: 15pt; margin: .5mm 0 1.5mm; }
+  #foglio-giochi .fg-chi { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin: 0 0 3mm; font-size: 8.5pt; }
+  #foglio-giochi table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  #foglio-giochi table { table-layout: fixed; }
+  #foglio-giochi th:nth-child(1) { width: 37%; } #foglio-giochi th:nth-child(2) { width: 11%; }
+  #foglio-giochi th:nth-child(3) { width: 17%; }
+  #foglio-giochi th, #foglio-giochi td { border: 1px solid #999; padding: .8mm 1.8mm; text-align: left; height: auto; }
+  #foglio-giochi thead th { font-size: 7.5pt; font-weight: 600; background: #f0f0f0; }
+  #foglio-giochi tbody tr { height: 6mm; }
+  #foglio-giochi td { font-variant-numeric: tabular-nums; }
+  #foglio-giochi td.l { font-weight: 700; white-space: nowrap; }
+  #foglio-giochi .dims-note { font-size: 7.5pt; margin: 1.5mm 0 0; }
+  #foglio-giochi .fg-piede { margin: 2mm 0 0; font-size: 7pt; color: #444; }
 }
 @page { size: A4; margin: 12mm; }
 """

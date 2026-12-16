@@ -16,4 +16,4 @@ intro: |
   Also write down the **printer**, the filament **brand, type and colour**, the **nozzle**, the **layer height** and the **date**. The gaps are valid for that combination.
 callouts:
   - kind: info
-    text: "The card follows the dimensions and fit test v0.1.1. On A4 it prints on two pages: the rules and the triangle on the first, the ladder, the thread file and the gaps on the second."
+    text: "The card follows the dimensions and fit test v0.1.2. On A4 it prints on two pages: the rules and the triangle on the first, the ladder, the thread file and the gaps on the second."

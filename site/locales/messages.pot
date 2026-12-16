@@ -1064,6 +1064,55 @@ msgctxt "ui/dims_c_dia"
 msgid "On the diameter or the width"
 msgstr ""
 
+#. interface: dims_c_printer
+msgctxt "ui/dims_c_printer"
+msgid "Printer"
+msgstr ""
+
+#. interface: dims_c_filament
+msgctxt "ui/dims_c_filament"
+msgid "Filament"
+msgstr ""
+
+#. interface: dims_c_nozzle
+msgctxt "ui/dims_c_nozzle"
+msgid "Nozzle"
+msgstr ""
+
+#. interface: dims_c_layer
+msgctxt "ui/dims_c_layer"
+msgid "Layer height"
+msgstr ""
+
+#. interface: dims_c_pdf
+msgctxt "ui/dims_c_pdf"
+msgid "Save the gaps as PDF"
+msgstr ""
+
+#. interface: dims_c_pdf_hint
+msgctxt "ui/dims_c_pdf_hint"
+msgid ""
+"One A5 page with only this table, to keep by the printer. In the print "
+"window, choose Save as PDF."
+msgstr ""
+
+#. interface: dims_c_sheet
+msgctxt "ui/dims_c_sheet"
+msgid "Gaps for my models"
+msgstr ""
+
+#. interface: dims_c_sheet_from
+msgctxt "ui/dims_c_sheet_from"
+msgid "dimensions, shrinkage and fit test"
+msgstr ""
+
+#. interface: dims_c_sheet_key
+msgctxt "ui/dims_c_sheet_key"
+msgid ""
+"Labels are hundredths of a millimetre per side: 15 is 0.15 mm. Draw the gap "
+"in your model; do not change the slicer."
+msgstr ""
+
 #. interface: dims_c_round_press
 msgctxt "ui/dims_c_round_press"
 msgid "Round, press fit"
@@ -1945,7 +1994,7 @@ msgstr ""
 #. callout
 msgctxt "dimensions-fit-scorecard"
 msgid ""
-"The card follows the dimensions and fit test v0.1.1. On A4 it prints on two "
+"The card follows the dimensions and fit test v0.1.2. On A4 it prints on two "
 "pages: the rules and the triangle on the first, the ladder, the thread file "
 "and the gaps on the second."
 msgstr ""

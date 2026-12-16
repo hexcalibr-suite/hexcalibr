@@ -1179,6 +1179,59 @@ msgctxt "ui/dims_c_dia"
 msgid "On the diameter or the width"
 msgstr "Sul diametro o sulla larghezza"
 
+#. interface: dims_c_printer
+msgctxt "ui/dims_c_printer"
+msgid "Printer"
+msgstr "Stampante"
+
+#. interface: dims_c_filament
+msgctxt "ui/dims_c_filament"
+msgid "Filament"
+msgstr "Filamento"
+
+#. interface: dims_c_nozzle
+msgctxt "ui/dims_c_nozzle"
+msgid "Nozzle"
+msgstr "Ugello"
+
+#. interface: dims_c_layer
+msgctxt "ui/dims_c_layer"
+msgid "Layer height"
+msgstr "Altezza strato"
+
+#. interface: dims_c_pdf
+msgctxt "ui/dims_c_pdf"
+msgid "Save the gaps as PDF"
+msgstr "Salva i giochi in PDF"
+
+#. interface: dims_c_pdf_hint
+msgctxt "ui/dims_c_pdf_hint"
+msgid ""
+"One A5 page with only this table, to keep by the printer. In the print "
+"window, choose Save as PDF."
+msgstr ""
+"Una pagina A5 con questa sola tabella, da tenere vicino alla stampante. "
+"Nella finestra di stampa scegli Salva come PDF."
+
+#. interface: dims_c_sheet
+msgctxt "ui/dims_c_sheet"
+msgid "Gaps for my models"
+msgstr "Giochi per i miei modelli"
+
+#. interface: dims_c_sheet_from
+msgctxt "ui/dims_c_sheet_from"
+msgid "dimensions, shrinkage and fit test"
+msgstr "test dimensioni, ritiro e accoppiamenti"
+
+#. interface: dims_c_sheet_key
+msgctxt "ui/dims_c_sheet_key"
+msgid ""
+"Labels are hundredths of a millimetre per side: 15 is 0.15 mm. Draw the gap "
+"in your model; do not change the slicer."
+msgstr ""
+"Le etichette sono centesimi di millimetro per lato: 15 vuol dire 0,15 mm. "
+"Disegna il gioco nel modello, senza cambiare lo slicer."
+
 #. interface: dims_c_round_press
 msgctxt "ui/dims_c_round_press"
 msgid "Round, press fit"
@@ -2201,11 +2254,11 @@ msgstr "Scheda stampabile"
 #. callout
 msgctxt "dimensions-fit-scorecard"
 msgid ""
-"The card follows the dimensions and fit test v0.1.1. On A4 it prints on two "
+"The card follows the dimensions and fit test v0.1.2. On A4 it prints on two "
 "pages: the rules and the triangle on the first, the ladder, the thread file "
 "and the gaps on the second."
 msgstr ""
-"La scheda segue il test di dimensioni e accoppiamenti v0.1.1. Su A4 si "
+"La scheda segue il test di dimensioni e accoppiamenti v0.1.2. Su A4 si "
 "stampa su due pagine: le regole e il triangolo sulla prima, la scala, il "
 "file dei filetti e i giochi sulla seconda."
 

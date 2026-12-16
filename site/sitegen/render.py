@@ -1124,6 +1124,8 @@ SCORE_DIMS = """
   function sg(v, d) { var s = f(v, d); return (s.charAt(0) === '\\u2212' || parseFloat(v.toFixed(d)) === 0) ? s : '+' + s; }
   function two(v) { var a = Math.abs(v); return (v < 0 ? '\\u2212' : '') + (a < 10 ? '0' : '') + a; }
   function q(sel) { return card.querySelector(sel); }
+  // "hole = pin + %s mm" with a negative gap reads "hole = pin \u2212 0.10 mm"
+  function plus(t, v) { return v < 0 ? fill(t.replace('+ %s', '\u2212 %s'), f(-v, 2)) : fill(t, f(v, 2)); }
   function put(row, cls, text) { var c = q('[data-r="' + row + '"] .' + cls); if (c) { c.textContent = text; } }
   function options(sel, list, fmt) {
     var keep = sel.value;
@@ -1182,14 +1184,14 @@ SCORE_DIMS = """
         if (!x.labels.length) { put(x.id, 's', W.cv_between); return; }
         put(x.id, 'l', x.labels.map(two).join(', '));
         put(x.id, 's', x.side.map(mm).join(', '));
-        put(x.id, 'd', x.dia.map(function (v) { return fill(kind === 'round' ? W.cv_hole : W.cv_slot, f(v, 2)); }).join(', '));
+        put(x.id, 'd', x.dia.map(function (v) { return plus(kind === 'round' ? W.cv_hole : W.cv_slot, v); }).join(', '));
         return;
       }
       if (x.id === 'bite' || x.id === 'pass') { put(x.id, 'l', x.label.toFixed(1)); put(x.id, 'd', fill(W.cv_dia, f(x.dia, 1))); return; }
       put(x.id, 'l', two(x.label));
       put(x.id, 's', mm(x.side));
       put(x.id, 'd', x.id === 'metal' ? fill(W.cv_metal, f(x.hole, 2)) : x.id === 'thread' ? W.cv_thread :
-          fill(kind === 'round' ? W.cv_hole : W.cv_slot, f(x.dia, 2)));
+          plus(kind === 'round' ? W.cv_hole : W.cv_slot, x.dia));
     });
     document.getElementById('dims-note-f').innerHTML = res.notes.map(function (n) { return '<li>' + esc(note(n)) + '</li>'; }).join('');
   }
@@ -1201,6 +1203,48 @@ SCORE_DIMS = """
     compute();
   });
   document.getElementById('stampa').addEventListener('click', function () { window.print(); });
+  // the gaps alone on one A5 page: a sheet built from the table as it is now, printed on its own
+  var pdf = document.getElementById('dims-pdf');
+  if (pdf) {
+    pdf.addEventListener('click', function () {
+      var who = {}, sheet = document.createElement('div'), title = document.title;
+      card.querySelectorAll('[data-chi]').forEach(function (i) { who[i.dataset.chi] = i.value.trim(); });
+      var line = ['printer', 'filament', 'nozzle', 'layer'].map(function (k) {
+        return '<span>' + esc(W['c_' + k]) + ': <b>' + (who[k] ? esc(who[k]) : '________') + '</b></span>';
+      }).join('') + '<span>' + esc(new Date().toLocaleDateString(document.documentElement.lang || undefined)) + '</span>';
+      var notes = document.getElementById('dims-note-f').cloneNode(true);
+      notes.removeAttribute('id');
+      sheet.id = 'foglio-giochi';
+      sheet.innerHTML = '<p class="fg-testa"><b>HexCalibr</b> \u00b7 ' + esc(W.c_sheet_from) + '</p><h1>' + esc(W.c_sheet) +
+        '</h1><p class="fg-chi">' + line + '</p>';
+      var table = document.getElementById('dims-c').cloneNode(true);
+      table.removeAttribute('id');
+      sheet.appendChild(table);
+      if (notes.children.length) { sheet.appendChild(notes); }
+      var foot = document.createElement('p');
+      foot.className = 'fg-piede';
+      foot.textContent = W.c_sheet_key + ' hexcalibr.ui4.eu';
+      sheet.appendChild(foot);
+      sheet.querySelectorAll('tbody tr').forEach(function (tr) {           // only the fits that have a value
+        if (!tr.querySelector('.l').textContent && !tr.querySelector('.s').textContent) { tr.parentNode.removeChild(tr); }
+      });
+      var page = document.createElement('style');                         // A5 for this print only
+      page.textContent = '@page { size: A5 landscape; margin: 9mm; }';
+      document.head.appendChild(page);
+      document.body.appendChild(sheet);
+      document.documentElement.classList.add('stampa-giochi');
+      document.title = 'HexCalibr ' + W.c_sheet + (who.filament ? ' - ' + who.filament : '');
+      var done = function () {
+        window.removeEventListener('afterprint', done);
+        document.documentElement.classList.remove('stampa-giochi');
+        if (sheet.parentNode) { sheet.parentNode.removeChild(sheet); }
+        if (page.parentNode) { page.parentNode.removeChild(page); }
+        document.title = title;
+      };
+      window.addEventListener('afterprint', done);
+      window.print();
+    });
+  }
   setFile();
   compute();
 })();
@@ -2314,6 +2358,12 @@ class Site:
                      "<td class=\"d\"></td></tr>" % (rid, _e(name), _e(name.replace("%s", arg))))
         r.append("</tbody></table></div>")
         r.append("<ul class=\"punti dims-note\" id=\"dims-note-f\" aria-live=\"polite\"></ul>")
+        # the gaps alone on one A5 page, to keep by the printer (SCORE_DIMS builds #foglio-giochi)
+        r.append("<div class=\"dims-pdf non-stampa\"><p class=\"dims-chi\">%s</p>"
+                 "<p><button type=\"button\" id=\"dims-pdf\">%s</button> <span class=\"dims-pdf-nota\">%s</span></p></div>"
+                 % ("".join("<label>%s <input type=\"text\" data-chi=\"%s\" autocomplete=\"off\"></label>" % (_e(words["c_" + k]), k)
+                            for k in ("printer", "filament", "nozzle", "layer")),
+                    _e(words["c_pdf"]), _e(words["c_pdf_hint"])))
         r.append("</div>")
         r.append("<p class=\"nota\">%s</p>" % self.md(words["footer"]))
         r.append("</section>")
