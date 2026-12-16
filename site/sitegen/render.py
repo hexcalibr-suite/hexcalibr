@@ -1347,6 +1347,9 @@ class Site:
              "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
              "<meta name=\"color-scheme\" content=\"light dark\">",
              "<title>%s</title>" % _e(title),
+             # Printables app ownership (site.yaml printables_app): checked daily, keep it on every page
+             *(["<meta name=\"printables:app\" content=\"%s\">" % _e(self.site["printables_app"])]
+               if self.site.get("printables_app") else []),
              "<meta name=\"description\" content=\"%s\">" % _e(description),
              "<link rel=\"canonical\" href=\"%s\">" % self.absolute(pid, self.lang)]
         for code in self.langs:

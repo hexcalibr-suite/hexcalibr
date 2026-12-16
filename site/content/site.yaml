@@ -9,6 +9,9 @@ author: "Matteo Beretta"
 # links are relative (valid HTML; search engines resolve them). Set it once
 # the GitHub Pages address is known, e.g. https://teoteo.github.io/<repo>
 base_url: "https://hexcalibr.ui4.eu"
+# The site is listed as an app on Printables (printables.com/app). Printables checks this
+# meta tag in the <head> every day: if it goes missing the app falls back to drafts. Keep it.
+printables_app: "https://www.printables.com/app/1Rz6wRE"
 # Shows the photographer's brief under each missing photo. Turn off for launch.
 show_photo_briefs: false   # set HEXCALIBR_BRIEFS=1 to show shot briefs in a local build
 # Shows {{TBD}} marks highlighted. Off on the public site, where they are dropped
