@@ -67,9 +67,16 @@ class Svg:
     def __init__(self, x0, y0, x1, y1, width, name):
         self.box, self.width, self.name = (x0, y0, x1, y1), width, name
         self.defs, self.body, self.n = [], [], 0
+        self.ext = [math.inf, math.inf, -math.inf, -math.inf]     # what was drawn, in SVG units
+
+    def grow(self, u, v, r=0.0):
+        e = self.ext
+        e[0], e[1], e[2], e[3] = min(e[0], u - r), min(e[1], v - r), max(e[2], u + r), max(e[3], v + r)
 
     def pt(self, x, y):
-        return "%.2f %.2f" % (x - self.box[0], self.box[3] - y)
+        u, v = x - self.box[0], self.box[3] - y
+        self.grow(u, v, SW)
+        return "%.2f %.2f" % (u, v)
 
     def path(self, polys):
         return " ".join("M" + " L".join(self.pt(x, y) for x, y in p) + " Z" for p in polys)
@@ -81,9 +88,10 @@ class Svg:
         self.n += 1
         mid = "%s-m%d" % (self.name, self.n)
         w, h = self.box[2] - self.box[0], self.box[3] - self.box[1]
-        self.defs.append('<mask id="%s" maskUnits="userSpaceOnUse" x="0" y="0" width="%.2f" height="%.2f">'
-                         '<rect width="%.2f" height="%.2f" fill="#fff"/><path fill="#000" d="%s"/></mask>'
-                         % (mid, w, h, w, h, self.path(list(holes) + list(cuts))))
+        x0, y0, w, h = -w, -h, 3 * w, 3 * h        # the mask must not clip what lies past the nominal box
+        self.defs.append('<mask id="%s" maskUnits="userSpaceOnUse" x="%.2f" y="%.2f" width="%.2f" height="%.2f">'
+                         '<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="#fff"/><path fill="#000" d="%s"/></mask>'
+                         % (mid, x0, y0, w, h, x0, y0, w, h, self.path(list(holes) + list(cuts))))
         g = ['<g mask="url(#%s)">' % mid]
         for polys, op in layers:
             d = self.path(polys)
@@ -112,20 +120,26 @@ class Svg:
         start = (at[0] + (to[0] - at[0]) * r / d, at[1] + (to[1] - at[1]) * r / d)
         self.line(start, to, 0.4)
         x, y = self.pt(*at).split()
+        self.grow(float(x), float(y), r + 0.3)
         self.body.append('<circle cx="%s" cy="%s" r="%.1f" fill="none" stroke="currentColor" stroke-width="0.45"/>'
                          '<text x="%s" y="%.2f" font-size="%.1f" font-weight="700" text-anchor="middle" '
                          'fill="currentColor">%s</text>' % (x, y, r, x, float(y) + 1.65 * k, 4.6 * k, text))
 
     def text(self, s, at, size=5.2):
         x, y = self.pt(*at).split()
+        self.grow(float(x), float(y) - size * 0.4, size * 0.6 * max(1, len(s)) / 2 + size * 0.4)
         self.body.append('<text x="%s" y="%s" font-size="%.1f" font-weight="700" text-anchor="middle" '
                          'fill="currentColor">%s</text>' % (x, y, size, s))
 
-    def write(self, path):
-        w, h = self.box[2] - self.box[0], self.box[3] - self.box[1]
-        s = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" viewBox="0 0 %.2f %.2f" '
+    def write(self, path, margin=1.0):
+        """The viewBox is what was drawn plus a margin, so no callout is ever cut off when the parts grow;
+        the nominal box only sets the scale (self.width pixels across it)."""
+        x0, y0, x1, y1 = self.ext[0] - margin, self.ext[1] - margin, self.ext[2] + margin, self.ext[3] + margin
+        w, h = x1 - x0, y1 - y0
+        px = round(self.width * w / (self.box[2] - self.box[0]))
+        s = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" viewBox="%.2f %.2f %.2f %.2f" '
              'font-family="Helvetica,Arial,sans-serif" fill="currentColor">\n<defs>%s</defs>\n%s\n</svg>\n'
-             % (self.width, w, h, "".join(self.defs), "\n".join(self.body)))
+             % (px, x0, y0, w, h, "".join(self.defs), "\n".join(self.body)))
         with open(path, "w", encoding="utf-8") as f:
             f.write(s)
         print("%s: %d bytes" % (path, len(s)))
