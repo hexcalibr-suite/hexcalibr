@@ -1486,6 +1486,33 @@ class Site:
 
     # --------------------------------------------------------------- parts
     @staticmethod
+    def ratio(path):
+        """Width / height of a PNG, JPEG or SVG file, or None. For renders and drawings, which must
+        never lose an edge to the photo box."""
+        try:
+            with open(path, "rb") as f:
+                head = f.read(65536)
+        except OSError:
+            return None
+        if head[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+            return w / h if h else None
+        if head[:2] == b"\xff\xd8":
+            i = 2
+            while i + 9 < len(head):
+                if head[i] != 0xFF:
+                    i += 1
+                    continue
+                m, ln = head[i + 1], int.from_bytes(head[i + 2:i + 4], "big")
+                if m in (0xC0, 0xC1, 0xC2):
+                    h, w = int.from_bytes(head[i + 5:i + 7], "big"), int.from_bytes(head[i + 7:i + 9], "big")
+                    return w / h if h else None
+                i += 2 + ln
+            return None
+        m = re.search(rb'viewBox="\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)', head)
+        return float(m.group(1)) / float(m.group(2)) if m and float(m.group(2)) else None
+
+    @staticmethod
     def box(ph, default="4/3"):
         """The photo's fixed box: `aspect:` ("3/2", "1/1", "3/4"; default 4/3,
         16/9 for videos) and `focus:` (object-position, e.g. "50% 30%"). The
@@ -1518,8 +1545,16 @@ class Site:
         cap = "<figcaption>%s</figcaption>" % cap if cap else ""
         if found:
             src = "%simg/%s" % (self.root, found)
-            return ("<figure><a href=\"%s\"><img src=\"%s\" alt=\"%s\" loading=\"lazy\"%s></a>%s</figure>"
-                    % (src, src, _e(self.plain(ph["alt"])), self.box(ph), cap))
+            box, cls = ph, ""
+            if ph["id"].endswith("_render"):
+                cls = " class=\"render\""          # contain, not cover: see style.py
+            if ph["id"].endswith("_render") and not ph.get("aspect"):
+                # a render or drawing keeps its own proportions: the box crops photos, never diagrams
+                r = self.ratio(os.path.join(self.photos_dir, found))
+                if r:
+                    box = dict(ph, aspect="%d/1000" % round(r * 1000))
+            return ("<figure><a href=\"%s\"><img src=\"%s\" alt=\"%s\" loading=\"lazy\"%s%s></a>%s</figure>"
+                    % (src, src, _e(self.plain(ph["alt"])), cls, self.box(box), cap))
         brief = ""
         if self.briefs and ph.get("shot"):
             brief = ("<details class=\"brief\"><summary>%s</summary><p>%s</p></details>"

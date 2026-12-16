@@ -190,6 +190,8 @@ figure img, figure.video video, figure.video iframe {
   display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 520px;
   object-fit: cover; object-position: center; border-radius: 10px; }
 figure.video video, figure.video iframe { aspect-ratio: 16 / 9; background: #000; border: 0; }
+/* renders and drawings keep their own proportions (render.py) and are never cropped, even under max-height */
+figure img.render { object-fit: contain; }
 figure > a:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; }
 figcaption { margin-top: .5rem; font-size: .8rem; color: var(--muto); }
 figcaption .credito { white-space: nowrap; font-style: italic; }
