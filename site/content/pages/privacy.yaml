@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Matteo Beretta
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# The privacy notice: text from the legal check (workspace docs/release/privacy/
+# privacy-hexcalibr.md, EN and IT). Do not reword it here without that check.
+# kind: privacy = plain paragraphs, then the "Don't count my visits" switch
+# (render.py NOSTATS), then "after". Linked from the footer of every page.
+id: privacy
+kind: privacy
+title: "Privacy"
+nav_title: "Privacy"
+description: "Who runs HexCalibr, which visit statistics it keeps and for how long, and how to stop your visits being counted."
+intro: |
+  HexCalibr is a personal, non-commercial project by **Matteo Beretta** ("teoteo" on GitHub), who is responsible for the data described here. Contact: [matteo@trendupgraphic.com](mailto:matteo@trendupgraphic.com).
+
+  **Visit statistics.** I use Matomo, on a server I rent in Germany, to see which guides are used and improve them. It records the page, date and time, the site you came from, external links and downloads you click, browser, system and device type, language, and approximate location worked out from your IP address. It sets no cookies and saves no identifier in your browser. Your IP address is shortened before it is saved in the statistics. A temporary code, changed daily, groups the pages of one visit. I do not build profiles or follow you on other sites.
+
+  **Security logs.** The same server keeps full IP addresses in its access logs for about 15 days.
+
+  **How long.** Visit records are deleted after 180 days; encrypted backups may keep a copy for up to 12 more months. After that only totals remain.
+
+  **Legal basis.** My legitimate interest in understanding how the site is used and keeping the server secure (Art. 6(1)(f) GDPR). You do not have to provide this data: the site works even if you block the statistics.
+
+  **You can object at any time.** Use the "Don't count my visits" switch here (your choice is saved only in this browser), write to me, or turn on Do Not Track if your browser has it: your visits will not be counted.
+after: |
+  **Who else is involved.** Hetzner (Germany) hosts the statistics server. GitHub (USA) hosts this site and logs visitors' IP addresses for security; it states that it is certified under the EU-US Data Privacy Framework and uses the EU's standard contractual clauses. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+  **Your rights.** You can ask me for access, correction, deletion or restriction of your data. I usually cannot tell which records are yours, so I may need details such as the time of your visit and your IP address. You can complain to the [Italian data protection authority](https://www.garanteprivacy.it) or the one in your country.
+
+  **On your device.** Your readings and settings are saved only in your browser; clear the site's data to delete them. They and the G-code you give the rewriter are never sent.

@@ -203,8 +203,79 @@ REDIRECT = """
       if (twins[c]) { target = c; break; }
     }
   }
-  if (target) { window.location.replace(twins[target] + window.location.hash); }
+  if (target) {
+    var url = twins[target];
+    if (%s && !here && document.referrer) {
+      try { url += '?from=' + encodeURIComponent(new URL(document.referrer).origin); } catch (e) {}
+    }
+    window.__hcAway = true;
+    window.location.replace(url + window.location.hash);
+  }
 })();
+"""
+
+# The privacy page's "Don't count my visits" switch (page kind: privacy). Pressed =
+# the flag hexcalibr-nostats is in localStorage and MATOMO stops before loading.
+NOSTATS = """
+(function () {
+  var b = document.getElementById('nostats'), out = document.getElementById('nostats-state');
+  if (!b) { return; }
+  var KEY = 'hexcalibr-nostats';
+  function on() { try { return !!window.localStorage.getItem(KEY); } catch (e) { return false; } }
+  function show() {
+    var off = on(), dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    b.setAttribute('aria-checked', off ? 'true' : 'false');
+    out.textContent = off ? b.dataset.off : (dnt ? b.dataset.dnt : b.dataset.on);
+  }
+  b.addEventListener('click', function () {
+    try {
+      if (on()) { window.localStorage.removeItem(KEY); } else { window.localStorage.setItem(KEY, '1'); }
+    } catch (e) { out.textContent = b.dataset.nostore; return; }
+    show();
+  });
+  show();
+})();
+"""
+
+# Visit statistics with our own Matomo (site.yaml matomo): no cookies, no storage,
+# no browser features read (screen size, plugins). Nothing is sent when the browser
+# sends Do Not Track or when the reader turned on "Don't count my visits" on the
+# privacy page (localStorage hexcalibr-nostats, see NOSTATS). Loaded last and async, so a slow
+# or blocked Matomo never delays the page; silent on file:// and localhost, and on
+# an English page that is already leaving for its twin (REDIRECT sets __hcAway).
+# REDIRECT carries the outside origin as ?from= (location.replace would make the
+# English page the referrer): accepted only as a bare http(s) origin other than
+# this site, given to Matomo as the referrer, then removed from the address bar.
+MATOMO = """
+(function () {
+  if (window.location.hostname !== %s || window.__hcAway) { return; }
+  if (navigator.doNotTrack === '1' || window.doNotTrack === '1') { return; }
+  try { if (window.localStorage.getItem('hexcalibr-nostats')) { return; } } catch (e) { /* no storage */ }
+  var u = %s, _paq = window._paq = window._paq || [];
+  _paq.push(['setDoNotTrack', true]);
+  _paq.push(['disableCookies']);
+  _paq.push(['disableBrowserFeatureDetection']);
+  var q = new URLSearchParams(window.location.search), from = q.get('from');
+  if (from !== null) {
+    q.delete('from');
+    var rest = q.toString();
+    history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+    _paq.push(['setCustomUrl', window.location.href]);
+    try {
+      var o = new URL(from);
+      if (/^https?:$/.test(o.protocol) && o.origin === from && o.origin !== window.location.origin) {
+        _paq.push(['setReferrerUrl', o.origin + '/']);
+      }
+    } catch (e) { /* not a URL: no referrer */ }
+  }
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  _paq.push(['setTrackerUrl', u + 'matomo.php']);
+  _paq.push(['setSiteId', '%d']);
+  var g = document.createElement('script');
+  g.async = true; g.src = u + 'matomo.js';
+  document.head.appendChild(g);
+}());
 """
 
 # The scorecard: a click cycles a cell blank -> pass -> fail hot -> fail cold
@@ -1359,7 +1430,7 @@ class Site:
                  % self.absolute(pid, "en"))
         if self.lang == "en" and len(self.langs) > 1:
             twins = {c: self.twin(pid, c) for c in self.langs if c != "en"}
-            r.append("<script>%s</script>" % (REDIRECT % json.dumps(twins)))
+            r.append("<script>%s</script>" % (REDIRECT % (json.dumps(twins), "true" if self.site.get("matomo") else "false")))
         if self.base:   # link previews (Printables, forums, chats): the brand card
             r += ["<meta property=\"og:type\" content=\"website\">",
                   "<meta property=\"og:title\" content=\"%s\">" % _e(title),
@@ -1906,7 +1977,13 @@ class Site:
         sketch = self.sketch(p["sketch"]) if p.get("sketch") else ""
         if sketch:
             r.append("<div class=\"apertura\">" + sketch)
-        if p.get("intro"):
+        if p.get("intro") and p.get("kind") == "privacy":
+            # a legal text: plain paragraphs, the switch, then the rest
+            r.append("<div class=\"prosa\">%s</div>" % self.paras(p["intro"]))
+            r.append(self.nostats_switch())
+            if p.get("after"):
+                r.append("<div class=\"prosa\">%s</div>" % self.paras(p["after"]))
+        elif p.get("intro"):
             r.append("<div class=\"occhiello\">%s</div>" % self.paras(p["intro"]))
         if p.get("more"):
             r.append("<div class=\"occhiello-piu\">%s</div>" % self.more(p["more"]))
@@ -1997,9 +2074,28 @@ class Site:
             # the tool's own files (site/js/, copied by build) and the page glue
             r.append("".join("<script src=\"%s%s\"></script>" % (self.root, versioned("js/" + f)) for f in TOOLS[p["tool"]][0]))
             score += TOOLS[p["tool"]][1]
-        r.append("</main></div>\n<script>%s%s%s%s</script>\n</body>\n</html>\n"
-                 % (FOLLOW, FILTER, MORE if has_more else "", score))
+        if p.get("kind") == "privacy":
+            score += NOSTATS
+        if "privacy" in self.pages and pid != "privacy":
+            r.append("<footer class=\"piede\"><a href=\"%s\">%s</a></footer>"
+                     % (page_file("privacy"), _e(self.T("privacy_link"))))
+        r.append("</main></div>\n<script>%s%s%s%s</script>\n%s</body>\n</html>\n"
+                 % (FOLLOW, FILTER, MORE if has_more else "", score, self.statistics()))
         return "\n".join(r)
+
+    def nostats_switch(self):
+        """The "Don't count my visits" switch of the privacy page (NOSTATS)."""
+        return ("<div class=\"interruttore\"><button type=\"button\" id=\"nostats\" role=\"switch\" aria-checked=\"false\" "
+                "data-on=\"%s\" data-off=\"%s\" data-dnt=\"%s\" data-nostore=\"%s\"><span class=\"leva\" aria-hidden=\"true\"></span>%s</button>"
+                "<p id=\"nostats-state\" class=\"stato\" aria-live=\"polite\"></p></div>"
+                % tuple(_e(self.T(k)) for k in ("nostats_on", "nostats_off", "nostats_dnt", "nostats_nostore", "nostats_label")))
+
+    def statistics(self):
+        """The Matomo snippet (site.yaml matomo), or nothing."""
+        m = self.site.get("matomo")
+        if not m:
+            return ""
+        return "<script>%s</script>\n" % (MATOMO % (json.dumps(m["host"]), json.dumps(m["url"]), int(m["site"])))
 
     def shortcut(self, pid, label, cls):
         p = self.pages[pid]
@@ -2070,7 +2166,7 @@ class Site:
                 "<span class=\"rt-scegli\">%s</span></label>"
                 "<p class=\"rt-stato\" id=\"rt-stato\" role=\"status\" aria-live=\"polite\"></p>"
                 "<div id=\"rt-esito\" hidden>"
-                "<p><a class=\"rt-scarica\" id=\"rt-scarica\" href=\"#\">%s</a> <code id=\"rt-nome\"></code></p>"
+                "<p><a class=\"rt-scarica matomo_ignore\" id=\"rt-scarica\" href=\"#\">%s</a> <code id=\"rt-nome\"></code></p>"
                 "<p class=\"rt-nota\">%s</p>"
                 "<table class=\"rt-gap\"><thead><tr><th scope=\"col\">%s</th><th scope=\"col\">%s</th>"
                 "<th scope=\"col\">%s</th></tr></thead><tbody id=\"rt-righe\"></tbody></table>"

@@ -230,7 +230,7 @@ dims_cv_thread: "move every face of the nut's thread by the gap"
 dims_cv_dia: "hole of %s mm"
 dims_cv_between: "no label between press and free: for a part that must move, use the free fit"
 dims_cv_none: "not on this file"
-dims_footer: "Readings in mm, with a point or a comma. Gap labels are hundredths of a millimetre per side: 15 is 0.15 mm. Nothing is sent anywhere: the calculation runs in your browser."
+dims_footer: "Readings in mm, with a point or a comma. Gap labels are hundredths of a millimetre per side: 15 is 0.15 mm. Your readings are not sent anywhere: the calculation runs in your browser."
 # the collapsed "More" part of a step, and the button that opens them all
 more: "More"
 more_expand_all: "Expand all"
@@ -287,3 +287,11 @@ rt_err_no_retracts: "This file has no retractions: your retraction length is 0. 
 rt_err_no_gap_travels: "Your profile retracts, but not on the travels between the pillars. Set Printer Settings › Extruder › Retraction › Minimum travel after retraction to 2 mm, slice again and export."
 rt_err_gap_missed: "No retraction on the travels of the %s mm gap. Check Minimum travel after retraction (Printer Settings › Extruder): 2 mm is the usual value."
 rt_err_internal: "Something went wrong while rewriting this file. Please report it on GitHub, with the file."
+
+# The privacy page and its "Don't count my visits" switch (render.py NOSTATS)
+privacy_link: "Privacy"
+nostats_label: "Don't count my visits"
+nostats_on: "Your visits are counted, without cookies."
+nostats_off: "Your visits are not counted in this browser. Press again to count them."
+nostats_dnt: "Your browser sends Do Not Track, so your visits are already not counted."
+nostats_nostore: "This browser does not let the site save your choice. Turn on Do Not Track, or write to me."

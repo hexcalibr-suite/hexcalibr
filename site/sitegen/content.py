@@ -178,7 +178,7 @@ def walk(src, fn):
 
     # pages
     for pid, p in src["pages"].items():
-        for k in ("title", "nav_title", "description", "intro", "breadcrumb"):
+        for k in ("title", "nav_title", "description", "intro", "after", "breadcrumb"):
             if k in p:
                 p[k] = t(pid, p[k], "page " + k)
         if "more" in p:

@@ -364,6 +364,7 @@ NOT_FOUND = """<!doctype html>
 <h1>Page not found</h1>
 <p>This page does not exist, or it has moved. Start again from the <a href="/">{suite} home page</a>.</p>
 <p lang="it" hreflang="it">Pagina non trovata. Riparti dalla <a href="/it/">pagina iniziale in italiano</a>.</p>
+<footer class="piede"><a href="/privacy.html">Privacy</a> · <a href="/it/privacy.html" lang="it" hreflang="it">Privacy (italiano)</a></footer>
 </main>
 </body>
 </html>

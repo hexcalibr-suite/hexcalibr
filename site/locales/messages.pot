@@ -1231,8 +1231,8 @@ msgstr ""
 msgctxt "ui/dims_footer"
 msgid ""
 "Readings in mm, with a point or a comma. Gap labels are hundredths of a "
-"millimetre per side: 15 is 0.15 mm. Nothing is sent anywhere: the "
-"calculation runs in your browser."
+"millimetre per side: 15 is 0.15 mm. Your readings are not sent anywhere: "
+"the calculation runs in your browser."
 msgstr ""
 
 #. interface: more
@@ -1545,6 +1545,40 @@ msgctxt "ui/rt_err_internal"
 msgid ""
 "Something went wrong while rewriting this file. Please report it on GitHub, "
 "with the file."
+msgstr ""
+
+#. interface: privacy_link
+msgctxt "ui/privacy_link"
+msgid "Privacy"
+msgstr ""
+
+#. interface: nostats_label
+msgctxt "ui/nostats_label"
+msgid "Don't count my visits"
+msgstr ""
+
+#. interface: nostats_on
+msgctxt "ui/nostats_on"
+msgid "Your visits are counted, without cookies."
+msgstr ""
+
+#. interface: nostats_off
+msgctxt "ui/nostats_off"
+msgid ""
+"Your visits are not counted in this browser. Press again to count them."
+msgstr ""
+
+#. interface: nostats_dnt
+msgctxt "ui/nostats_dnt"
+msgid ""
+"Your browser sends Do Not Track, so your visits are already not counted."
+msgstr ""
+
+#. interface: nostats_nostore
+msgctxt "ui/nostats_nostore"
+msgid ""
+"This browser does not let the site save your choice. Turn on Do Not Track, "
+"or write to me."
 msgstr ""
 
 #. site tagline
@@ -4394,22 +4428,15 @@ msgstr ""
 #. point
 msgctxt "further-reading/books"
 msgid ""
-"**[3D Printing Failures: 2022 Edition](link:book-aranda)**, by Sean Aranda "
-"(affiliate link): a troubleshooting handbook organised **by symptom**."
+"**[3D Printing Failures: 2022 Edition](link:book-aranda)**, by Sean Aranda: "
+"a troubleshooting handbook organised **by symptom**."
 msgstr ""
 
 #. point
 msgctxt "further-reading/books"
 msgid ""
-"Amazon stores (affiliate links): [Italy](link:book-aranda-it) · [United "
+"Amazon stores: [Italy](link:book-aranda-it) · [United "
 "Kingdom](link:book-aranda-uk)."
-msgstr ""
-
-#. point (note)
-msgctxt "further-reading/books"
-msgid ""
-"As an Amazon Associate I earn from qualifying purchases. The price is the "
-"same for you; it helps keep {suite} free."
 msgstr ""
 
 #. More: point
@@ -11723,6 +11750,69 @@ msgstr ""
 #. More: point
 msgctxt "pressure-advance/troubleshooting-more"
 msgid "**PrusaSlicer 3.x alpha:** not tested with these files yet."
+msgstr ""
+
+#. page title
+msgctxt "privacy"
+msgid "Privacy"
+msgstr ""
+
+#. page description
+msgctxt "privacy"
+msgid ""
+"Who runs HexCalibr, which visit statistics it keeps and for how long, and "
+"how to stop your visits being counted."
+msgstr ""
+
+#. page intro
+msgctxt "privacy"
+msgid ""
+"HexCalibr is a personal, non-commercial project by **Matteo Beretta** "
+"(\"teoteo\" on GitHub), who is responsible for the data described here. "
+"Contact: [matteo@trendupgraphic.com](mailto:matteo@trendupgraphic.com).\n"
+"\n"
+"**Visit statistics.** I use Matomo, on a server I rent in Germany, to see "
+"which guides are used and improve them. It records the page, date and time, "
+"the site you came from, external links and downloads you click, browser, "
+"system and device type, language, and approximate location worked out from "
+"your IP address. It sets no cookies and saves no identifier in your "
+"browser. Your IP address is shortened before it is saved in the statistics. "
+"A temporary code, changed daily, groups the pages of one visit. I do not "
+"build profiles or follow you on other sites.\n"
+"\n"
+"**Security logs.** The same server keeps full IP addresses in its access "
+"logs for about 15 days.\n"
+"\n"
+"**How long.** Visit records are deleted after 180 days; encrypted backups "
+"may keep a copy for up to 12 more months. After that only totals remain.\n"
+"\n"
+"**Legal basis.** My legitimate interest in understanding how the site is "
+"used and keeping the server secure (Art. 6(1)(f) GDPR). You do not have to "
+"provide this data: the site works even if you block the statistics.\n"
+"\n"
+"**You can object at any time.** Use the \"Don't count my visits\" switch "
+"here (your choice is saved only in this browser), write to me, or turn on "
+"Do Not Track if your browser has it: your visits will not be counted.\n"
+msgstr ""
+
+#. page after
+msgctxt "privacy"
+msgid ""
+"**Who else is involved.** Hetzner (Germany) hosts the statistics server. "
+"GitHub (USA) hosts this site and logs visitors' IP addresses for security; "
+"it states that it is certified under the EU-US Data Privacy Framework and "
+"uses the EU's standard contractual clauses. See [GitHub's privacy "
+"statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).\n"
+"\n"
+"**Your rights.** You can ask me for access, correction, deletion or "
+"restriction of your data. I usually cannot tell which records are yours, so "
+"I may need details such as the time of your visit and your IP address. You "
+"can complain to the [Italian data protection "
+"authority](https://www.garanteprivacy.it) or the one in your country.\n"
+"\n"
+"**On your device.** Your readings and settings are saved only in your "
+"browser; clear the site's data to delete them. They and the G-code you give "
+"the rewriter are never sent.\n"
 msgstr ""
 
 #. page title

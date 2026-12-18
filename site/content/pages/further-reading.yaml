@@ -10,9 +10,8 @@ steps:
   - id: books
     title: "Books"
     points:
-      - "**[3D Printing Failures: 2022 Edition](link:book-aranda)**, by Sean Aranda (affiliate link): a troubleshooting handbook organised **by symptom**."
-      - "Amazon stores (affiliate links): [Italy](link:book-aranda-it) · [United Kingdom](link:book-aranda-uk)."
-      - note: "As an Amazon Associate I earn from qualifying purchases. The price is the same for you; it helps keep {suite} free."
+      - "**[3D Printing Failures: 2022 Edition](link:book-aranda)**, by Sean Aranda: a troubleshooting handbook organised **by symptom**."
+      - "Amazon stores: [Italy](link:book-aranda-it) · [United Kingdom](link:book-aranda-uk)."
     more:
       points:
         - "You start from what you see on the print: stringing, warping, layer shifts, gaps, elephant foot. The book points you to the chapters with causes and fixes, including hardware faults such as heaters, thermistors, stepper motors and clogs. It also covers maintenance, electrical safety and materials."

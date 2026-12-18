@@ -378,6 +378,22 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
   .tessera img, .tessera .senza { width: 104px; flex: none; }
   .tessera .testo { padding: .5rem .8rem; }
 }
+/* the privacy page: plain paragraphs, the switch, and the footer link on every page */
+.prosa { max-width: 70ch; }
+.prosa p { margin: 0 0 1rem; }
+.interruttore { margin: 1.4rem 0 2rem; padding: 1rem 1.1rem; border: 1px solid var(--filo); border-radius: 10px; max-width: 70ch; }
+.interruttore button { display: inline-flex; align-items: center; gap: .7rem; font: inherit; font-weight: 600;
+                       background: none; border: 0; padding: .2rem 0; color: var(--testo); cursor: pointer; }
+.interruttore .leva { position: relative; width: 2.6rem; height: 1.45rem; border-radius: 999px; flex: none;
+                      background: var(--filo); transition: background .15s; }
+.interruttore .leva::after { content: ""; position: absolute; top: .18rem; left: .2rem; width: 1.1rem; height: 1.1rem;
+                             border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+.interruttore button[aria-checked="true"] .leva { background: var(--accento); }
+.interruttore button[aria-checked="true"] .leva::after { left: 1.3rem; }
+.interruttore button:focus-visible { outline: 2px solid var(--accento); outline-offset: 4px; border-radius: 6px; }
+.interruttore .stato { margin: .5rem 0 0; color: var(--muto); font-size: .92rem; }
+.piede { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--filo); font-size: .88rem; }
+.piede a { color: var(--muto); }
 .nota { color: var(--muto); font-size: .92rem; border-top: 1px solid var(--filo);
         margin-top: 3rem; padding-top: 1.2rem; max-width: 70ch; }
 

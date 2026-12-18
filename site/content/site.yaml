@@ -12,6 +12,10 @@ base_url: "https://hexcalibr.ui4.eu"
 # The site is listed as an app on Printables (printables.com/app). Printables checks this
 # meta tag in the <head> every day: if it goes missing the app falls back to drafts. Keep it.
 printables_app: "https://www.printables.com/app/1Rz6wRE"
+
+# Visit statistics: our own Matomo, without cookies and without reading the browser features
+# (screen, plugins). Only on the published host, never on file:// or localhost. Remove it to switch off.
+matomo: {url: "https://matomo.ui4.eu/", site: 16, host: "hexcalibr.ui4.eu"}
 # Shows the photographer's brief under each missing photo. Turn off for launch.
 show_photo_briefs: false   # set HEXCALIBR_BRIEFS=1 to show shot briefs in a local build
 # Shows {{TBD}} marks highlighted. Off on the public site, where they are dropped
@@ -71,18 +75,19 @@ contents:
     entries:
       - page: further-reading
       - page: license
+      - page: privacy
 
 # Addresses used in texts as [text](link:<name>). Empty = not known yet: the
 # words show greyed with "(coming soon)", and the download box of each guide
 # shows a disabled "Coming to Printables" button. Downloads are on Printables
 # only. Fill in the Printables URLs after the upload (launch checklist).
 links:
-  # Affiliate links: one address per language (the store of that language).
+  # Plain store links (no affiliate tag, owner 2026-12-18): one address per language.
   book-aranda:
-    default: "https://www.amazon.co.uk/dp/B09MYW1GKH?tag=tup07c-21"
-    it: "https://www.amazon.it/dp/B09NH3BB9F?tag=tr-yt-21"
-  book-aranda-it: "https://www.amazon.it/dp/B09NH3BB9F?tag=tr-yt-21"
-  book-aranda-uk: "https://www.amazon.co.uk/dp/B09MYW1GKH?tag=tup07c-21"
+    default: "https://www.amazon.co.uk/dp/B09MYW1GKH"
+    it: "https://www.amazon.it/dp/B09NH3BB9F"
+  book-aranda-it: "https://www.amazon.it/dp/B09NH3BB9F"
+  book-aranda-uk: "https://www.amazon.co.uk/dp/B09MYW1GKH"
   # the HexCalibr collection on Printables (all the tests); fill in after upload
   printables-collection: "https://www.printables.com/@Teo_/collections/3817331"
   # the HexCalibr app listing on Printables (same URL as printables_app above)
