@@ -1922,7 +1922,12 @@ class Site:
                          % (_e(col["title"]), "".join("<li>%s</li>" % self.md(i) for i in col["items"])))
             r.append("</div></section>")
         if p.get("show_tests"):
-            r.append(self.tests_list())
+            # tests_view (home.yaml): "list" (default), "grid", or "grid+list"
+            view = p.get("tests_view", "list")
+            if "grid" in view:
+                r.append(self.tests_grid())
+            if "list" in view:
+                r.append(self.tests_list())
         if p.get("kind") == "scorecard":
             r.append(self.scorecard(p))
         if p.get("kind") == "tool":
@@ -2023,6 +2028,29 @@ class Site:
                              % (page_file(p["id"]), nums[p["id"]], _e(p.get("nav_title", p["title"])),
                                 (" <em>— %s</em>" % self.md(note)) if note else ""))
         r.append("</ul>")
+        return "\n".join(r)
+
+    def tests_grid(self):
+        """The numbered tests as a grid of photo tiles, in the recommended order:
+        img/TH_<page>.jpg (600 x 400, made from each guide's overview photo, see
+        tools/make_thumbs.sh), the number, the name and the contents note."""
+        nums = self.numbering()
+        groups = [g for g in self.site["contents"] if g.get("numbered")]
+        r = ["<h2 class=\"tessere-titolo\">%s</h2><div class=\"tessere\">" % _e(groups[0]["group"])]
+        for g in groups:
+            for e in g["entries"]:
+                if "planned" in e:
+                    continue
+                p = self.pages[e["page"]]
+                th = "TH_%s.jpg" % p["id"]
+                img = ("<img src=\"%simg/%s\" alt=\"\" loading=\"lazy\" width=\"600\" height=\"400\">" % (self.root, th)
+                       if os.path.exists(os.path.join(self.photos_dir, th)) else "<span class=\"senza\"></span>")
+                r.append("<a class=\"tessera\" href=\"%s\">%s<span class=\"testo\">"
+                         "<span class=\"titolo\"><span class=\"num\">%d</span><b>%s</b></span>%s</span></a>"
+                         % (page_file(p["id"]), img, nums[p["id"]],
+                            _e(p.get("nav_title", p["title"])),
+                            ("<em>%s</em>" % self.md(e["note"])) if e.get("note") else ""))
+        r.append("</div>")
         return "\n".join(r)
 
     def tool(self, p):

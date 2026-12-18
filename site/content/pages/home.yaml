@@ -5,6 +5,7 @@ title: "Calibrate your printer and filaments in PrusaSlicer"
 nav_title: "Overview"
 description: "Ready-made PrusaSlicer test projects with step-by-step guides: what to print, how to read it, which setting to change."
 show_tests: true
+tests_view: grid
 intro: |
   {suite} is a set of small calibration tests for 3D printers. Each test is a file that you open in **PrusaSlicer** and print with your own profiles. Its guide tells you how to print it, how to read the result and which setting to change.
 more:

@@ -356,6 +356,28 @@ figcaption .credito { white-space: nowrap; font-style: italic; }
 .capitoli b { font-weight: 600; }
 .capitoli em { font-style: normal; color: var(--muto); font-size: .9rem; }
 .capitoli .vuoto b { color: var(--muto); font-weight: 500; }
+/* the same tests as photo tiles (home.yaml tests_view: grid): three across on a
+   computer, two on a tablet, one row each with a small photo on a phone */
+.tessere-titolo { margin: 2.2rem 0 1rem; }
+.tessere { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin: 0 0 2rem; }
+.tessera { display: flex; flex-direction: column; text-decoration: none; color: var(--testo);
+           border: 1px solid var(--filo); border-radius: 10px; overflow: hidden; background: var(--fondo); }
+.tessera img, .tessera .senza { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover;
+                                background: #222; }
+.tessera .testo { display: flex; flex-direction: column; gap: .2rem; padding: .7rem .85rem .9rem; }
+.tessera .titolo { display: flex; gap: .55rem; align-items: baseline; }
+.tessera .num { color: var(--muto); font-variant-numeric: tabular-nums; }
+.tessera b { font-weight: 600; line-height: 1.3; }
+.tessera em { font-style: normal; color: var(--muto); font-size: .85rem; line-height: 1.35; }
+.tessera:hover b { text-decoration: underline; }
+.tessera:hover img { filter: brightness(1.08); }
+@media (max-width: 1040px) { .tessere { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .tessere { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .tessera { flex-direction: row; align-items: center; }
+  .tessera img, .tessera .senza { width: 104px; flex: none; }
+  .tessera .testo { padding: .5rem .8rem; }
+}
 .nota { color: var(--muto); font-size: .92rem; border-top: 1px solid var(--filo);
         margin-top: 3rem; padding-top: 1.2rem; max-width: 70ch; }
 
