@@ -13,6 +13,7 @@ id: dimensions-fit
 title: "Dimensions, shrinkage and fit"
 nav_title: "Dimensions, shrinkage and fit"
 description: "Make printed parts come out the right size, and find the gap that makes two parts fit: a triangle to measure with a caliper, a ladder of gaps to try by hand, and a thread file."
+sketch: sketches/dimensions-fit.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
   Three small parts in one file. A flat **triangle** that you measure with a caliper: it tells you how much the filament shrinks and whether your walls print too far out. A **ladder** of nine holes and nine dovetails, each a little looser than the one before, with a **key** that you try in them by hand: it tells you which gap to draw between two parts so that they press together, slide or come apart freely. A second file, optional, does the same for printed threads and for the holes of metal screws.

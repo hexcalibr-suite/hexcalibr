@@ -12,6 +12,7 @@ id: retraction
 title: "Retraction"
 nav_title: "Retraction"
 description: "Find the shortest retraction that stops stringing: a ring of pillars where every gap gets its own retraction length, in one 16-minute print."
+sketch: sketches/retraction.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
   A ring of small pillars. Every time the nozzle jumps from one pillar to the next it retracts, and **each gap of the ring gets a different retraction length**, written on the label under it. Look at the ring one gap at a time and pick the **shortest length with no strings**: that is your retraction length.

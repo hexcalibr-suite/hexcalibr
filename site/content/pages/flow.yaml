@@ -10,6 +10,7 @@ id: flow
 title: "Flow (extrusion multiplier)"
 nav_title: "Flow (extrusion multiplier)"
 description: "Find the extrusion multiplier that fills top surfaces without gaps or ridges: seven hexagonal pads in a staircase, each printed at a different flow, then a fine pass around the best one."
+sketch: sketches/flow.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
   Seven hexagonal pads in a row, each one step taller than the one before. The top of each pad is printed with a slightly different amount of plastic, from 91 % to 109 %. You look at the tops under raking light and pick the smoothest one, with no gaps and no ridges. Then you print the fine file for that pad, which has seven more pads 1 % apart. Its best pad gives your new extrusion multiplier.

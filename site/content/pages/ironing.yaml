@@ -10,6 +10,7 @@ id: ironing
 title: "Ironing (flow and speed)"
 nav_title: "Ironing"
 description: "Find the ironing flow and speed that make top surfaces smooth: fifteen hexagons, each ironed with a different flow and speed, in one print."
+sketch: sketches/ironing.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
   Fifteen hexagons on one thin plate. The top of each one is ironed with a different flow and at a different speed. The columns go from 5 % to 25 % flow, and the rows are 15, 30 and 60 mm/s. You look at the tops under raking light, run a fingernail over them and pick the smoothest. Its column and row labels are your ironing flow and speed.

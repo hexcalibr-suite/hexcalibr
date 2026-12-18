@@ -9,6 +9,7 @@ id: first-layer
 title: "First layer and Z offset"
 nav_title: "First layer and Z offset"
 description: "Find the nozzle height for a flat, joined first layer: a chain of hexagons printed at eight heights that you compare side by side, then a check over the whole bed."
+sketch: sketches/first-layer.svg   # pencil drawing beside the intro (hexcalibr-core: calib.py sketch)
 numbered: true
 intro: |
   A chain of eight hexagons, one layer thick, in the middle of the bed. While it prints, you lower the nozzle a little at each hexagon with your printer's own Z buttons, so each hexagon is printed at a different height. Then you compare them side by side and keep the best one. A second file checks that value over the whole bed.
