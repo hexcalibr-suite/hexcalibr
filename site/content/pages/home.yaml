@@ -46,6 +46,7 @@ steps:
       - "[Ironing](page:ironing): the ironing flow and speed that give a filament smooth top surfaces. [Files on Printables](link:printables-ironing)"
       - "[Retraction](page:retraction): the shortest retraction that stops stringing. A ring of pillars tries one length per gap, in a 16-minute print. [Files on Printables](link:printables-retraction)"
       - "[Dimensions, shrinkage and fit](page:dimensions-fit): parts that come out the right size, and the gap that makes two parts fit. [Files on Printables](link:printables-dimensions-fit)"
+      - "The scorecards, the flow selector and the retraction G-code rewriter are also listed as a free app on Printables: [HexCalibr on Printables](link:printables-app)."
       - "The files are updated often. To get the latest version, download them from Printables and not from a re-upload."
     printables: printables-collection
   - id: fast-or-full

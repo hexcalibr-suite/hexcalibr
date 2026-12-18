@@ -12,6 +12,8 @@ single-tool and IDEX.
 - **Guides:** https://hexcalibr.ui4.eu (English, Italian; more languages welcome)
 - **Download the tests:** only from the official HexCalibr pages on **Printables**; each guide links to
   its page. The files change often: please link to Printables rather than re-uploading them.
+- **Printables app:** https://www.printables.com/app/1Rz6wRE: the scorecards, the flow selector and the
+  retraction G-code rewriter, listed as a free app on Printables.
 
 | Test | Guide |
 |---|---|

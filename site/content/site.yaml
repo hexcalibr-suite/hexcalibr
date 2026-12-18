@@ -85,6 +85,8 @@ links:
   book-aranda-uk: "https://www.amazon.co.uk/dp/B09MYW1GKH?tag=tup07c-21"
   # the HexCalibr collection on Printables (all the tests); fill in after upload
   printables-collection: "https://www.printables.com/@Teo_/collections/3817331"
+  # the HexCalibr app listing on Printables (same URL as printables_app above)
+  printables-app: "https://www.printables.com/app/1Rz6wRE"
   # each test's own model page (fill in after upload): the download box and the
   # "share your make" step link here
   printables-temperature-tower: "https://www.printables.com/model/1870420-temperature-tower-for-prusaslicer-pla-petg-absasa"

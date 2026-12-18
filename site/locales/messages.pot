@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16\n"
+"POT-Creation-Date: 2026-12-18\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4678,6 +4678,14 @@ msgid ""
 "[Dimensions, shrinkage and fit](page:dimensions-fit): parts that come out "
 "the right size, and the gap that makes two parts fit. [Files on "
 "Printables](link:printables-dimensions-fit)"
+msgstr ""
+
+#. point
+msgctxt "home/release-1"
+msgid ""
+"The scorecards, the flow selector and the retraction G-code rewriter are "
+"also listed as a free app on Printables: [HexCalibr on "
+"Printables](link:printables-app)."
 msgstr ""
 
 #. point

@@ -1184,28 +1184,37 @@ msgctxt "ui/dims_c_def_press"
 msgid ""
 "**Press fit:** goes in only with a firm thumb push and stays put. For parts "
 "that must not come apart: pins, magnets, snap-in lids."
-msgstr "**A pressione:** entra solo spingendo forte con il pollice e resta fermo. Per i pezzi che non devono staccarsi: perni, magneti, coperchi a incastro."
+msgstr ""
+"**A pressione:** entra solo spingendo forte con il pollice e resta fermo. "
+"Per i pezzi che non devono staccarsi: perni, magneti, coperchi a incastro."
 
 #. interface: dims_c_def_slide
 msgctxt "ui/dims_c_def_slide"
 msgid ""
 "**Sliding fit:** moves by hand without forcing and stays where you leave "
 "it. For lids, drawers, rails and hinges."
-msgstr "**Scorrevole:** si muove a mano senza forzare e resta dove lo lasci. Per coperchi, cassetti, guide e cerniere."
+msgstr ""
+"**Scorrevole:** si muove a mano senza forzare e resta dove lo lasci. Per "
+"coperchi, cassetti, guide e cerniere."
 
 #. interface: dims_c_def_free
 msgctxt "ui/dims_c_def_free"
 msgid ""
 "**Free fit:** moves on its own, with some play. For axles that turn and "
 "parts that must go together without effort."
-msgstr "**Libero:** si muove da solo, con un po' di gioco. Per assi che girano e pezzi da montare senza fatica."
+msgstr ""
+"**Libero:** si muove da solo, con un po' di gioco. Per assi che girano e "
+"pezzi da montare senza fatica."
 
 #. interface: dims_c_def_kind
 msgctxt "ui/dims_c_def_kind"
 msgid ""
 "**Round** is for pins and shafts in holes. **Flat faces and dovetails** is "
 "for every fit between flat faces: dovetails, tabs in slots, rails, lids."
-msgstr "**Tondo** vale per perni e alberi nei fori. **Facce piane e code di rondine** vale per ogni accoppiamento tra facce piane: code di rondine, linguette nelle fessure, guide, coperchi."
+msgstr ""
+"**Tondo** vale per perni e alberi nei fori. **Facce piane e code di "
+"rondine** vale per ogni accoppiamento tra facce piane: code di rondine, "
+"linguette nelle fessure, guide, coperchi."
 
 #. interface: dims_c_printer
 msgctxt "ui/dims_c_printer"
@@ -5696,6 +5705,17 @@ msgstr ""
 "[Dimensioni, ritiro e accoppiamenti](page:dimensions-fit): pezzi che escono "
 "della misura giusta, e il gioco che fa combaciare due pezzi. [File su "
 "Printables](link:printables-dimensions-fit)"
+
+#. point
+msgctxt "home/release-1"
+msgid ""
+"The scorecards, the flow selector and the retraction G-code rewriter are "
+"also listed as a free app on Printables: [HexCalibr on "
+"Printables](link:printables-app)."
+msgstr ""
+"Le schede di valutazione, il selettore del flusso e il riscrittore del G-code "
+"della retrazione sono anche pubblicati come app gratuita su Printables: "
+"[HexCalibr su Printables](link:printables-app)."
 
 #. point
 msgctxt "home/release-1"
