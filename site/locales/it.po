@@ -15410,6 +15410,17 @@ msgstr ""
 "**Un grumo su un solo pilastro**, in cima o su un fianco che non guarda uno "
 "spazio: plastica caduta dall'ugello. Pulisci l'ugello e giudica i vicini."
 
+#. More: point (misread)
+msgctxt "retraction/read"
+msgid ""
+"**A few thin strings at a much longer length**, after gaps that were clean: "
+"they don't change the answer. Your length is still the first clean gap, "
+"starting from 0."
+msgstr ""
+"**Qualche filo sottile a una lunghezza molto più alta**, dopo spazi puliti: "
+"non cambia la risposta. La tua lunghezza resta il primo spazio pulito, "
+"partendo da 0."
+
 #. More: point
 msgctxt "retraction/read"
 msgid ""

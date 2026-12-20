@@ -117,6 +117,7 @@ steps:
         - misread: "**One fine hair at the top**, running over several gaps at the same height: it shows at every length, so it is not the retraction. Judge the sides of the pillars and the middle of the gap."
         - misread: "**Strings in the gap next to 0:** the pillar between 0 and the next gap collects the ooze of the 0 gap, and its hairs hang into its other side too. Judge the next gap by its other pillar."
         - misread: "**A blob on one pillar only**, on the top or on a side that doesn't face a gap: plastic dropped from the nozzle. Clean the nozzle and judge the neighbours."
+        - misread: "**A few thin strings at a much longer length**, after gaps that were clean: they don't change the answer. Your length is still the first clean gap, starting from 0."
         - "On a direct-drive extruder the change usually happens in the first few gaps. If even the longest gap strings, check the filament (dry it) and the temperature first; then print the bowden file, which goes further."
 
   - id: save

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18\n"
+"POT-Creation-Date: 2026-12-20\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12270,6 +12270,14 @@ msgid ""
 "**A blob on one pillar only**, on the top or on a side that doesn't face a "
 "gap: plastic dropped from the nozzle. Clean the nozzle and judge the "
 "neighbours."
+msgstr ""
+
+#. More: point (misread)
+msgctxt "retraction/read"
+msgid ""
+"**A few thin strings at a much longer length**, after gaps that were clean: "
+"they don't change the answer. Your length is still the first clean gap, "
+"starting from 0."
 msgstr ""
 
 #. More: point
