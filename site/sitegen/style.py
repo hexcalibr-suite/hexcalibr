@@ -178,6 +178,7 @@ h2.parte + .passo { border-top-color: var(--accento); }
 /* A step without a picture takes the whole column: an empty box beside the
    text reads as a picture that did not load. */
 .corpo.solo-testo { grid-template-columns: minmax(0, 1fr); }
+.tabella-larga { margin-top: 1.8rem; }
 .corpo.solo-testo .punti { max-width: 76ch; }
 .foto { display: grid; gap: 1.2rem; }
 figure { margin: 0; }

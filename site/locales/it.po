@@ -9680,13 +9680,14 @@ msgstr "Scheda stampabile"
 msgctxt "max-flow-scorecard"
 msgid ""
 "The card follows the max-flow test v1.3.0, with the hex column and the "
-"wedge. All ten files are in the menu, and the `_T0` / `_T1` files have the "
-"same bands as the plain ones. Judge the middle of the two long straights. A "
-"band fails when its wall is ✕, or when **Heater sag** or **Clicks** is "
-"ticked. On A4 the rules print on page 1 and the grid on page 2."
+"wedge. All twelve files are in the menu, and the `_T0` / `_T1` files have "
+"the same bands as the plain ones. Judge the middle of the two long "
+"straights. A band fails when its wall is ✕, or when **Heater sag** or "
+"**Clicks** is ticked. On A4 the rules print on page 1 and the grid on page "
+"2."
 msgstr ""
 "La scheda segue il test di flusso massimo v1.3.0, con la colonna esagonale "
-"e il cuneo. Nel menu ci sono tutti e dieci i file, e i file `_T0` / `_T1` "
+"e il cuneo. Nel menu ci sono tutti e dodici i file, e i file `_T0` / `_T1` "
 "hanno le stesse fasce di quelli normali. Giudica il centro dei due "
 "rettilinei lunghi. Una fascia non è superata quando la parete è ✕, oppure "
 "quando è spuntato **Calo di temperatura** o **Scatti**. Su A4 le regole "
@@ -9719,7 +9720,7 @@ msgid ""
 "last band that is still clean there, and put 80–90 % of its flow into your "
 "filament profile.\n"
 "\n"
-"It takes 9 to 35 minutes and 7 to 45 g of filament, with **no changes to "
+"It takes 9 to 37 minutes and 5 to 45 g of filament, with **no changes to "
 "your profiles**.\n"
 msgstr ""
 "Una parete sottile stampata a fasce, ognuna più veloce di quella sotto. Il "
@@ -9730,7 +9731,7 @@ msgstr ""
 "leggono **i rettilinei e mai la colonna**: trova l'ultima fascia ancora "
 "pulita lì e metti l'80–90 % del suo flusso nel profilo filamento.\n"
 "\n"
-"Servono da 9 a 35 minuti e da 7 a 45 g di filamento, **senza modificare i "
+"Servono da 9 a 37 minuti e da 5 a 45 g di filamento, **senza modificare i "
 "tuoi profili**.\n"
 
 #. More: intro
@@ -9801,8 +9802,8 @@ msgstr ""
 
 #. box item
 msgctxt "max-flow"
-msgid "The filament to test, **dry**, 7 to 45 g of it"
-msgstr "Il filamento da provare, **asciutto**, da 7 a 45 g"
+msgid "The filament to test, **dry**, 5 to 45 g of it"
+msgstr "Il filamento da provare, **asciutto**, da 5 a 45 g"
 
 #. box item
 msgctxt "max-flow"
@@ -10013,6 +10014,18 @@ msgstr ""
 "**TPU e altri filamenti flessibili:** prendi `flex-0.4`, qualunque sia il "
 "tuo hotend. Il loro limite dipende dal filamento ed è molto sotto quello "
 "che qualsiasi hotend fonde in PLA o PETG."
+
+#. point
+msgctxt "max-flow/which-file"
+msgid ""
+"**0.2 or 0.25 nozzle:** take `small-0.2` or `small-0.25`, whatever your "
+"hotend. A nozzle this fine limits the flow more than any hotend. These two "
+"files are **not yet confirmed** on a printer (details under **Learn more**)."
+msgstr ""
+"**Ugello 0,2 o 0,25:** prendi `small-0.2` o `small-0.25`, qualunque sia il "
+"tuo hotend. Un ugello così sottile limita il flusso più di qualsiasi "
+"hotend. Questi due file **non sono ancora confermati** su una stampante "
+"(dettagli in **Approfondisci**)."
 
 #. point
 msgctxt "max-flow/which-file"
@@ -10287,16 +10300,17 @@ msgstr "`flex-0.4`"
 #. More: intro
 msgctxt "max-flow/which-file"
 msgid ""
-"There are ten files in five tiers. Your hotend sets the tier (for TPU, the "
-"filament does) and your nozzle sets the file. The top band of each file is "
-"at least **120 % of the highest claim** of its tier, so a hotend that "
-"really reaches its claim still shows a failing band."
+"There are twelve files in six tiers. Your hotend sets the tier (for TPU, "
+"the filament does; for a 0.2 or 0.25 nozzle, the nozzle does) and your "
+"nozzle sets the file. The top band of each file is at least **120 % of the "
+"highest claim** of its tier, so a hotend that really reaches its claim "
+"still shows a failing band."
 msgstr ""
-"Ci sono dieci file in cinque livelli. Il livello dipende dal tuo hotend "
-"(per il TPU, dal filamento) e il file dal tuo ugello. La fascia più alta di "
-"ogni file è almeno il **120 % del valore dichiarato più alto** del suo "
-"livello, così anche un hotend che raggiunge davvero quanto dichiarato "
-"mostra una fascia che cede."
+"Ci sono dodici file in sei livelli. Il livello dipende dal tuo hotend (per "
+"il TPU, dal filamento; per un ugello 0,2 o 0,25, dall'ugello) e il file dal "
+"tuo ugello. La fascia più alta di ogni file è almeno il **120 % del valore "
+"dichiarato più alto** del suo livello, così anche un hotend che raggiunge "
+"davvero quanto dichiarato mostra una fascia che cede."
 
 #. More: point
 msgctxt "max-flow/which-file"
@@ -10380,6 +10394,28 @@ msgstr ""
 "10 mm³/s, è circa tre volte quello che raggiungono di solito i filamenti "
 "flessibili. Il tempo in tabella è misurato, e la maggior parte se ne va "
 "nelle fasce lente."
+
+#. More: point
+msgctxt "max-flow/which-file"
+msgid ""
+"**`small-0.2` and `small-0.25`, for fine nozzles.** No maker gives a flow "
+"figure for a nozzle below 0.4, and we found almost no measurements. Slicer "
+"profiles limit a 0.2 nozzle to 1–2 mm³/s, and one forum test saw a 0.2 fail "
+"above 5.25. Profiles limit a 0.25 to 1.5–10. The top bands, 8 and 12, sit "
+"well above these figures. **Not yet confirmed on a printer:** the author "
+"has no 0.2 or 0.25 nozzle. If every band prints clean, take the top band as "
+"your limit and do not go higher without testing. Please post your Make: it "
+"helps confirm the file."
+msgstr ""
+"**`small-0.2` e `small-0.25`, per ugelli sottili.** Nessun produttore dà un "
+"valore di flusso per ugelli sotto lo 0,4, e di misure ne abbiamo trovate "
+"pochissime. I profili degli slicer limitano un ugello 0,2 a 1–2 mm³/s, e in "
+"un test su un forum uno 0,2 ha ceduto sopra 5,25. Per uno 0,25 i profili "
+"danno 1,5–10. Le fasce più alte, 8 e 12, stanno ben sopra questi valori. "
+"**Non ancora confermati su una stampante:** l'autore non ha ugelli 0,2 o "
+"0,25. Se tutte le fasce escono pulite, prendi la fascia più alta come "
+"limite e non andare oltre senza provare. Pubblica il tuo Make: aiuta a "
+"confermare il file."
 
 #. More: point
 msgctxt "max-flow/which-file"
@@ -10479,13 +10515,73 @@ msgstr "Tempo"
 
 #. More: table cell
 msgctxt "max-flow/which-file"
-msgid "`max-flow_flex-0.4_1-10.3mf`"
-msgstr "`max-flow_flex-0.4_1-10.3mf`"
+msgid "`max-flow_small-0.2_1-8.3mf`"
+msgstr "`max-flow_small-0.2_1-8.3mf`"
 
 #. More: table cell
 msgctxt "max-flow/which-file"
-msgid "1, 2 … 10 (10 bands)"
-msgstr "1, 2 … 10 (10 fasce)"
+msgid "1, 2 … 8 (8 bands)"
+msgstr "1, 2 … 8 (8 fasce)"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "0.35 × 0.15 mm"
+msgstr "0,35 × 0,15 mm"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "168 mm/s"
+msgstr "168 mm/s"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "146 × 61 mm"
+msgstr "146 × 61 mm"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "5.2 g"
+msgstr "5,2 g"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "≈ 29 min"
+msgstr "≈ 29 min"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "`max-flow_small-0.25_1-12.3mf`"
+msgstr "`max-flow_small-0.25_1-12.3mf`"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "0.44 × 0.19 mm"
+msgstr "0,44 × 0,19 mm"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "158 mm/s"
+msgstr "158 mm/s"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "140 × 58 mm"
+msgstr "140 × 58 mm"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "9.0 g"
+msgstr "9,0 g"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "≈ 37 min"
+msgstr "≈ 37 min"
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "`max-flow_flex-0.4_1-10.3mf`"
+msgstr "`max-flow_flex-0.4_1-10.3mf`"
 
 #. More: table cell
 msgctxt "max-flow/which-file"
@@ -10521,16 +10617,6 @@ msgstr "`max-flow_standard-0.4_4-32.3mf`"
 msgctxt "max-flow/which-file"
 msgid "4, 6 … 32 (15 bands)"
 msgstr "4, 6 … 32 (15 fasce)"
-
-#. More: table cell
-msgctxt "max-flow/which-file"
-msgid "168 mm/s"
-msgstr "168 mm/s"
-
-#. More: table cell
-msgctxt "max-flow/which-file"
-msgid "146 × 61 mm"
-msgstr "146 × 61 mm"
 
 #. More: table cell
 msgctxt "max-flow/which-file"
@@ -18063,12 +18149,14 @@ msgctxt "features/max-flow/rules"
 msgid ""
 "**Band 1 already fails:** the cause is not the flow. Check for a "
 "temperature far too low, a clog, wet filament or the wrong filament "
-"diameter. **Nothing fails:** print the next file up for your nozzle."
+"diameter. **Nothing fails:** print the next file up for your nozzle. On "
+"`small-0.2` and `small-0.25`, take the top band as your limit."
 msgstr ""
 "**La fascia 1 cede già:** la causa non è il flusso. Controlla se la "
 "temperatura è decisamente troppo bassa, se c'è un'ostruzione, se il "
 "filamento è umido o se il diametro del filamento è sbagliato. **Non cede "
-"niente:** stampa il file successivo per il tuo ugello."
+"niente:** stampa il file successivo per il tuo ugello. Con `small-0.2` e "
+"`small-0.25`, prendi la fascia più alta come limite."
 
 #. scoring rule
 msgctxt "features/max-flow/rules"

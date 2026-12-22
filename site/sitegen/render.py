@@ -1869,8 +1869,9 @@ class Site:
         r.append("<p><button type=\"button\" id=\"flusso-cancella\">%s</button></p></form>" % _e(self.T("ladder_clear")))
         return "".join(r)
 
-    def step(self, sid, title, number, body_html, photos, top=""):
-        """`top`: html at full width under the title, above the photos and the text."""
+    def step(self, sid, title, number, body_html, photos, top="", bottom=""):
+        """`top`: html at full width under the title, above the photos and the text; `bottom`: at
+        full width under them (a wide table)."""
         r = ["<section class=\"passo\" id=\"%s\">" % sid,
              "<h2>%s<a class=\"ancora\" href=\"#%s\">%s</a></h2>"
              % ("<span class=\"numero\">%s</span> " % _e(self.T("step_n") % number) if number else "",
@@ -1878,7 +1879,7 @@ class Site:
              top, "<div class=\"corpo%s\">" % ("" if photos else " solo-testo")]
         if photos:
             r.append("<div class=\"foto\">%s</div>" % "".join(self.photo(ph) for ph in photos))
-        r.append("<div>%s</div></div></section>" % body_html)
+        r.append("<div>%s</div></div>%s</section>" % (body_html, bottom))
         return "\n".join(r)
 
     def feature_steps(self, fid, start):
@@ -2024,8 +2025,13 @@ class Site:
             body = [self.callout(c) for c in st.get("callouts", [])]
             if st.get("intro"):
                 body.append("<div class=\"attacco\">%s</div>" % self.paras(st["intro"]))
+            wide = ""
             if st.get("table"):
-                body.append(self.table(st["table"]))
+                # beside photos a table of 5+ columns is too narrow to read: full width under them
+                if st.get("photos") and len(st["table"]["head"]) >= 5:
+                    wide = "<div class=\"tabella-larga\">%s</div>" % self.table(st["table"])
+                else:
+                    body.append(self.table(st["table"]))
             if st.get("points"):
                 body.append(self.points(st["points"]))
             if st.get("scorecard"):
@@ -2052,7 +2058,7 @@ class Site:
                 body.append("<div class=\"dopo\">%s</div>" % self.paras(st["after"]))
             body.append(self.more(st.get("more")))
             r.append(self.step(st["id"], st["title"], n if numbered else None, "".join(body),
-                               st.get("photos", []), "".join(top)))
+                               st.get("photos", []), "".join(top), wide))
         i = self.order.index(pid)
         before = self.order[i - 1] if i else None
         after = self.order[i + 1] if i + 1 < len(self.order) else None

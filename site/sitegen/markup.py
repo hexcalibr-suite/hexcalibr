@@ -49,31 +49,41 @@ def plain(text, values):
 def inline(text, values, resolve):
     """One paragraph of guide text to HTML. `values` fills {placeholders};
     `resolve(target)` turns a `page:` link into a relative URL."""
-    out = []
+    # code spans become placeholders first, so that bold or a link can wrap them
+    # (**`M220 S100`**): splitting the prose at each backtick broke the ** pairs
+    codes, prose = [], []
     for i, part in enumerate(text.split("`")):
         if i % 2 == 1:
             # a code span with line breaks (a printer.cfg snippet) shows as a block, line by line
             cls = " class=\"blk\"" if "\n" in part else ""
-            out.append("<code%s>%s</code>" % (cls, html.escape(part.strip("\n"), quote=False)))
-            continue
-        out.append(_prose(part, values, resolve))
-    return "".join(out)
+            codes.append("<code%s>%s</code>" % (cls, html.escape(part.strip("\n"), quote=False)))
+            prose.append("\x00%s\x00" % chr(0xE000 + len(codes) - 1))
+        else:
+            prose.append(part)
+    out = _prose("".join(prose), values, resolve)
+    return re.sub("\x00(.)\x00", lambda m: codes[ord(m.group(1)) - 0xE000], out)
 
 
 def _prose(text, values, resolve):
     # the links first, on the raw text, so their URLs are escaped once
-    pieces, last = [], 0
+    # each link becomes a placeholder too, so that bold can wrap it (**[title](url)**)
+    pieces, links, last = [], [], 0
+
+    def keep(h):
+        links.append(h)
+        pieces.append("\x01%s\x01" % chr(0xE000 + len(links) - 1))
+
     for m in LINK.finditer(text):
-        pieces.append(_words(text[last:m.start()], values))
+        pieces.append(text[last:m.start()])
         url = m.group(2)
         internal = url.startswith(("page:", "#"))
         href = resolve(url) if url.startswith(("page:", "link:")) else url
         if not href:
             # a site.yaml address not known yet (a Printables page before upload):
             # the words, greyed, with a short "coming soon" - never a dead link
-            pieces.append("<span class=\"in-arrivo\" aria-disabled=\"true\">%s</span>"
-                          " <small class=\"in-arrivo-nota\">(%s)</small>"
-                          % (_words(m.group(1), values), html.escape(values.get("_pending", ""), quote=False)))
+            keep("<span class=\"in-arrivo\" aria-disabled=\"true\">%s</span>"
+                 " <small class=\"in-arrivo-nota\">(%s)</small>"
+                 % (_words(m.group(1), values), html.escape(values.get("_pending", ""), quote=False)))
             last = m.end()
             continue
         # affiliate links (Amazon "tag=") are marked sponsored, as search engines require
@@ -81,13 +91,14 @@ def _prose(text, values, resolve):
             rel = ""
         else:
             rel = " rel=\"sponsored noopener\"" if "tag=" in href else " rel=\"noopener\""
-        pieces.append("<a href=\"%s\"%s>%s</a>"
-                      % (html.escape(href, quote=True),
-                         rel,
-                         _words(m.group(1), values)))
+        keep("<a href=\"%s\"%s>%s</a>"
+             % (html.escape(href, quote=True),
+                rel,
+                _words(m.group(1), values)))
         last = m.end()
-    pieces.append(_words(text[last:], values))
-    return "".join(pieces)
+    pieces.append(text[last:])
+    out = _words("".join(pieces), values)
+    return re.sub("\x01(.)\x01", lambda m: links[ord(m.group(1)) - 0xE000], out)
 
 
 def _words(text, values):

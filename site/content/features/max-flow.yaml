@@ -30,7 +30,7 @@ rules:
   - "Tick **Heater sag** if the hotend temperature sagged more than about 3 °C during that band, and **Clicks** if the extruder clicked or knocked. Either one counts as a fail, even if the wall still looks fine."
   - "The **onset** is the lowest band that fails. The **limit** is the band just below it."
   - "Set the filament's **Max volumetric speed** to **85 %** of the limit. Use **80 %** if the limit band was already degrading, and up to **90 %** if the onset is clean and sharp."
-  - "**Band 1 already fails:** the cause is not the flow. Check for a temperature far too low, a clog, wet filament or the wrong filament diameter. **Nothing fails:** print the next file up for your nozzle."
+  - "**Band 1 already fails:** the cause is not the flow. Check for a temperature far too low, a clog, wet filament or the wrong filament diameter. **Nothing fails:** print the next file up for your nozzle. On `small-0.2` and `small-0.25`, take the top band as your limit."
   - "**IDEX:** one card per tool. Write the tool, nozzle and temperature on it."
 
 # For the scorecard's file menu: band 1 (bottom) first, flows in mm3/s
@@ -38,6 +38,10 @@ rules:
 # a fine pass (--centre, "_fine_" file) is typed as a custom range.
 blocks_max: 16
 presets:
+  - name: "small-0.2 · 1–8 mm³/s, 0.2 nozzle"
+    flows: [1, 2, 3, 4, 5, 6, 7, 8]
+  - name: "small-0.25 · 1–12 mm³/s, 0.25 nozzle"
+    flows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   - name: "flex-0.4 · 1–10 mm³/s, TPU (also _T0 / _T1)"
     flows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   - name: "standard-0.4 · 4–32 mm³/s"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20\n"
+"POT-Creation-Date: 2026-12-22\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -7802,10 +7802,11 @@ msgstr ""
 msgctxt "max-flow-scorecard"
 msgid ""
 "The card follows the max-flow test v1.3.0, with the hex column and the "
-"wedge. All ten files are in the menu, and the `_T0` / `_T1` files have the "
-"same bands as the plain ones. Judge the middle of the two long straights. A "
-"band fails when its wall is ✕, or when **Heater sag** or **Clicks** is "
-"ticked. On A4 the rules print on page 1 and the grid on page 2."
+"wedge. All twelve files are in the menu, and the `_T0` / `_T1` files have "
+"the same bands as the plain ones. Judge the middle of the two long "
+"straights. A band fails when its wall is ✕, or when **Heater sag** or "
+"**Clicks** is ticked. On A4 the rules print on page 1 and the grid on page "
+"2."
 msgstr ""
 
 #. page title
@@ -7832,7 +7833,7 @@ msgid ""
 "last band that is still clean there, and put 80–90 % of its flow into your "
 "filament profile.\n"
 "\n"
-"It takes 9 to 35 minutes and 7 to 45 g of filament, with **no changes to "
+"It takes 9 to 37 minutes and 5 to 45 g of filament, with **no changes to "
 "your profiles**.\n"
 msgstr ""
 
@@ -7890,7 +7891,7 @@ msgstr ""
 
 #. box item
 msgctxt "max-flow"
-msgid "The filament to test, **dry**, 7 to 45 g of it"
+msgid "The filament to test, **dry**, 5 to 45 g of it"
 msgstr ""
 
 #. box item
@@ -8047,6 +8048,14 @@ msgid ""
 "**TPU and other flexible filaments:** take `flex-0.4`, whatever your "
 "hotend. Their limit comes from the filament, far below what any hotend "
 "melts in PLA or PETG."
+msgstr ""
+
+#. point
+msgctxt "max-flow/which-file"
+msgid ""
+"**0.2 or 0.25 nozzle:** take `small-0.2` or `small-0.25`, whatever your "
+"hotend. A nozzle this fine limits the flow more than any hotend. These two "
+"files are **not yet confirmed** on a printer (details under **Learn more**)."
 msgstr ""
 
 #. point
@@ -8312,10 +8321,11 @@ msgstr ""
 #. More: intro
 msgctxt "max-flow/which-file"
 msgid ""
-"There are ten files in five tiers. Your hotend sets the tier (for TPU, the "
-"filament does) and your nozzle sets the file. The top band of each file is "
-"at least **120 % of the highest claim** of its tier, so a hotend that "
-"really reaches its claim still shows a failing band."
+"There are twelve files in six tiers. Your hotend sets the tier (for TPU, "
+"the filament does; for a 0.2 or 0.25 nozzle, the nozzle does) and your "
+"nozzle sets the file. The top band of each file is at least **120 % of the "
+"highest claim** of its tier, so a hotend that really reaches its claim "
+"still shows a failing band."
 msgstr ""
 
 #. More: point
@@ -8370,6 +8380,19 @@ msgid ""
 "(1.35 mm³/s), so PrusaSlicer never slows it down. The top band, 10 mm³/s, "
 "is about three times what flexible filaments usually reach. The time in the "
 "table is measured, and the slow bands take most of it."
+msgstr ""
+
+#. More: point
+msgctxt "max-flow/which-file"
+msgid ""
+"**`small-0.2` and `small-0.25`, for fine nozzles.** No maker gives a flow "
+"figure for a nozzle below 0.4, and we found almost no measurements. Slicer "
+"profiles limit a 0.2 nozzle to 1–2 mm³/s, and one forum test saw a 0.2 fail "
+"above 5.25. Profiles limit a 0.25 to 1.5–10. The top bands, 8 and 12, sit "
+"well above these figures. **Not yet confirmed on a printer:** the author "
+"has no 0.2 or 0.25 nozzle. If every band prints clean, take the top band as "
+"your limit and do not go higher without testing. Please post your Make: it "
+"helps confirm the file."
 msgstr ""
 
 #. More: point
@@ -8449,12 +8472,72 @@ msgstr ""
 
 #. More: table cell
 msgctxt "max-flow/which-file"
-msgid "`max-flow_flex-0.4_1-10.3mf`"
+msgid "`max-flow_small-0.2_1-8.3mf`"
 msgstr ""
 
 #. More: table cell
 msgctxt "max-flow/which-file"
-msgid "1, 2 … 10 (10 bands)"
+msgid "1, 2 … 8 (8 bands)"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "0.35 × 0.15 mm"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "168 mm/s"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "146 × 61 mm"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "5.2 g"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "≈ 29 min"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "`max-flow_small-0.25_1-12.3mf`"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "0.44 × 0.19 mm"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "158 mm/s"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "140 × 58 mm"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "9.0 g"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "≈ 37 min"
+msgstr ""
+
+#. More: table cell
+msgctxt "max-flow/which-file"
+msgid "`max-flow_flex-0.4_1-10.3mf`"
 msgstr ""
 
 #. More: table cell
@@ -8490,16 +8573,6 @@ msgstr ""
 #. More: table cell
 msgctxt "max-flow/which-file"
 msgid "4, 6 … 32 (15 bands)"
-msgstr ""
-
-#. More: table cell
-msgctxt "max-flow/which-file"
-msgid "168 mm/s"
-msgstr ""
-
-#. More: table cell
-msgctxt "max-flow/which-file"
-msgid "146 × 61 mm"
 msgstr ""
 
 #. More: table cell
@@ -14303,7 +14376,8 @@ msgctxt "features/max-flow/rules"
 msgid ""
 "**Band 1 already fails:** the cause is not the flow. Check for a "
 "temperature far too low, a clog, wet filament or the wrong filament "
-"diameter. **Nothing fails:** print the next file up for your nozzle."
+"diameter. **Nothing fails:** print the next file up for your nozzle. On "
+"`small-0.2` and `small-0.25`, take the top band as your limit."
 msgstr ""
 
 #. scoring rule
