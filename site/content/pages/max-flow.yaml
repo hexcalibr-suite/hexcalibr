@@ -20,7 +20,7 @@ sketch: sketches/max-flow.svg   # pencil drawing beside the intro (hexcalibr-cor
 intro: |
   A thin wall printed in bands, each one faster than the band below. The part is a small hex column with a long wedge, and the wedge's two long straights keep the nozzle at full speed long enough for the hotend to show its real limit. The number on the column beside each band is its flow in mm³/s on those straights. You read **the straights and never the column**: find the last band that is still clean there, and put 80–90 % of its flow into your filament profile.
 
-  It takes 9 to 37 minutes and 5 to 45 g of filament, with **no changes to your profiles**.
+  It takes 9 to 51 minutes and 6 to 45 g of filament, with **no changes to your profiles**.
 more:
   intro: |
     The wall is **one thick line**, 1.75 × the nozzle wide and 0.75 × the nozzle high (0.70 × 0.30 mm on a 0.4 nozzle), so the same flow needs half the speed of an ordinary line. At each band the file sends a speed factor (`M220`) that makes the printer run faster. The slicer itself sees a slow, steady print and never slows it down.
@@ -38,7 +38,7 @@ need:
         - "PrusaSlicer 2.9 (2.7 is the minimum that opens the project)"
         - "Your own printer, print and filament profiles, already working"
         - "The temperature from the [temperature tower](page:temperature-tower)"
-        - "The filament to test, **dry**, 5 to 45 g of it"
+        - "The filament to test, **dry**, 6 to 45 g of it"
         - "A bed at least **180 mm** wide (the `uhf-0.4` file needs 200 mm: a MK4, a Core One or larger)"
     - title: "To read it"
       items:
@@ -80,7 +80,7 @@ steps:
     points:
       - "Find your hotend in the table, then take the file for **your nozzle**. If your hotend is not listed, use the row with the closest claim."
       - "**TPU and other flexible filaments:** take `flex-0.4`, whatever your hotend. Their limit comes from the filament, far below what any hotend melts in PLA or PETG."
-      - "**0.2 or 0.25 nozzle:** take `small-0.2` or `small-0.25`, whatever your hotend. A nozzle this fine limits the flow more than any hotend. These two files are **not yet confirmed** on a printer (details under **Learn more**)."
+      - "**0.2 or 0.25 nozzle:** take `small-0.2` or `small-0.25`, whatever your hotend. A nozzle this fine limits the flow more than any hotend. These two files are **not yet confirmed** on a printer (details under **Learn more**). On `small-0.2` the column shows band numbers, not flows: the flow is **half the number** (band 3 = 1.5 mm³/s). If band 1 of `small-0.2` already fails, your nozzle is a slow one: print `small-0.2-fine`, 0.5 to 1.2 mm³/s in steps of 0.1 (band 1 = 0.5, band 8 = 1.2)."
       - "**IDEX:** test each tool on its own, with the `_T0` and `_T1` files ([see below](page:max-flow#apply))."
       - "The code in the table is the middle of the file name: `hf-0.4` is **`max-flow_hf-0.4_10-50.3mf`**, where the numbers are the flow range. Download that **single .3mf** from the {suite} page on Printables (below). Never use \"Download all\", which gives a ZIP."
     printables: printables-max-flow
@@ -107,11 +107,12 @@ steps:
         aspect: "1/1"
         shot: "RENDER, already done: copy of docs/previews/flow-tower-iso.png. Replace only with a real photo that reads as clearly."
     more:
-      intro: "There are twelve files in six tiers. Your hotend sets the tier (for TPU, the filament does; for a 0.2 or 0.25 nozzle, the nozzle does) and your nozzle sets the file. The top band of each file is at least **120 % of the highest claim** of its tier, so a hotend that really reaches its claim still shows a failing band."
+      intro: "There are twelve files in six tiers, plus `small-0.2-fine` for slow 0.2 nozzles. Your hotend sets the tier (for TPU, the filament does; for a 0.2 or 0.25 nozzle, the nozzle does) and your nozzle sets the file. The top band of each file is at least **120 % of the highest claim** of its tier, so a hotend that really reaches its claim still shows a failing band."
       table:
         head: ["File", "Bands (mm³/s)", "Line × layer", "Top speed", "Footprint", "PETG", "Time"]
         rows:
-          - ["`max-flow_small-0.2_1-8.3mf`", "1, 2 … 8 (8 bands)", "0.35 × 0.15 mm", "168 mm/s", "146 × 61 mm", "5.2 g", "≈ 29 min"]
+          - ["`max-flow_small-0.2_0.5-6.3mf`", "0.5, 1 … 6 (12 bands, numbered 1–12)", "0.35 × 0.15 mm", "126 mm/s", "117 × 48 mm", "6.3 g", "≈ 51 min"]
+          - ["`max-flow_small-0.2-fine_0.5-1.2.3mf`", "0.5, 0.6 … 1.2 (8 bands, numbered 1–8)", "0.35 × 0.15 mm", "25 mm/s", "74 × 34 mm", "2.8 g", "≈ 52 min"]
           - ["`max-flow_small-0.25_1-12.3mf`", "1, 2 … 12 (12)", "0.44 × 0.19 mm", "158 mm/s", "140 × 58 mm", "9.0 g", "≈ 37 min"]
           - ["`max-flow_flex-0.4_1-10.3mf`", "1, 2 … 10 (10)", "0.70 × 0.30 mm", "52 mm/s", "75 × 34 mm", "7.0 g", "≈ 35 min"]
           - ["`max-flow_standard-0.4_4-32.3mf`", "4, 6 … 32 (15 bands)", "0.70 × 0.30 mm", "168 mm/s", "146 × 61 mm", "18.6 g", "≈ 25 min"]
@@ -130,7 +131,7 @@ steps:
         - "**Bed fit.** Every file fits a 180 × 180 mm bed (Prusa MINI, Bambu Lab A1 mini) with room for a skirt, except `uhf-0.4`. That file is 193 mm long, because it needs that length to hold 336 mm/s for 0.3 s. It fits a MK4 (250 × 210), a Core One (250 × 220) and any larger bed."
         - "**Nothing failed?** Print the next tier for your nozzle (standard → hf → uhf → extreme). **Everything failed?** Print the tier below."
         - "**`flex-0.4`, for TPU and other flexible filaments.** Its base speed is 5 mm/s (under 1 mm³/s), below the lowest flex limit in the Prusa profiles (1.35 mm³/s), so PrusaSlicer never slows it down. The top band, 10 mm³/s, is about three times what flexible filaments usually reach. The time in the table is measured, and the slow bands take most of it."
-        - "**`small-0.2` and `small-0.25`, for fine nozzles.** No maker gives a flow figure for a nozzle below 0.4, and we found almost no measurements. Slicer profiles limit a 0.2 nozzle to 1–2 mm³/s, and one forum test saw a 0.2 fail above 5.25. Profiles limit a 0.25 to 1.5–10. The top bands, 8 and 12, sit well above these figures. **Not yet confirmed on a printer:** the author has no 0.2 or 0.25 nozzle. If every band prints clean, take the top band as your limit and do not go higher without testing. Please post your Make: it helps confirm the file."
+        - "**`small-0.2` and `small-0.25`, for fine nozzles.** No maker gives a flow figure for a nozzle below 0.4, and we found almost no measurements. Slicer profiles limit a 0.2 nozzle to 1–2 mm³/s, one forum test saw a 0.2 fail above 5.25, and one user measured only 0.6 on a 0.2 V6, so `small-0.2` starts at 0.5. Profiles limit a 0.25 to 1.5–10. The top bands, 6 and 12 mm³/s, sit above these figures. **Not yet confirmed on a printer:** the author has no 0.2 or 0.25 nozzle. If every band prints clean, take the top band as your limit and do not go higher without testing. Please post your Make: it helps confirm the file."
         - "**IDEX and multi-tool:** `max-flow_hf-0.4_10-50_T0.3mf` / `_T1.3mf`, `max-flow_uhf-0.4_16-64_T0.3mf` / `_T1.3mf` and `max-flow_flex-0.4_1-10_T0.3mf` / `_T1.3mf` are assigned to their tool, both the object and the speed commands. Per-tool versions of the other files are not published yet."
         - expert: "**Your own range:** `python3 -I calib.py max-flow --start 6 --end 30 --step 3 --nozzle 0.4 --name PETG-revo`. Add `--estimate` for grams, time, top speed and the acceleration the top band needs."
         - expert: "**Worked example, the author's RatRig V-Core 4 IDEX** (Klipper): Phaetus Rapido UHF and an LDO Orbiter 2.5 on both tools; T0 has an \"Alpha\" PCD 0.4 nozzle, T1 a Phaetus PS M6 copper 0.4. Files: `max-flow_hf-0.4_10-50_T0.3mf` and `_T1.3mf`. **T0, PETG at 240 °C:** band 30 is the last clean wall, band 34 the onset; the heater held within ±0.8 °C (72 % power at most) and the extruder never clicked, so the hotend's melt was the limit, not the extruder. Set **25 mm³/s** (85 %). T1 has the same V6 bore: expect a band or two either way, and give it its own number."
@@ -143,7 +144,7 @@ steps:
     points:
       - "In PrusaSlicer choose **File › Open project** (Ctrl+O, or ⌘O on macOS) and pick the .3mf. Select your profiles and slice."
       - "Leave the tower as it opens, with the **long side along X** (left to right)."
-      - "In the Preview legend choose **Volumetric flow rate** and hover each band on a long straight: it must show **the number on the column**."
+      - "In the Preview legend choose **Volumetric flow rate** and hover each band on a long straight: it must show **the number on the column** (on `small-0.2`, half of it)."
       - "The print time shown is the real one."
     photos:
       - id: F3_ui-flow-preview_PS29

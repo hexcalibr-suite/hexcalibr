@@ -17,4 +17,4 @@ intro: |
   Also write down the filament **brand, type and colour**, the **temperature**, the **hotend, nozzle and extruder**, the **tool** (IDEX: one card per tool), your **external perimeter acceleration** and the **date**. Without them you will not know later what the value applies to.
 callouts:
   - kind: info
-    text: "The card follows the max-flow test v1.3.0, with the hex column and the wedge. All twelve files are in the menu, and the `_T0` / `_T1` files have the same bands as the plain ones. Judge the middle of the two long straights. A band fails when its wall is ✕, or when **Heater sag** or **Clicks** is ticked. On A4 the rules print on page 1 and the grid on page 2."
+    text: "The card follows the max-flow test v1.3.0, with the hex column and the wedge. All thirteen files are in the menu, and the `_T0` / `_T1` files have the same bands as the plain ones. Judge the middle of the two long straights. A band fails when its wall is ✕, or when **Heater sag** or **Clicks** is ticked. On A4 the rules print on page 1 and the grid on page 2."
