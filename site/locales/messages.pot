@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HexCalibr docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23\n"
+"POT-Creation-Date: 2026-12-24\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12478,8 +12478,10 @@ msgid ""
 "The columns follow the hexagonal tower model v2.3.0, in reading order, from "
 "**Strings** to **Flag**. Label and Surface only confirm. The **Hole** "
 "column is not counted at all. Coarse files have 10 °C steps and fine files "
-"5 °C. **TPU:** mark the Flag column – on every block. On A4 the rules print "
-"on page 1 and the whole grid on page 2."
+"5 °C. **TPU:** mark the Flag column – on every block. **Mini files (0.2 "
+"nozzle):** they have no hole, so leave the Hole column empty, and their "
+"test flow is 0.5 mm³/s. On A4 the rules print on page 1 and the whole grid "
+"on page 2."
 msgstr ""
 
 #. page title
@@ -12913,6 +12915,67 @@ msgid ""
 "The files add a 4 mm brim (included in the grams)."
 msgstr ""
 
+#. table cell
+msgctxt "temperature-tower/download"
+msgid "PLA, **0.2 nozzle** (mini)"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid ""
+"`temp-tower_PLA_coarse_240-180_10C_mini-0.2.3mf`\n"
+"240 → 180 °C, 7 blocks"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid ""
+"`temp-tower_PLA_fine_230-190_5C_mini-0.2.3mf`\n"
+"230 → 190 °C, 9 blocks"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid "1.5 / 1.9 g"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid ""
+"**0.2 mm nozzle only.** A smaller tower at 0.5 mm³/s, without the hole: see "
+"the notes below the table."
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid "PETG, **0.2 nozzle** (mini)"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid ""
+"`temp-tower_PETG_coarse_270-200_10C_mini-0.2.3mf`\n"
+"270 → 200 °C, 8 blocks"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid ""
+"`temp-tower_PETG_fine_260-220_5C_mini-0.2.3mf`\n"
+"260 → 220 °C, 9 blocks"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid "1.8 / 2.0 g"
+msgstr ""
+
+#. table cell
+msgctxt "temperature-tower/download"
+msgid ""
+"**0.2 mm nozzle only.** All-metal hotend, as for the other PETG files."
+msgstr ""
+
 #. More: intro
 msgctxt "temperature-tower/download"
 msgid ""
@@ -12949,11 +13012,29 @@ msgstr ""
 #. More: point
 msgctxt "temperature-tower/download"
 msgid ""
-"**0.2 or 0.25 nozzle:** these files are not for it. They print at a fixed "
-"10 mm³/s (TPU 3, PC 8), too much for most of these nozzles, and your "
-"filament's **max volumetric speed** cannot lower it: PrusaSlicer only sees "
-"the low base speed ([the test flow](page:temperature-tower#flow)). There is "
-"no version for these nozzles yet."
+"**0.2 mm nozzle:** use the **mini** files, the ones ending in "
+"`_mini-0.2.3mf`, for PLA and PETG. The other files print at a fixed 10 "
+"mm³/s (TPU 3, PC 8), too much for these nozzles, and your filament's **max "
+"volumetric speed** cannot lower it: PrusaSlicer only sees the low base "
+"speed ([the test flow](page:temperature-tower#flow))."
+msgstr ""
+
+#. More: point
+msgctxt "temperature-tower/download"
+msgid ""
+"**The mini tower** is a smaller version made for the 0.2 nozzle: 8 mm "
+"faces, blocks 4.5 mm tall, 0.1 mm layers and 0.225 mm lines, at a fixed "
+"**0.5 mm³/s** (25 mm/s). The features are the same and score the same way, "
+"with two differences: there is **no see-through hole** (leave the Hole "
+"column empty), and the snap flag is smaller, so break it gently. The string "
+"ladder keeps its full width, because shorter travels may not retract at "
+"all. The author has no 0.2 nozzle and has not printed it yet: PrusaSlicer "
+"shows the time for your profiles."
+msgstr ""
+
+#. More: point
+msgctxt "temperature-tower/download"
+msgid "**0.25 nozzle:** there is no file for it yet."
 msgstr ""
 
 #. More: point
@@ -13200,7 +13281,7 @@ msgstr ""
 msgctxt "temperature-tower/flow"
 msgid ""
 "You change nothing in your profiles for this. The blocks print at a fixed "
-"**10 mm³/s** (TPU 3, PC 8)."
+"**10 mm³/s** (TPU 3, PC 8; the mini files for the 0.2 nozzle 0.5)."
 msgstr ""
 
 #. point
@@ -13239,6 +13320,14 @@ msgid ""
 "Every block then sends a speed factor of about **`M220 S1450`**, which the "
 "printer applies: 8.5 × 14.45 ≈ 123 mm/s. The exact value is in each file. "
 "`M220` works on every firmware, so no extra file variants are needed."
+msgstr ""
+
+#. More: point
+msgctxt "temperature-tower/flow"
+msgid ""
+"**Mini files (0.2 nozzle):** the base speed is about 4.7 mm/s and the "
+"factor about **`M220 S523`**, which gives 25 mm/s and **0.5 mm³/s**. In the "
+"Volumetric flow rate view the walls show about 0.5 mm³/s."
 msgstr ""
 
 #. More: point

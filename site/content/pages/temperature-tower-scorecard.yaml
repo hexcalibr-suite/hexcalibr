@@ -16,4 +16,4 @@ intro: |
   Also write down the filament **brand, type and colour**, the **file** (coarse 10 °C or fine 5 °C), the **nozzle**, the **test flow (10 mm³/s)** and the **date**. Without them you will not know later what the temperature applies to.
 callouts:
   - kind: info
-    text: "The columns follow the hexagonal tower model v2.3.0, in reading order, from **Strings** to **Flag**. Label and Surface only confirm. The **Hole** column is not counted at all. Coarse files have 10 °C steps and fine files 5 °C. **TPU:** mark the Flag column – on every block. On A4 the rules print on page 1 and the whole grid on page 2."
+    text: "The columns follow the hexagonal tower model v2.3.0, in reading order, from **Strings** to **Flag**. Label and Surface only confirm. The **Hole** column is not counted at all. Coarse files have 10 °C steps and fine files 5 °C. **TPU:** mark the Flag column – on every block. **Mini files (0.2 nozzle):** they have no hole, so leave the Hole column empty, and their test flow is 0.5 mm³/s. On A4 the rules print on page 1 and the whole grid on page 2."
